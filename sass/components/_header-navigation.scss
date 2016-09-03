@@ -1,0 +1,129 @@
+// Навигация в хэдере
+.header-nav {
+	@include display-flex;
+	@include align-items(flex-end);
+	padding-right: 25px;
+	&-list {
+		@include display-flex;
+		@include flex-grow(1);
+		&__item {
+			display: block;
+			width: 100%;
+			padding: 0 15px;
+			line-height: 40px;
+			background: $white;
+			box-shadow:
+				inset -1px 0 0 0 $green,
+				inset 0 1px 0 0 $green;
+			@include font-color($font-bold, $font-20, $green);
+			text-decoration: none;
+			transform: skewX(30deg);
+			& > * {
+				display: block;
+				transform: skewX(-30deg);
+				@include overflow(100%);
+				text-overflow: clip;
+			}
+			&:hover {
+				color: $white;
+				background: $darkgreen;
+			}
+			&:active {
+				color: $green;
+				background: $cyan;
+			}
+		}
+		li {
+			max-width: 130px;
+			&.active {
+				.header-nav-list__item {
+					background: $cyan;
+					box-shadow:
+						inset -1px 0 0 0 $green,
+						inset 0 1px 0 0 $green,
+						0 1px 0 0 $cyan;
+					&:hover {
+						background: $darkgreen;
+						box-shadow:
+							inset -1px 0 0 0 $green,
+							inset 0 1px 0 0 $green,
+							0 1px 0 0 $darkgreen;
+					}
+					&:active {
+						background: $cyan;
+						box-shadow:
+							inset -1px 0 0 0 $green,
+							inset 0 1px 0 0 $green,
+							0 1px 0 0 $green;
+					}
+				}
+			}
+			&:first-of-type {
+				padding-left: 12px; //Подгонка
+				background: $white;
+				box-shadow: inset 1px 0 0 0 $green;
+				max-width: 220px; //По макету
+				&.active {
+					background: $cyan;
+					box-shadow:
+						inset 1px 0 0 0 $green,
+						1px 1px 0 0 $cyan;
+				}
+				&:hover {
+					color: $white;
+					background: $darkgreen;
+					cursor: pointer;
+					box-shadow:
+						inset 1px 0 0 0 $green,
+						1px 1px 0 0 $darkgreen;
+					.header-nav-list__item {
+						color: inherit;
+						background: inherit;
+						box-shadow:
+							inset -1px 0 0 0 $green,
+							inset 0 1px 0 0 $green,
+							0 1px 0 0 $darkgreen;
+					}
+				}
+				&:active {
+					color: $green;
+					background: $cyan;
+					cursor: pointer;
+					box-shadow:
+						inset 1px 0 0 0 $green,
+						1px 1px 0 0 $green;
+					.header-nav-list__item {
+						color: inherit;
+						background: inherit;
+						box-shadow:
+							inset -1px 0 0 0 $green,
+							inset 0 1px 0 0 $green,
+							0 1px 0 0 $green;
+					}
+				}
+			}
+		}
+	}
+	&__promo {
+		padding: 0 10px;
+		background: $red;
+		@include font-color($font-bold, $font-20, $white);
+		text-align: center;
+		text-transform: uppercase;
+		text-decoration: none;
+		@extend .smooth-hover;
+		&:hover {
+			background: $green;
+		}
+		&:active {
+			background: $cyan;
+		}
+	}
+	&__sign-out {
+		margin-left: 20px;
+		font-size: $font-26;
+		line-height: 1;
+		color: $green;
+		cursor: pointer;
+	}
+}

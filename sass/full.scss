@@ -1,0 +1,59 @@
+@charset "UTF-8";
+// Utilites
+// For flexbox
+@import "utils/flexbox";
+@import "utils/sass-flexbox";
+// Reset browsers settings
+@import "utils/reset";
+// Variables
+@import "utils/variables";
+// Mixins and often used formulas
+@import "utils/mixins";
+// Общие стили
+@import "utils/common";
+// Selectboxes
+@import "components/selectboxes";
+// Selectboxes in forms
+@import "components/selectboxes-forms";
+// Downloading screen
+@import "components/shadow-layer";
+// Success or failure alert
+@import "components/alert";
+// Header navigation
+@import "components/header-navigation";
+// Common big green button
+@import "components/btn";
+// Calendar
+@import "components/calendar";
+// Chosen specialities
+@import "components/chosen-specs";
+// Modal window_clinic information
+@import "components/modal-info-clinic";
+//Datepicker
+@import "components/react-datetime";
+// Vacation
+@import "components/vacation";
+// Links that opens schedule and vacation blocks
+@import "components/links-show-hide-blocks";
+// Pagination
+@import "components/pagination";
+// Generic lists
+@import "components/admin-list";
+// Pages
+@import "pages/admin-information-clinic";
+@import "pages/admin-doctors";
+@import "pages/admin-appointments";
+@import "pages/admin-statistics";
+@import "pages/admin-reviews";
+@import "pages/admin-promo";
+
+@import "pages/marcar_consulta";
+@import "pages/login";
+@import "pages/especialistas";
+@import "pages/classificacao";
+@import "pages/index";
+@import "pages/especialistas_completo";
+@import "pages/clinicas";
+@import "pages/rating";
+@import "pages/promo_pagina";
+@import "pages/registration_clinica";
