@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="utf-8">
+	<title>Marcações | MEDPRO</title>
+
+	<link rel="stylesheet" type="text/css" href="../css/fonts/font-awesome/css/font-awesome.min.css">
+	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev/stylesheet.css">
+	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev_Condensed/stylesheet.css">
+	<link rel="stylesheet" type="text/css" href="../css/fonts/Korolev_Compressed/stylesheet.css">
+	<link rel="stylesheet" href="http://code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css">
+	<link rel="stylesheet" type="text/css" href="../css/full.css">
+
+	<script src="../js/jquery-1.11.3.min.js"></script>
+	<script src="../js/jquery-ui.min.js"></script>
+</head>
+
+<body>
+
+	<div class="shadow-layer invisible">
+		<i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i>
+	</div>
+	<div class="container">
+		<header class="page-header">
+			<!-- Header menu -->
+			<nav class="header-nav">
+				<ul class="header-nav-list">
+					<li>
+						<a class="header-nav-list__item" href="#"><span>Informação do clínica</span></a>
+					</li>
+					<li>
+						<a class="header-nav-list__item" href="#"><span>Médicos</span></a>
+					</li>
+					<li class="active">
+						<a class="header-nav-list__item" href="#"><span>Marcações</span></a>
+					</li>
+					<li>
+						<a class="header-nav-list__item" href="#"><span>Avaliaçoes</span></a>
+					</li>
+					<li>
+						<a class="header-nav-list__item" href="#"><span>Estatistica</span></a>
+					</li>
+				</ul>
+				<a class="header-nav__promo" href="#">Promoções</a>
+			</nav>
+		</header>
+
+		<section class="main">
+			<section class="main-header">
+				<a href="#" class="logo-admin"></a>
+				<!-- Search -->
+				<div class="select-search">
+					<!-- Select-1 -->
+					<div class="Select Select--single is-searchable">
+						<div class="Select-control">
+							<div class="Select-placeholder">Especialidade</div>
+							<div class="Select-input" style="display: inline-block;">
+								<input style="width: 5px; box-sizing: content-box;">
+								<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+							</div>
+							<span class="Select-arrow-zone">
+									<span class="Select-arrow"></span>
+							</span>
+						</div>
+					</div>
+					<!-- Select-2 -->
+					<div class="Select Select--single is-searchable">
+						<div class="Select-control">
+							<div class="Select-placeholder">Médico</div>
+							<div class="Select-input" style="display: inline-block;">
+								<input style="width: 5px; box-sizing: content-box;">
+								<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+							</div>
+							<span class="Select-arrow-zone">
+									<span class="Select-arrow"></span>
+							</span>
+						</div>
+					</div>
+					<!-- Select-3 -->
+					<div class="Select Select--single is-searchable">
+						<div class="Select-control">
+							<div class="Select-placeholder">Patient name</div>
+							<div class="Select-input" style="display: inline-block;">
+								<input style="width: 5px; box-sizing: content-box;">
+								<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+							</div>
+							<span class="Select-arrow-zone">
+									<span class="Select-arrow"></span>
+							</span>
+						</div>
+					</div>
+					<!-- Select-4 -->
+					<div class="Select Select--single is-searchable">
+						<div class="Select-control">
+							<div class="Select-placeholder">Phone</div>
+							<div class="Select-input" style="display: inline-block;">
+								<input style="width: 5px; box-sizing: content-box;">
+								<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+							</div>
+							<span class="Select-arrow-zone">
+									<span class="Select-arrow"></span>
+							</span>
+						</div>
+					</div>
+					<!-- Select-5 -->
+					<div class="Select Select--single is-searchable">
+						<div class="Select-control">
+							<div class="Select-placeholder">Came</div>
+							<div class="Select-input" style="display: inline-block;">
+								<input style="width: 5px; box-sizing: content-box;">
+								<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+							</div>
+							<span class="Select-arrow-zone">
+									<span class="Select-arrow"></span>
+							</span>
+						</div>
+					</div>
+					<!-- Select-6 -->
+					<div class="Select Select--single is-searchable">
+						<div class="Select-control">
+							<div class="Select-placeholder">Sorting</div>
+							<div class="Select-input" style="display: inline-block;">
+								<input style="width: 5px; box-sizing: content-box;">
+								<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+							</div>
+							<span class="Select-arrow-zone">
+									<span class="Select-arrow"></span>
+							</span>
+						</div>
+					</div>
+				</div>
+				<!-- Choosing period -->
+				<div class="select-period">
+					<span class="select-period__label">Choose period</span>
+					<!-- Datepicker-1 -->
+					<div class="rdt">
+						<!-- Temporarily removed rdtOpen -->
+						<input type="text" class="form-control" value="">
+						<div class="rdtPicker">
+							<div class="rdtDays">
+								<table>
+									<thead>
+										<tr>
+											<th class="rdtPrev"><span>‹</span></th>
+											<th class="rdtSwitch" colspan="5" data-value="6">July 2016</th>
+											<th class="rdtNext"><span>›</span></th>
+										</tr>
+										<tr>
+											<th class="dow">Su</th>
+											<th class="dow">Mo</th>
+											<th class="dow">Tu</th>
+											<th class="dow">We</th>
+											<th class="dow">Th</th>
+											<th class="dow">Fr</th>
+											<th class="dow">Sa</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td data-value="26" class="rdtDay rdtOld">26</td>
+											<td data-value="27" class="rdtDay rdtOld">27</td>
+											<td data-value="28" class="rdtDay rdtOld">28</td>
+											<td data-value="29" class="rdtDay rdtOld">29</td>
+											<td data-value="30" class="rdtDay rdtOld">30</td>
+											<td data-value="1" class="rdtDay rdtToday">1</td>
+											<td data-value="2" class="rdtDay">2</td>
+										</tr>
+										<tr>
+											<td data-value="3" class="rdtDay">3</td>
+											<td data-value="4" class="rdtDay">4</td>
+											<td data-value="5" class="rdtDay">5</td>
+											<td data-value="6" class="rdtDay">6</td>
+											<td data-value="7" class="rdtDay">7</td>
+											<td data-value="8" class="rdtDay">8</td>
+											<td data-value="9" class="rdtDay">9</td>
+										</tr>
+										<tr>
+											<td data-value="10" class="rdtDay">10</td>
+											<td data-value="11" class="rdtDay">11</td>
+											<td data-value="12" class="rdtDay">12</td>
+											<td data-value="13" class="rdtDay">13</td>
+											<td data-value="14" class="rdtDay">14</td>
+											<td data-value="15" class="rdtDay">15</td>
+											<td data-value="16" class="rdtDay">16</td>
+										</tr>
+										<tr>
+											<td data-value="17" class="rdtDay">17</td>
+											<td data-value="18" class="rdtDay">18</td>
+											<td data-value="19" class="rdtDay">19</td>
+											<td data-value="20" class="rdtDay">20</td>
+											<td data-value="21" class="rdtDay">21</td>
+											<td data-value="22" class="rdtDay rdtActive">22</td>
+											<td data-value="23" class="rdtDay">23</td>
+										</tr>
+										<tr>
+											<td data-value="24" class="rdtDay">24</td>
+											<td data-value="25" class="rdtDay">25</td>
+											<td data-value="26" class="rdtDay">26</td>
+											<td data-value="27" class="rdtDay">27</td>
+											<td data-value="28" class="rdtDay">28</td>
+											<td data-value="29" class="rdtDay">29</td>
+											<td data-value="30" class="rdtDay">30</td>
+										</tr>
+										<tr>
+											<td data-value="31" class="rdtDay">31</td>
+											<td data-value="1" class="rdtDay rdtNew">1</td>
+											<td data-value="2" class="rdtDay rdtNew">2</td>
+											<td data-value="3" class="rdtDay rdtNew">3</td>
+											<td data-value="4" class="rdtDay rdtNew">4</td>
+											<td data-value="5" class="rdtDay rdtNew">5</td>
+											<td data-value="6" class="rdtDay rdtNew">6</td>
+										</tr>
+									</tbody>
+									<tfoot>
+										<tr>
+											<td colspan="7" class="rdtTimeToggle">12:00 AM</td>
+										</tr>
+									</tfoot>
+								</table>
+							</div>
+						</div>
+					</div>
+					<!-- Datepicker-2 -->
+					<div class="rdt">
+						<!-- Temporarily removed rdtOpen -->
+						<input type="text" class="form-control" value="">
+						<div class="rdtPicker">
+							<div class="rdtDays">
+								<table>
+									<thead>
+										<tr>
+											<th class="rdtPrev"><span>‹</span></th>
+											<th class="rdtSwitch" colspan="5" data-value="6">July 2016</th>
+											<th class="rdtNext"><span>›</span></th>
+										</tr>
+										<tr>
+											<th class="dow">Su</th>
+											<th class="dow">Mo</th>
+											<th class="dow">Tu</th>
+											<th class="dow">We</th>
+											<th class="dow">Th</th>
+											<th class="dow">Fr</th>
+											<th class="dow">Sa</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td data-value="26" class="rdtDay rdtOld">26</td>
+											<td data-value="27" class="rdtDay rdtOld">27</td>
+											<td data-value="28" class="rdtDay rdtOld">28</td>
+											<td data-value="29" class="rdtDay rdtOld">29</td>
+											<td data-value="30" class="rdtDay rdtOld">30</td>
+											<td data-value="1" class="rdtDay rdtToday">1</td>
+											<td data-value="2" class="rdtDay">2</td>
+										</tr>
+										<tr>
+											<td data-value="3" class="rdtDay">3</td>
+											<td data-value="4" class="rdtDay">4</td>
+											<td data-value="5" class="rdtDay">5</td>
+											<td data-value="6" class="rdtDay">6</td>
+											<td data-value="7" class="rdtDay">7</td>
+											<td data-value="8" class="rdtDay">8</td>
+											<td data-value="9" class="rdtDay">9</td>
+										</tr>
+										<tr>
+											<td data-value="10" class="rdtDay">10</td>
+											<td data-value="11" class="rdtDay">11</td>
+											<td data-value="12" class="rdtDay">12</td>
+											<td data-value="13" class="rdtDay">13</td>
+											<td data-value="14" class="rdtDay">14</td>
+											<td data-value="15" class="rdtDay">15</td>
+											<td data-value="16" class="rdtDay">16</td>
+										</tr>
+										<tr>
+											<td data-value="17" class="rdtDay">17</td>
+											<td data-value="18" class="rdtDay">18</td>
+											<td data-value="19" class="rdtDay">19</td>
+											<td data-value="20" class="rdtDay">20</td>
+											<td data-value="21" class="rdtDay">21</td>
+											<td data-value="22" class="rdtDay rdtActive">22</td>
+											<td data-value="23" class="rdtDay">23</td>
+										</tr>
+										<tr>
+											<td data-value="24" class="rdtDay">24</td>
+											<td data-value="25" class="rdtDay">25</td>
+											<td data-value="26" class="rdtDay">26</td>
+											<td data-value="27" class="rdtDay">27</td>
+											<td data-value="28" class="rdtDay">28</td>
+											<td data-value="29" class="rdtDay">29</td>
+											<td data-value="30" class="rdtDay">30</td>
+										</tr>
+										<tr>
+											<td data-value="31" class="rdtDay">31</td>
+											<td data-value="1" class="rdtDay rdtNew">1</td>
+											<td data-value="2" class="rdtDay rdtNew">2</td>
+											<td data-value="3" class="rdtDay rdtNew">3</td>
+											<td data-value="4" class="rdtDay rdtNew">4</td>
+											<td data-value="5" class="rdtDay rdtNew">5</td>
+											<td data-value="6" class="rdtDay rdtNew">6</td>
+										</tr>
+									</tbody>
+									<tfoot>
+										<tr>
+											<td colspan="7" class="rdtTimeToggle">12:00 AM</td>
+										</tr>
+									</tfoot>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="main-content">
+				<a class="add-edit">
+					<i class="fa fa-plus" aria-hidden="true"></i>
+					<span>Adicionar novo marcação</span>
+				</a>
+				<!-- Form to adding new appointment -->
+				<form class="appointment-form">
+					<!-- Cancel and close form -->
+					<a class="cancel">
+						<i class="fa fa-close" aria-hidden="true"></i>
+						<span>Fechar forma e acabar mudanças</span>
+					</a>
+					<fieldset>
+						<legend class="appointment-form__title header-form">
+							<!-- &nbsp; is for making the space after the span -->
+							<span>Identificação</span>&nbsp;<span class="header-form--lower">pessoal e contactos</span>
+						</legend>
+						<div class="appointment-form-container">
+							<div class="appointment-form-block appointment-form-block-left">
+
+								<div class="appointment-form__item">
+									<label for="1">Nome completo<sup>*</sup></label>
+									<input type="text" id="1">
+								</div>
+
+								<div class="appointment-form__item">
+									<label for="2">Morada</label>
+									<input type="text" id="2">
+								</div>
+
+								<div class="appointment-form__item">
+									<label for="3">Numero utente
+										<br>de saúde<sup>*</sup></label>
+									<input type="text" id="3">
+								</div>
+							</div>
+
+							<div class="appointment-form-block appointment-form-block-right">
+								<div class="appointment-form__item">
+									<label for="4">Data nascimento</label>
+									<input type="text" id="4">
+								</div>
+
+								<div class="appointment-form__item">
+									<label for="5">Contacto telefónico<sup>*</sup></label>
+									<input type="text" id="5">
+								</div>
+								<div class="appointment-form__item">
+									<label for="6">Email<sup>*</sup></label>
+									<input type="text" id="6">
+								</div>
+							</div>
+						</div>
+					</fieldset>
+
+					<fieldset>
+						<legend class="appointment-form__title header-form">
+							<!-- &nbsp; is for making the space after the span -->
+							<span>Pedido de marcação</span>&nbsp;<span class="header-form--lower">(consulta, exame)</span></legend>
+						<div class="appointment-form-container">
+							<!-- Left block -->
+							<div class="appointment-form-block appointment-form-block-left">
+								<!-- Radiobuttons in appointments -->
+								<div class="form-options form-options-radio form-options--appointments">
+									<div class="appointment-form__item">
+										<input type="radio" id="radio4" name="appointment-form-radio" checked>
+										<label for="radio4">1º consulta</label>
+									</div>
+									<div class="appointment-form__item">
+										<input type="radio" id="radio5" name="appointment-form-radio">
+										<label for="radio5">Subsequente</label>
+									</div>
+								</div>
+								<div class="appointment-form__item invalid-input">
+									<label>Nome do médico<sup>*</sup></label>
+									<!-- Select -->
+									<div class="Select Select--single is-focused is-open is-searchable">
+										<div class="Select-control">
+											<div class="Select-placeholder">Select...</div>
+											<div class="Select-input" style="display: inline-block;">
+												<input style="width: 5px; box-sizing: content-box;">
+												<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+											</div>
+											<span class="Select-arrow-zone"><span class="Select-arrow"></span></span>
+										</div>
+									</div>
+								</div>
+
+								<div class="appointment-form__item invalid-input">
+									<label>Especialidade<sup>*</sup></label>
+									<!-- Select -->
+									<div class="Select Select--single is-focused is-open is-searchable">
+										<div class="Select-control">
+											<div class="Select-placeholder">Select...</div>
+											<div class="Select-input" style="display: inline-block;">
+												<input style="width: 5px; box-sizing: content-box;">
+												<div style="position: absolute; visibility: hidden; height: 0px; width: 0px; overflow: scroll; white-space: pre; font-size: 14px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: normal; font-style: normal; letter-spacing: normal;"></div>
+											</div>
+											<span class="Select-arrow-zone"><span class="Select-arrow"></span></span>
+										</div>
+									</div>
+								</div>
+
+								<div class="appointment-form__item">
+									<label for="7">Obcervações</label>
+									<textarea id="7"></textarea>
+								</div>
+
+								<div class="appointment-form__item invalid-input">
+									<label for="8">Seguro / Subsistema</label>
+									<input type="text" id="8">
+								</div>
+
+								<div class="appointment-form__item invalid-input">
+									<label for="9">Numero de cartão</label>
+									<input type="text" id="9">
+								</div>
+								<!-- Radiobuttons yes/no -->
+								<div class="appointment-form__item">
+									<label>Cliente chegou</label>
+									<!-- Radiobuttons in appointments -->
+									<div class="form-options form-options-radio form-options--appointment">
+										<div class="appointment-form__item">
+											<input type="radio" id="radio41" name="appointment-form-radio-2" checked>
+											<label for="radio41">Sim</label>
+										</div>
+										<div class="appointment-form__item">
+											<input type="radio" id="radio51" name="appointment-form-radio-2">
+											<!-- Added class for making negative answer red -->
+											<label for="radio51" class="negative">Não</label>
+										</div>
+									</div>
+								</div>
+								<!-- Delete appointment -->
+								<a class="edit edit--cancel"><i class="fa fa-trash" aria-hidden="true"></i>De-marcar consulta</a>
+							</div>
+							<!-- Right block -->
+							<div class="appointment-form-block appointment-form-block-right">
+								<!-- Calendar -->
+								<article class="calendar invalid-input">
+									<div class="calendar__title">
+										<span>o seu calendário terá este aspeto</span>
+										<a class="tip" tabindex="0">
+											<i class="fa fa-question-circle" aria-hidden="true"></i>
+											<span class="tip__text">Write your tip here</span>
+										</a>
+									</div>
+									<div class="calendar-month">
+										<span class="calendar-month__arrow-left"></span>
+										<span class="calendar-month__value">Outobro</span>
+										<span class="calendar-month__arrow-right"></span>
+									</div>
+
+									<div class="calendar-week">
+										<div class="calendar-week__day">Seg</div>
+										<div class="calendar-week__day">Ter</div>
+										<div class="calendar-week__day">Qua</div>
+										<div class="calendar-week__day">Qui</div>
+										<div class="calendar-week__day">Sex</div>
+										<div class="calendar-week__day">Sáb</div>
+										<div class="calendar-week__day">Dom</div>
+									</div>
+									<div class="calendar-week">
+										<div class="calendar-week__day today">1</div>
+										<div class="calendar-week__day">2</div>
+										<div class="calendar-week__day busy">3</div>
+										<div class="calendar-week__day busy">4</div>
+										<div class="calendar-week__day busy">5</div>
+										<div class="calendar-week__day busy">6</div>
+										<div class="calendar-week__day busy">7</div>
+									</div>
+									<div class="calendar-week">
+										<div class="calendar-week__day busy">8</div>
+										<div class="calendar-week__day busy">9</div>
+										<div class="calendar-week__day busy">10</div>
+										<div class="calendar-week__day busy">11</div>
+										<div class="calendar-week__day busy">12</div>
+										<div class="calendar-week__day chosen today">13</div>
+										<div class="calendar-week__day busy">14</div>
+									</div>
+									<div class="calendar-week">
+										<div class="calendar-week__day">15</div>
+										<div class="calendar-week__day busy">16</div>
+										<div class="calendar-week__day busy">17</div>
+										<div class="calendar-week__day busy">18</div>
+										<div class="calendar-week__day busy">19</div>
+										<div class="calendar-week__day busy">20</div>
+										<div class="calendar-week__day">21</div>
+									</div>
+									<div class="calendar-week">
+										<div class="calendar-week__day">22</div>
+										<div class="calendar-week__day">23</div>
+										<div class="calendar-week__day busy">24</div>
+										<div class="calendar-week__day busy">25</div>
+										<div class="calendar-week__day busy">26</div>
+										<div class="calendar-week__day busy">27</div>
+										<div class="calendar-week__day">28</div>
+									</div>
+									<div class="calendar-week">
+										<div class="calendar-week__day">29</div>
+										<div class="calendar-week__day busy today">30</div>
+										<div class="calendar-week__day busy">31</div>
+										<div class="calendar-week__day busy another-month">1</div>
+										<div class="calendar-week__day busy another-month">2</div>
+										<div class="calendar-week__day busy another-month">3</div>
+										<div class="calendar-week__day busy another-month">4</div>
+									</div>
+
+									<div class="calendar__caption">Horário</div>
+									<div class="calendar-times">
+										<div class="calendar-times__time">
+											<div class="status"></div>
+											<div class="period">8.00-9.00</div>
+										</div>
+										<div class="calendar-times__time">
+											<div class="status chosen"></div>
+											<div class="period">9.00-10.00</div>
+										</div>
+										<div class="calendar-times__time">
+											<div class="status busy"></div>
+											<div class="period">10.00-11.00</div>
+										</div>
+										<div class="calendar-times__time">
+											<div class="status"></div>
+											<div class="period">11.00-12.00</div>
+										</div>
+										<div class="calendar-times__time">
+											<div class="status"></div>
+											<div class="period">12.00-13.00</div>
+										</div>
+										<div class="calendar-times__time">
+											<div class="status busy"></div>
+											<div class="period">14.00-15.00</div>
+										</div>
+										<div class="calendar-times__time">
+											<div class="status"></div>
+											<div class="period">15.00-16.00</div>
+										</div>
+										<div class="calendar-times__time">
+											<div class="status busy"></div>
+											<div class="period">16.00-17.00</div>
+										</div>
+										<div class="calendar-times__time">
+											<div class="status"></div>
+											<div class="period">17.00-18.00</div>
+										</div>
+										<div class="calendar-times__time">
+											<div class="status busy"></div>
+											<div class="period">18.00-19.00</div>
+										</div>
+										<div class="calendar-times__time">
+											<div class="status"></div>
+											<div class="period">19.00-20.00</div>
+										</div>
+									</div>
+
+									<div class="calendar-legend">
+										<span class="calendar-legend__chosen">A sua marcação</span>
+										<span class="calendar-legend__busy">Ocupado</span>
+										<span class="calendar-legend__empty">Vasio</span>
+									</div>
+								</article>
+							</div>
+						</div>
+					</fieldset>
+
+					<button class="btn form__btn">
+						<span>Marcar</span>
+					</button>
+				</form>
+
+				<ul class="admin-list admin-list--appointments">
+					<!-- List of the block labels -->
+					<li class="admin-list-line admin-list-line--labels">
+						<!-- Doctor -->
+						<div class="admin-list-block">
+							<div class="admin-list__title">Nome do médico</div>
+						</div>
+						<!-- Client -->
+						<div class="admin-list-block">
+							<div class="admin-list__title">Nome do cliente</div>
+						</div>
+						<!-- Data -->
+						<div class="admin-list-block">
+							<div class="admin-list__title">Dia e hora do cinsulta</div>
+						</div>
+						<!-- Empty column -->
+						<div class="admin-list-block">
+							<div class="admin-list__title"></div>
+						</div>
+					</li>
+					<!-- New line-1 -->
+					<li class="admin-list-line">
+						<!-- Doctor -->
+						<div class="admin-list-block">
+							<div class="admin-list__item">Tiago Pereira</div>
+							<div class="admin-list__additional">Especialidade</div>
+						</div>
+						<!-- Client -->
+						<div class="admin-list-block">
+							<div class="admin-list__item">Alex Demchine</div>
+							<div class="admin-list__additional">email</div>
+							<div class="admin-list__additional">telemóvel</div>
+						</div>
+						<!-- Data -->
+						<div class="admin-list-block">
+							<div class="admin-list__item">
+								<span>12/08/16</span>
+								<span>8H00</span>
+							</div>
+						</div>
+						<!-- Show the opened review -->
+						<div class="admin-list-block">
+							<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Ver e alterar dados</a>
+						</div>
+					</li>
+					<!-- New line-2 -->
+					<li class="admin-list-line">
+						<!-- Doctor -->
+						<div class="admin-list-block">
+							<div class="admin-list__item">Tiago Pereira</div>
+							<div class="admin-list__additional">Especialidade</div>
+						</div>
+						<!-- Client -->
+						<div class="admin-list-block">
+							<div class="admin-list__item">Alex Demchine</div>
+							<div class="admin-list__additional">email</div>
+							<div class="admin-list__additional">telemóvel</div>
+						</div>
+						<!-- Data -->
+						<div class="admin-list-block">
+							<div class="admin-list__item">
+								<span>12/08/16</span>
+								<span>8H00</span>
+							</div>
+						</div>
+						<!-- Show the opened review -->
+						<div class="admin-list-block">
+							<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Ver e alterar dados</a>
+						</div>
+					</li>
+					<!-- New line-3 Deleted appointment -->
+					<li class="admin-list-line disabled">
+						<!-- Doctor -->
+						<div class="admin-list-block">
+							<div class="admin-list__item">Tiago Pereira</div>
+							<div class="admin-list__additional">Especialidade</div>
+						</div>
+						<!-- Client -->
+						<div class="admin-list-block">
+							<div class="admin-list__item">Alex Demchine</div>
+							<div class="admin-list__additional">email</div>
+							<div class="admin-list__additional">telemóvel</div>
+						</div>
+						<!-- Data -->
+						<div class="admin-list-block">
+							<div class="admin-list__item">
+								<span>12/08/16</span>
+								<span>8H00</span>
+							</div>
+						</div>
+						<!-- Show the opened review -->
+						<div class="admin-list-block">
+							<a class="edit"><i class="fa fa-pencil" aria-hidden="true"></i>Ver dados</a>
+						</div>
+					</li>
+				</ul>
+				<!-- Pagination -->
+				<ul class="page-nav">
+					<!-- Previous page -->
+					<li class="page-nav__switch-page page-nav__switch-page--prev">
+						<a href="">Página anterior</a>
+					</li>
+					<li class="page-nav__item">
+						<a href="">1</a>
+					</li>
+					<li class="page-nav__item page-nav__item--skip">
+						<a>...</a>
+					</li>
+					<li class="page-nav__item">
+						<a href="">6</a>
+					</li>
+					<li class="page-nav__item page-nav__item--active">
+						<a href="">7</a>
+					</li>
+					<li class="page-nav__item">
+						<a href="">8</a>
+					</li>
+					<li class="page-nav__item">
+						<a href="">9</a>
+					</li>
+					<li class="page-nav__item">
+						<a href="">10</a>
+					</li>
+					<li class="page-nav__item page-nav__item--skip">
+						<a>...</a>
+					</li>
+					<li class="page-nav__item">
+						<a href="">12</a>
+					</li>
+					<!-- Next page -->
+					<li class="page-nav__switch-page page-nav__switch-page--next">
+						<a href="">Página seguinte</a>
+					</li>
+				</ul>
+			</section>
+		</section>
+	</div>
+	<!-- Alert_success -->
+	<div class="alert invisible">
+		<div class="alert-block alert-block--success">
+			<h2 class="alert__title">Sucesso</h2>
+			<p class="alert__text alert__text--additional">Accepted</p>
+			<p class="alert__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam ornare quam non enim faucibus dictum. Curabitur sit amet aliquam nibh. Sed tincidunt rhoncus leo et convallis. Quisque sodales magna ac tellus sollicitudin, eu congue purus consequat. Etiam finibus, metus sit amet ultricies egestas, metus lectus congue metus, id suscipit magna erat sit amet eros. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Morbi nec vestibulum orci. Nam erat massa, porttitor sit amet faucibus et, tincidunt eget purus. Morbi sed odio id arcu vulputate vulputate. Proin vestibulum finibus ex, at faucibus nulla lacinia non. In sagittis ipsum diam, et pellentesque ante interdum nec.</p>
+			<button class="btn btn--center">
+				<span>Fechar</span>
+			</button>
+			<a class="alert__close">
+				<i class="fa fa-close" aria-hidden="true"></i>
+			</a>
+		</div>
+	</div>
+
+	<!-- Alert_fail -->
+	<div class="alert invisible">
+		<div class="alert-block alert-block--fail">
+			<h2 class="alert__title">
+				<span>Erro</span>
+				<span class="thin">Critico</span>
+			</h2>
+			<p class="alert__text alert__text--additional">Not Acceptable</p>
+			<p class="alert__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam ornare quam non enim faucibus dictum. Curabitur sit amet aliquam nibh. Sed tincidunt rhoncus leo et convallis. Quisque sodales magna ac tellus sollicitudin, eu congue purus consequat. Etiam finibus, metus sit amet ultricies egestas, metus lectus congue metus, id suscipit magna erat sit amet eros. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Morbi nec vestibulum orci. Nam erat massa, porttitor sit amet faucibus et, tincidunt eget purus. Morbi sed odio id arcu vulputate vulputate. Proin vestibulum finibus ex, at faucibus nulla lacinia non. In sagittis ipsum diam, et pellentesque ante interdum nec.</p>
+			<p class="alert__text alert__text--error">
+				<span>Se o erro aparecer novamente, por favor escreva para o</span>
+				<a>Suporte ao Cliente</a>
+			</p>
+			<button class="btn btn--center">
+				<span>Fechar</span>
+			</button>
+			<a class="alert__close">
+				<i class="fa fa-close" aria-hidden="true"></i>
+			</a>
+		</div>
+	</div>
+
+	<!-- Alert_confirm -->
+	<div class="alert invisible">
+		<div class="alert-block alert-block--confirm">
+			<h2 class="alert__title">Eliminar marcação?</h2>
+			<p class="alert__text alert__text--additional">Você na verdade quer eliminar o seu marcação?</p>
+			<ul class="alert-info">
+				<li class="alert-info-block">
+					<div class="alert-info__label">Nome do médico</div>
+					<div class="alert-info__value">
+						<span class="alert-info__main">Tiago Pereira</span>
+						<div class="alert-info__additional">Especialidade</div>
+					</div>
+				</li>
+				<li class="alert-info-block">
+					<div class="alert-info__label">Nome do cliente</div>
+					<div class="alert-info__value">
+						<span class="alert-info__main">Alex Demchine</span>
+						<div class="alert-info__additional">email</div>
+						<div class="alert-info__additional">telemóvel</div>
+					</div>
+				</li>
+				<li class="alert-info-block">
+					<div class="alert-info__label">Data e hora do consulta</div>
+					<div class="alert-info__value">
+						<span class="alert-info__main">12/08/16</span>
+						<span class="alert-info__main">8H00</span>
+					</div>
+				</li>
+			</ul>
+			<p class="alert__text alert__text--warning">
+				<span class="attention">Atenção!</span>
+				<span>Você não pode cancelar a sua escolha</span>
+			</p>
+			<button class="btn btn--yes">
+				<span>Sim</span>
+			</button>
+			<button class="btn btn--no">
+				<span>Não</span>
+			</button>
+			<a class="alert__close">
+				<i class="fa fa-close" aria-hidden="true"></i>
+			</a>
+		</div>
+	</div>
+
+</body>
+</html>
