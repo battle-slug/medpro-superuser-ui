@@ -33,6 +33,9 @@
         text-align: center;
         @include font($font-light, $font-16);
       }
+      span {
+        margin-left: 5px;
+      }
     }
   }
 }

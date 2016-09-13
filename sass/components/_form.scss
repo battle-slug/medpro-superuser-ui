@@ -8,18 +8,17 @@
 	@extend .brd-top;
 	&-options {
     @include display-flex;
-    .form-item {
-      margin-bottom: 0; //Reset .form styles
-    }
     &-radio {
       width: $common-form-input-width;
       .form__item {
         flex-grow: 1;
+				margin-bottom: 0; //Reset .form styles
       }
     }
     // For the appoinments page
     &--appointments {
       margin-left: auto;
+			margin-bottom: 10px;
     }
 	}
 	&__title {

@@ -1,0 +1,15 @@
+var React = require('react');
+
+var AddEditClinic = React.createClass({
+
+    render: function () {
+        return (
+          <a className="add-edit">
+            <i className="fa fa-plus" aria-hidden="true"></i>
+            <span>Registar nova clínica</span>
+          </a>
+        )
+    }
+});
+
+module.exports = AddEditClinic;

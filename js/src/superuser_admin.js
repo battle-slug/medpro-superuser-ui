@@ -8,7 +8,7 @@ import { browserHistory } from 'react-router'
 require("../../sass/full.scss");
 import {setTabReducer} from './components/reducers.js'
 var createStore = require('redux').createStore;
-import TestComponent from './components/TestComponent.js';
+import RegisteredClinicsPage from './components/RegisteredClinicsPage.js';
 
 
 var initialState = {
@@ -20,7 +20,7 @@ const store = createStore(setTabReducer, window.__INITIAL_STATE__);
 
 ReactDOM.render(<Provider store={store}>
         <Router history={browserHistory}>
-            <Route path="/" component={TestComponent}/>
-            <Route path="/superuser_administration/" component={TestComponent}/>
+            <Route path="/" component={RegisteredClinicsPage}/>
+            <Route path="/superuser_administration/" component={RegisteredClinicsPage}/>
         </Router>
     </Provider >, document.getElementById("react_target"));

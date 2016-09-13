@@ -277,7 +277,7 @@ body {
 	i {
 		position: relative; //Нужно только, чтобы задать элементу z-index повыше
 		z-index: 110;
-		color: $cyan;
+		color: darken($cyan, 10%);
 		cursor: pointer;
 		margin-left: 5px; //Experiment
 		&:hover {
@@ -292,7 +292,8 @@ body {
 		padding: 20px 12px 15px;
 		top: 0;
 		left: 0;
-		background: $cyan;
+		background: $white;
+		@extend .brd;
 		border-radius: 5px;
 		line-height: 1.5;
 		@include font-color($font-light, $font-13, $dark-grey-text);
@@ -314,6 +315,7 @@ body {
 	@include font-color($font-light, $font-14, $dark-grey-text);
 	i {
 		color: $red;
+		margin-right: 5px;
 	}
 }
 // 100% width for some fields
@@ -352,6 +354,61 @@ body {
 	}
 	&-not-in-search {
 		color: $red;
+	}
+}
+
+.status {
+	position: relative;
+	&--paid, &--in-search, &--not-in-search {
+		&:before {
+			left: 35%; //Experiment
+		}
+	}
+	&--paid {
+		&:before {
+			@include pseudo-icon("\f153");
+			color: $yellow;
+		}
+	}
+	&--in-search {
+		&:before {
+			@include pseudo-icon("\f00d");
+			color: $green;
+		}
+	}
+	&--not-in-search {
+		&:before {
+			@include pseudo-icon("\f00c");
+			color: $red;
+		}
+	}
+	&-clinic {
+		& > * {
+			@extend .mixin-pseudo;
+			width: 16px;
+			height: 16px;
+			left: 30%;
+		}
+		&--inactive {
+			& > * {
+				content: url("../images/icon-status-inactive.svg");
+			}
+		}
+		&--completed {
+			& > * {
+				content: url("../images/icon-status-completed.svg");
+			}
+		}
+		&--registered {
+			& > * {
+				content: url("../images/icon-status-registered.svg");
+			}
+		}
+		&--visited {
+			& > * {
+				content: url("../images/icon-status-visited.svg");
+			}
+		}
 	}
 }
 //Not mine!
