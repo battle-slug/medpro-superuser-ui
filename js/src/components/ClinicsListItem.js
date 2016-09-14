@@ -1,6 +1,6 @@
 var React = require('react');
 
-var RegisteredClinicsListItem = React.createClass({
+var ClinicsListItem = React.createClass({
 
     render: function () {
         return (
@@ -48,4 +48,4 @@ var RegisteredClinicsListItem = React.createClass({
     }
 });
 
-module.exports = RegisteredClinicsListItem;
+module.exports = ClinicsListItem;

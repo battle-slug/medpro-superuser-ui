@@ -2,7 +2,7 @@ var React = require('react');
 var Select = require('react-select');
 var Datetime = require('react-datetime');
 
-var RegisteredClinicsForm = React.createClass({
+var ClinicsAddEditForm = React.createClass({
 
     render: function () {
         return (
@@ -191,4 +191,4 @@ var RegisteredClinicsForm = React.createClass({
     }
 });
 
-module.exports = RegisteredClinicsForm;
+module.exports = ClinicsAddEditForm;

@@ -1,8 +1,8 @@
 var React = require('react');
 
-var RegisteredClinicsListItem = require('./RegisteredClinicsListItem.js');
+var ClinicsListItem = require('./ClinicsListItem.js');
 
-var RegisteredClinicsList = React.createClass({
+var ClinicsList = React.createClass({
 
     render: function () {
         return (
@@ -46,10 +46,10 @@ var RegisteredClinicsList = React.createClass({
                 <div className="admin-list__title"></div>
               </div>
             </li>
-            <RegisteredClinicsListItem/>
+            <ClinicsListItem/>
           </ul>
         )
     }
 });
 
-module.exports = RegisteredClinicsList;
+module.exports = ClinicsList;

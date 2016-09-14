@@ -1,6 +1,6 @@
 var React = require('react');
 
-var AddEditClinic = React.createClass({
+var AddEditClinicButton = React.createClass({
 
     render: function () {
         return (
@@ -12,4 +12,4 @@ var AddEditClinic = React.createClass({
     }
 });
 
-module.exports = AddEditClinic;
+module.exports = AddEditClinicButton;

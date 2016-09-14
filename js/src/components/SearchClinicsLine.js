@@ -2,7 +2,7 @@ var React = require('react');
 var Select = require('react-select');
 var Datetime = require('react-datetime');
 
-var SearchRegisteredClinicsLine = React.createClass({
+var SearchClinicsLine = React.createClass({
 
     render: function () {
         return (
@@ -24,4 +24,4 @@ var SearchRegisteredClinicsLine = React.createClass({
     }
 });
 
-module.exports = SearchRegisteredClinicsLine;
+module.exports = SearchClinicsLine;
