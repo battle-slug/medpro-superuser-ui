@@ -10,17 +10,45 @@ import {setTabReducer} from './components/reducers.js'
 var createStore = require('redux').createStore;
 import RegisteredClinicsPage from './components/RegisteredClinicsPage.js';
 
-
 var initialState = {
+    clinics: {
+        "totalFound": 12, "currentPage": 4, "maxPage": 12, "resultList": [{
+            "clinic_id": 1, "commercial_name": "Completely new Name", "image": "sony", "region": {
+                "region_id": 5, "regName": "Braga"
+            }, "numberOfDoctors": 3, "state": {
+                "state_id": 1, "type": "ACTIVE"
+            }, "package": null, "created": "05/11/2011", "createdUser": null,
+            "lastLogin": "05/11/2011", "lastEdited": "05/11/2011", "lastEditedUser": "Tiago"
+        }, {
+            "clinic_id": 2, "commercial_name": "afjjajaafjafk;fkl;", "image": "sony", "region": {
+                "region_id": 5, "regName": "Braga"
+            }, "numberOfDoctors": 3, "state": {
+                "state_id": 1, "type": "ACTIVE"
+            }, "package": null, "created": "05/11/2011", "createdUser": null,
+            "lastLogin": "05/11/2011", "lastEdited": "05/11/2011", "lastEditedUser": "Tiago"
+        }, {
+            "clinic_id": 3, "commercial_name": "Another clinic", "image": "sony", "region": {
+                "region_id": 5, "regName": "Braga"
+            }, "numberOfDoctors": 3, "state": {
+                "state_id": 1, "type": "ACTIVE"
+            }, "package": null, "created": "05/11/2011", "createdUser": null,
+            "lastLogin": "05/11/2011", "lastEdited": "05/11/2011", "lastEditedUser": "Tiago"
+        }, {
+            "clinic_id": 4, "commercial_name": "Fucking clinic", "image": "sony", "region": {
+                "region_id": 5, "regName": "Braga"
+            }, "numberOfDoctors": 3, "state": {
+                "state_id": 1, "type": "ACTIVE"
+            }, "package": null, "created": "05/11/2011", "createdUser": null,
+            "lastLogin": "05/11/2011", "lastEdited": "05/11/2011", "lastEditedUser": "Tiago"
+        }]
+    }
+    };
 
-};
-
-window.__INITIAL_STATE__ = initialState;
-const store = createStore(setTabReducer, window.__INITIAL_STATE__);
+const store = createStore(setTabReducer, initialState);
 
 ReactDOM.render(<Provider store={store}>
-        <Router history={browserHistory}>
-            <Route path="/" component={RegisteredClinicsPage}/>
-            <Route path="/superuser_administration/" component={RegisteredClinicsPage}/>
-        </Router>
-    </Provider >, document.getElementById("react_target"));
+    <Router history={browserHistory}>
+        <Route path="/" component={RegisteredClinicsPage}/>
+        <Route path="/superuser_administration/" component={RegisteredClinicsPage}/>
+    </Router>
+</Provider >, document.getElementById("react_target"));
