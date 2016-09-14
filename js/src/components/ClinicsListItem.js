@@ -1,5 +1,8 @@
 var React = require('react');
 
+// var mapStateToProps = require('./mapstatetoprops');
+import {mapStateToProps} from './mapstatetoprops.js';
+
 var ClinicsListItem = React.createClass({
 
     render: function () {
@@ -7,19 +10,19 @@ var ClinicsListItem = React.createClass({
           <li className="admin-list-line">
 
             <div className="admin-list-block">
-              <div className="admin-list__item">Cardiobraga Cardiobraga Cardiobraga Cardiobraga</div>
+              <div className="admin-list__item">{this.props.data.commercial_name}</div>
             </div>
 
             <div className="admin-list-block">
-              <div className="admin-list__item">Braga</div>
+              <div className="admin-list__item">{this.props.data.region.regName}</div>
             </div>
 
             <div className="admin-list-block">
-              <div className="admin-list__item">24/08/16</div>
+              <div className="admin-list__item">{this.props.data.created}</div>
             </div>
 
             <div className="admin-list-block">
-              <div className="admin-list__item">3</div>
+              <div className="admin-list__item"></div>
             </div>
 
             <div className="admin-list-block status status--paid">

@@ -2,15 +2,15 @@ var React = require('react');
 var ReactDOM = require('react-dom');
 var connect = require('react-redux').connect;
 
-var Tabs = require('./Tabs.js');
-var SearchClinicsLine = require('./SearchClinicsLine.js');
-// var LegendRegisteredClinics = require('./LegendRegisteredClinics.js');
-var AddEditClinicButton = require('./AddEditClinicButton.js');
-var ClinicsList = require('./ClinicsList.js');
-var ClinicsAddEditForm = require('./ClinicsAddEditForm.js');
-var PageList = require('./PageList.js');
-import {mapStateToProps} from './mapstatetoprops.js';
+var Tabs = require('./Tabs');
+var SearchClinicsLine = require('./SearchClinicsLine');
+var AddEditClinicButton = require('./AddEditClinicButton');
+var ClinicsList = require('./ClinicsList');
+var ClinicsAddEditForm = require('./ClinicsAddEditForm');
+var PageList = require('./PageList');
 
+// var mapStateToProps = require('./mapstatetoprops');
+import {mapStateToProps} from './mapstatetoprops.js';
 var ClinicsPageContainer = React.createClass({
 
     getInitialState: function () {
