@@ -9,6 +9,8 @@ var ClinicsList = React.createClass({
     render: function () {
 
         var clinicsItemsNodes = this.props.clinics.resultList.map(listItem =>
+            // you need to declare which property will be the unique key of the component
+            // please read some tutorial again
           <ClinicsListItem data={listItem}/>
         );
 
@@ -53,7 +55,6 @@ var ClinicsList = React.createClass({
                 <div className="admin-list__title"></div>
               </div>
             </li>
-            // <ClinicsListItem/>
             {clinicsItemsNodes}
           </ul>
         )

@@ -16,8 +16,12 @@ var ClinicsPageContainer = React.createClass({
     getInitialState: function () {
         return ({})
     },
-// clinics array is visible in this component as 'this.props.clinics' (without quotes)
+    // clinics array is visible in this component as 'this.props.clinics' (without quotes)
+    // you need to pass it further. If you don't do that explicitly, it will not be visible to the
+    // next level of components.
     render: function () {
+        // you can do this inside any component to see if it can see this properties.
+        console.log('this.props.clinics', this.props.clinics);
         return (
             <div className="container">
                 <Tabs/>
