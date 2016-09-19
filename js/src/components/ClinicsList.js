@@ -54,7 +54,6 @@ var ClinicsList = React.createClass({
                 <div className="admin-list__title"></div>
               </div>
             </li>
-            {/*<ClinicsListItem/>*/}
             {clinicsItemsNodes}
           </ul>
         )
