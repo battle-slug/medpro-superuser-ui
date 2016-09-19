@@ -9,7 +9,7 @@ var ClinicsAddEditForm = React.createClass({
           <form className="modal-form">
               <h2 className="form__title">Registar/editar clínica</h2>
 
-              <a className="cancel">
+              <a className="cancel" onClick={this.props.handleAddEdit}>
                   <i className="fa fa-close" aria-hidden="true"></i>
                   <span>Fechar forma e acabar mudanças</span>
               </a>

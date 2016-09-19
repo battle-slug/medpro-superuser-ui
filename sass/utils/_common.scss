@@ -2,14 +2,11 @@
 // Common styles
 html {
 	// min-height: 100vh;
+	 overflow-y: scroll;
 }
 body {
 	position: relative;
-	// min-height: 100vh;
 	background-color: white;
-	// @include display-flex;
-	// @include flex-direction(column);
-	// @include justify-content(space-between);
 	background-image: url("../images/main_bg.png");
 }
 * {
@@ -131,6 +128,7 @@ body {
 	text-align: center;
 	text-transform: uppercase;
 	text-decoration: none;
+	@extend .smooth-hover;
 	&:hover {
 		background: $darkgreen;
 	}
@@ -372,13 +370,13 @@ body {
 	}
 	&--in-search {
 		&:before {
-			@include pseudo-icon("\f00d");
+			@include pseudo-icon("\f00c");
 			color: $green;
 		}
 	}
 	&--not-in-search {
 		&:before {
-			@include pseudo-icon("\f00c");
+			@include pseudo-icon("\f00d");
 			color: $red;
 		}
 	}

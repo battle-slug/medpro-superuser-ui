@@ -1,7 +1,7 @@
 var React = require('react');
 
 var ClinicsListItem = require('./ClinicsListItem');
-// var mapStateToProps = require('./mapstatetoprops');
+
 import {mapStateToProps} from './mapstatetoprops.js';
 
 var ClinicsList = React.createClass({
@@ -9,7 +9,8 @@ var ClinicsList = React.createClass({
     render: function () {
 
         var clinicsItemsNodes = this.props.clinics.resultList.map(listItem =>
-          <ClinicsListItem data={listItem}/>
+          <ClinicsListItem  key={listItem.clinic_id}
+                            data={listItem}/>
         );
 
         return (
@@ -53,7 +54,7 @@ var ClinicsList = React.createClass({
                 <div className="admin-list__title"></div>
               </div>
             </li>
-            // <ClinicsListItem/>
+            {/*<ClinicsListItem/>*/}
             {clinicsItemsNodes}
           </ul>
         )

@@ -2,7 +2,7 @@ var React = require('react');
 var Link = require('react-router').Link;
 
 function formQuery(queryParams, page) {
-    console.log('formQuery', queryParams, page);
+    // console.log('formQuery', queryParams, page);
     var queryParamsCopy = JSON.parse(JSON.stringify(queryParams));
     queryParamsCopy.page = page;
     return queryParamsCopy;

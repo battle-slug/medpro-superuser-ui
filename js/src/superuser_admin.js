@@ -13,8 +13,8 @@ var ClinicsPage = require('./components/ClinicsPage.js');
 
 var initialState = {
     clinics: {
-        "totalFound": 12, "currentPage": 4, "maxPage": 12, "resultList": [{
-            "clinic_id": 1, "commercial_name": "Completely new Name", "image": "sony", "region": {
+        "totalFound": 12, "currentPage": 4, "maxPage": 12, "queryParams": {}, "resultList": [{
+            "clinic_id": 1, "commercial_name": "Completely new very very long name", "image": "sony", "region": {
                 "region_id": 5, "regName": "Braga"
             }, "numberOfDoctors": 3, "state": {
                 "state_id": 1, "type": "ACTIVE"

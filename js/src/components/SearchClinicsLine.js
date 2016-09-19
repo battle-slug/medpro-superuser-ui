@@ -6,20 +6,17 @@ var SearchClinicsLine = React.createClass({
 
     render: function () {
         return (
-            <section className="main-header">
-
-              <a className="logo-admin" href="#"></a>
-              <div className="select-search">
-                <Select/>
-                <Select/>
-              </div>
-
-              <div className="select-period">
-                <span className="select-period__label">Choose period</span>
-                <Datetime/>
-                <Datetime/>
-              </div>
-            </section>
+            <div>
+                <div className="select-search">
+                    <Select/>
+                    <Select/>
+                </div>
+                <div className="select-period">
+                    <span className="select-period__label">Choose period</span>
+                    <Datetime/>
+                    <Datetime/>
+                </div>
+            </div>  
         )
     }
 });
