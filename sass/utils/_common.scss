@@ -295,6 +295,7 @@ body {
 		border-radius: 5px;
 		line-height: 1.5;
 		@include font-color($font-light, $font-13, $dark-grey-text);
+		white-space: nowrap;
 	}
 	// Click shows tip
 	&:focus {
