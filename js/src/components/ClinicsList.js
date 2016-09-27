@@ -10,7 +10,8 @@ var ClinicsList = React.createClass({
 
         var clinicsItemsNodes = this.props.clinics.resultList.map(listItem =>
           <ClinicsListItem  key={listItem.clinic_id}
-                            data={listItem}/>
+                            data={listItem}
+                            handleEditClinic={this.props.handleEditClinic}/>
         );
 
         return (

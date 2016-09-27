@@ -41,7 +41,7 @@ var ClinicsListItem = React.createClass({
             </div>
 
             <div className="admin-list-block">
-              <a>
+              <a onClick={this.props.handleEditClinic.bind(null, this.props.data.clinic_id)}>
                 <i className="fa fa-pencil icon-edit" aria-hidden="true"></i>
               </a>
             </div>

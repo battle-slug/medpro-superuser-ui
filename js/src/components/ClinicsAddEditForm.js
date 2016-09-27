@@ -19,22 +19,22 @@ var ClinicsAddEditForm = React.createClass({
 
                   <div className="modal-form__item full-width">
                       <label htmlFor="1">Escreve o nome</label>
-                      <input type="text" id="1" placeholder="Nome"/>
+                      <input type="text" id="1" placeholder="Nome" value={this.props.data.commercial_name}/>
                   </div>
 
                   <div className="modal-form__item full-width">
                       <label htmlFor="2">Endereço</label>
-                      <input type="text" id="2" placeholder="Escreve a morada"/>
+                      <input type="text" id="2" placeholder="Escreve a morada" value={this.props.data.region.regName}/>
                   </div>
 
                   <div className="modal-form__item">
                       <label htmlFor="4">NIF</label>
-                      <input type="text" id="4" placeholder="Escreve o NIF"/>
+                      <input type="text" id="4" placeholder="Escreve o NIF" value={this.props.data.nif}/>
                   </div>
 
                   <div className="modal-form__item">
                       <label htmlFor="3">Telefone</label>
-                      <input type="text" id="3" placeholder="Escreve o telefone"/>
+                      <input type="text" id="3" placeholder="Escreve o telefone" value={this.props.data.phone}/>
                       <a className="add-new-line">Adicionar</a>
                   </div>
 

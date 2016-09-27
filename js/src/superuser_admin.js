@@ -9,7 +9,6 @@ require("../../sass/full.scss");
 import {setTabReducer} from './components/reducers.js'
 var createStore = require('redux').createStore;
 var ClinicsPage = require('./components/ClinicsPage.js');
-// import ClinicsPage from './components/RegisteredClinicsPage.js';
 
 var initialState = {
     clinics: {
