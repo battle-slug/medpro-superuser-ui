@@ -18,12 +18,26 @@ var ClinicsPageContainer = React.createClass({
           hideForm: true,
           editFormData: {},
           defaultData: {
-              "clinic_id": 2, "commercial_name": "A lot of stupid letters", "image": "sony", "region": {
-                  "region_id": 5, "regName": "Braga"
-              }, "nif": 1234567890, "phone": 9876543210, "numberOfDoctors": 3, "state": {
-                  "state_id": 1, "type": "ACTIVE"
-              }, "package": null, "created": "05/11/2011", "createdUser": null,
-              "lastLogin": "05/11/2011", "lastEdited": "05/11/2011", "lastEditedUser": "Tiago"
+              'clinic_id': 2,
+              'commercial_name': 'A lot of stupid letters',
+              'image': 'sony',
+              'region': {
+                  'region_id': 5,
+                  'regName': 'Braga'
+              },
+              'nif': 1234567890,
+              'phone': 9876543210,
+              'numberOfDoctors': 3,
+              'state': {
+                  'state_id': 1,
+                  'type': 'ACTIVE'
+              },
+              'package': null,
+              'created': '05/11/2011',
+              'createdUser': null,
+              'lastLogin': '05/11/2011',
+              'lastEdited': '05/11/2011',
+              'lastEditedUser': 'Tiago'
           }
         }
     },
@@ -32,7 +46,9 @@ var ClinicsPageContainer = React.createClass({
         var newState = this.state.hideForm === true ? false : true;
         this.setState({
           hideForm: newState,
-          editFormData: {}
+          editFormData: {
+            'region': {}
+          }
         });
     },
 
