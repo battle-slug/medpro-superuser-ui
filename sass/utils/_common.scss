@@ -12,11 +12,34 @@ body {
 * {
 	font-family: $font-norm;
 }
+
+// Temporarу solution
+#header {
+	// width: 850px;
+	// margin: 0 auto;
+	height: 100px;
+	@include flex(0, 0, auto);
+	@include display-flex;
+	@include flex-direction(row);
+	@include justify-content(space-between);
+	@include align-items(center);
+	background: $white;
+
+	.logo {
+		margin: 0 auto;
+	}
+}
+
 // Common container for all admin pages
 .container {
 	margin: 30px auto;
 	width: $content-width;
 	@include flex-grow(1);
+
+	&-error {
+		margin: 0 auto;
+		background: $white;
+	}
 }
 .main {
 	padding: 20px 25px;
@@ -416,7 +439,7 @@ body {
 	@include display-flex;
 	@include flex-direction(column);
 	@include justify-content(flex-start);
-	color: white;
+	// color: white;
 	.logo {
 		display: block;
 		width: 95px;

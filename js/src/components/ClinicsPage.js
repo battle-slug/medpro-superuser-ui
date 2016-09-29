@@ -16,29 +16,7 @@ var ClinicsPageContainer = React.createClass({
     getInitialState: function () {
         return {
           hideForm: true,
-          editFormData: {},
-          defaultData: {
-              'clinic_id': 2,
-              'commercial_name': 'A lot of stupid letters',
-              'image': 'sony',
-              'region': {
-                  'region_id': 5,
-                  'regName': 'Braga'
-              },
-              'nif': 1234567890,
-              'phone': 9876543210,
-              'numberOfDoctors': 3,
-              'state': {
-                  'state_id': 1,
-                  'type': 'ACTIVE'
-              },
-              'package': null,
-              'created': '05/11/2011',
-              'createdUser': null,
-              'lastLogin': '05/11/2011',
-              'lastEdited': '05/11/2011',
-              'lastEditedUser': 'Tiago'
-          }
+          editFormData: {}
         }
     },
 
@@ -53,8 +31,12 @@ var ClinicsPageContainer = React.createClass({
     },
 
     handleEditClinic: function (id) {
-      console.log('clinic id', id);
-      var tempData = JSON.parse(JSON.stringify(this.state.defaultData));
+      for (var i = 0; i < this.props.clinics.resultList.length; i++) {
+        if (id === this.props.clinics.resultList[i].clinic_id) {
+          var tempData = JSON.parse(JSON.stringify(this.props.clinics.resultList[i]));
+          break;
+        }
+      }
       this.setState({
         hideForm: false,
         editFormData: tempData

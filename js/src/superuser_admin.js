@@ -5,41 +5,71 @@ var Route = require('react-router').Route;
 var Provider = require('react-redux').Provider;
 import { browserHistory } from 'react-router'
 
-require("../../sass/full.scss");
+require('../../sass/full.scss');
 import {setTabReducer} from './components/reducers.js'
 var createStore = require('redux').createStore;
 var ClinicsPage = require('./components/ClinicsPage.js');
 
 var initialState = {
     clinics: {
-        "totalFound": 12, "currentPage": 4, "maxPage": 12, "queryParams": {}, "resultList": [{
-            "clinic_id": 1, "commercial_name": "Completely new very very long name", "image": "sony", "region": {
-                "region_id": 5, "regName": "Braga"
-            }, "numberOfDoctors": 3, "state": {
-                "state_id": 1, "type": "ACTIVE"
-            }, "package": null, "created": "05/11/2011", "createdUser": null,
-            "lastLogin": "05/11/2011", "lastEdited": "05/11/2011", "lastEditedUser": "Tiago"
+        'totalFound': 12,
+        'currentPage': 4,
+        'maxPage': 12,
+        'queryParams': {},
+        'resultList': [{
+            'clinic_id': 100,
+            'commercial_name': 'Completely new very very long name',
+            'image': 'sony',
+            'region': {
+                'region_id': 5,
+                'regName': 'Braga'
+            },
+            'nif': '1234567890',
+            'phone': '+79265554433',
+            'numberOfDoctors': 3,
+            'state': {
+                'state_id': 1,
+                'type': 'ACTIVE'
+            },
+            'package': null,
+            'created': '05/11/2011',
+            'createdUser': null,
+            'lastLogin': '05/11/2011',
+            'lastEdited': '05/11/2011',
+            'lastEditedUser': 'Tiago'
         }, {
-            "clinic_id": 2, "commercial_name": "afjjajaafjafk;fkl;", "image": "sony", "region": {
-                "region_id": 5, "regName": "Braga"
-            }, "numberOfDoctors": 3, "state": {
-                "state_id": 1, "type": "ACTIVE"
-            }, "package": null, "created": "05/11/2011", "createdUser": null,
-            "lastLogin": "05/11/2011", "lastEdited": "05/11/2011", "lastEditedUser": "Tiago"
+            'clinic_id': 101,
+            'commercial_name': 'This is Sparta!!!',
+            'image': 'sony',
+            'region': {
+                'region_id': 5,
+                'regName': 'Braga'
+            },
+            'nif': '0987654321',
+            'phone': '+79265552211',
+            'numberOfDoctors': 3,
+            'state': {
+                'state_id': 1, 'type': 'ACTIVE'
+            }, 'package': null,
+            'created': '05/11/2011',
+            'createdUser': null,
+            'lastLogin': '05/11/2011',
+            'lastEdited': '05/11/2011',
+            'lastEditedUser': 'Tiago'
         }, {
-            "clinic_id": 3, "commercial_name": "Another clinic", "image": "sony", "region": {
-                "region_id": 5, "regName": "Braga"
-            }, "numberOfDoctors": 3, "state": {
-                "state_id": 1, "type": "ACTIVE"
-            }, "package": null, "created": "05/11/2011", "createdUser": null,
-            "lastLogin": "05/11/2011", "lastEdited": "05/11/2011", "lastEditedUser": "Tiago"
+            'clinic_id': 102, 'commercial_name': 'Another clinic', 'image': 'sony', 'region': {
+                'region_id': 5, 'regName': 'Braga'
+            }, 'numberOfDoctors': 3, 'state': {
+                'state_id': 1, 'type': 'ACTIVE'
+            }, 'package': null, 'created': '05/11/2011', 'createdUser': null,
+            'lastLogin': '05/11/2011', 'lastEdited': '05/11/2011', 'lastEditedUser': 'Tiago'
         }, {
-            "clinic_id": 4, "commercial_name": "Fucking clinic", "image": "sony", "region": {
-                "region_id": 5, "regName": "Braga"
-            }, "numberOfDoctors": 3, "state": {
-                "state_id": 1, "type": "ACTIVE"
-            }, "package": null, "created": "05/11/2011", "createdUser": null,
-            "lastLogin": "05/11/2011", "lastEdited": "05/11/2011", "lastEditedUser": "Tiago"
+            'clinic_id': 103, 'commercial_name': 'Fucking clinic', 'image': 'sony', 'region': {
+                'region_id': 5, 'regName': 'Braga'
+            }, 'numberOfDoctors': 3, 'state': {
+                'state_id': 1, 'type': 'ACTIVE'
+            }, 'package': null, 'created': '05/11/2011', 'createdUser': null,
+            'lastLogin': '05/11/2011', 'lastEdited': '05/11/2011', 'lastEditedUser': 'Tiago'
         }]
     }
     };
@@ -48,7 +78,7 @@ const store = createStore(setTabReducer, initialState);
 
 ReactDOM.render(<Provider store={store}>
     <Router history={browserHistory}>
-        <Route path="/" component={ClinicsPage}/>
-        <Route path="/superuser_administration/" component={ClinicsPage}/>
+        <Route path='/' component={ClinicsPage}/>
+        <Route path='/superuser_administration/' component={ClinicsPage}/>
     </Router>
-</Provider >, document.getElementById("react_target"));
+</Provider >, document.getElementById('react_target'));
