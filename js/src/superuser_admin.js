@@ -10,10 +10,14 @@ import {setTabReducer} from './components/reducers.js'
 var createStore = require('redux').createStore;
 var ClinicsPage = require('./components/ClinicsPage.js');
 
+import {setClinicsList, setOptionsInsuranceCompanies, setSpecialities, setOptionsRegions} from './components/actions.js'
+import {hideMessage, showMessage, loadDataFromServer} from './components/utils.js'
+
 var initialState = {
     clinics: {
         "totalFound": 12, "currentPage": 4, "maxPage": 12, "queryParams": {}, "resultList": [{
-            "clinic_id": 1, "commercial_name": "Completely new very very long name", "image": "sony", "region": {
+            "clinic_id": 1, "commercial_name": "Completely new very very long name",
+            "image": "sony", "region": {
                 "region_id": 5, "regName": "Braga"
             }, "numberOfDoctors": 3, "state": {
                 "state_id": 1, "type": "ACTIVE"
@@ -42,9 +46,33 @@ var initialState = {
             "lastLogin": "05/11/2011", "lastEdited": "05/11/2011", "lastEditedUser": "Tiago"
         }]
     }
-    };
+};
 
 const store = createStore(setTabReducer, initialState);
+
+function init() {
+    document.getElementById('fail-alert-close').addEventListener('click',
+        hideMessage.bind(null, 'fail'));
+    document.getElementById('success-alert-close').addEventListener('click',
+        hideMessage.bind(null, 'success'));
+    document.getElementById('confirm-alert-close').addEventListener('click',
+        hideMessage.bind(null, 'confirm'));
+    document.getElementById('fail-alert-closeButton').addEventListener('click',
+        hideMessage.bind(null, 'fail'));
+    document.getElementById('success-alert-closeButton').addEventListener('click',
+        hideMessage.bind(null, 'success'));
+    document.getElementById('confirm-alert-closeButton').addEventListener('click',
+        hideMessage.bind(null, 'confirm'));
+
+    loadDataFromServer('/api/inscompanies' ,store.dispatch, setOptionsInsuranceCompanies);
+    loadDataFromServer('/api/specialities' ,store.dispatch, setSpecialities);
+    loadDataFromServer('/api/regions/' ,store.dispatch, setOptionsRegions);
+    loadDataFromServer('/api/superuser/clinics' ,store.dispatch, setClinicsList);
+
+
+}
+
+
 
 ReactDOM.render(<Provider store={store}>
     <Router history={browserHistory}>
