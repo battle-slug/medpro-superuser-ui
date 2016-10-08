@@ -37,6 +37,12 @@ export function setTabReducer(state = initialState, action = {}) {
                 optionsRegions: action.data
             };
 
+        case 'CLINICS':
+            return {
+                ...state,
+                clinics: action.data
+            };
+
         default:
             return state;
     }

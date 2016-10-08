@@ -8,7 +8,7 @@ var ClinicsList = React.createClass({
 
     render: function () {
 
-        var clinicsItemsNodes = this.props.clinics.resultList.map(listItem =>
+        var clinicsItemsNodes = this.props.clinics.resultSet.map(listItem =>
           <ClinicsListItem  key={listItem.clinic_id}
                             data={listItem}
                             handleEditClinic={this.props.handleEditClinic}/>

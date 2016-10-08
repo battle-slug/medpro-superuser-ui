@@ -13,13 +13,15 @@ var ClinicsPage = require('./components/ClinicsPage.js');
 import {setClinicsList, setOptionsInsuranceCompanies, setSpecialities, setOptionsRegions} from './components/actions.js'
 import {hideMessage, showMessage, loadDataFromServer} from './components/utils.js'
 
+window.onload = init;
+
 var initialState = {
     clinics: {
         'totalFound': 12,
         'currentPage': 4,
         'maxPage': 12,
         'queryParams': {},
-        'resultList': [{
+        'resultSet': [{
             'clinic_id': 100,
             'commercial_name': 'Completely new very very long name',
             'image': 'sony',

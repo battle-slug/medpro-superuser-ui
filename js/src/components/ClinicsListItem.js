@@ -1,5 +1,8 @@
 var React = require('react');
 
+var moment = require('moment');
+require('moment/locale/pt');
+
 import {mapStateToProps} from './mapstatetoprops.js';
 
 var ClinicsListItem = React.createClass({
@@ -13,31 +16,31 @@ var ClinicsListItem = React.createClass({
             </div>
 
             <div className="admin-list-block">
-              <div className="admin-list__item">{this.props.data.region.regName}</div>
+              <div className="admin-list__item">{this.props.data.regions}</div>
             </div>
 
             <div className="admin-list-block">
-              <div className="admin-list__item">{this.props.data.created}</div>
+              <div className="admin-list__item">{moment(this.props.data.created).format('DD/MM/YYYY')}</div>
             </div>
 
             <div className="admin-list-block">
-              <div className="admin-list__item">{this.props.data.numberOfDoctors}</div>
-            </div>
-
-            <div className="admin-list-block status status--paid">
               <div className="admin-list__item"></div>
             </div>
 
-            <div className="admin-list-block status status-clinic status-clinic--inactive">
+            <div className={this.props.data.accountTypeId===1?"admin-list-block status status--paid":"admin-list-block status"}>
               <div className="admin-list__item"></div>
             </div>
 
-            <div className="admin-list-block status status--in-search">
+            <div className={this.props.data.inactivefor10days?"admin-list-block status status-clinic status-clinic--inactive":"admin-list-block status status-clinic"}>
+              <div className="admin-list__item"></div>
+            </div>
+
+            <div className={this.props.data.state==='ACTIVE'?"admin-list-block status status--in-search" : "admin-list-block status status--not-in-search"}>
               <div className="admin-list__item"></div>
             </div>
 
             <div className="admin-list-block">
-              <div className="admin-list__item">self</div>
+              <div className="admin-list__item">{this.props.data.regions}</div>
             </div>
 
             <div className="admin-list-block">

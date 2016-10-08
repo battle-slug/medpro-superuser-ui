@@ -33,10 +33,10 @@ export function setOptionsInsuranceCompanies(optionsInsuranceCompanies) {
     }
 };
 
-export function setClinicsList(clinicsList) {
+export function setClinicsList(clinics) {
     return {
-        type: 'CLINICS_LIST',
-        data: clinicsList
+        type: 'CLINICS',
+        data: clinics
     }
 };
 
