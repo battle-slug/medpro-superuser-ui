@@ -31,23 +31,41 @@ export function renderValue(option) {
 }
 
 export function loadDataFromServer(url, callback1, callback2) {
+    showSpinner();
     $.ajax({
         url: url,
         dataType: 'json',
         cache: false,
         success: function (data) {
             callback1(callback2(data));
+            hideSpinner();
         }.bind(this),
         error: function (xhr, status, err) {
             console.error(url, status, err.toString());
+            hideSpinner();
+            switch (err.toString) {
+                case 'Forbidden':
+                    showMessage('fail', "Please login first");
+                    break;
+                default:
+                    showMessage('fail', "Error getting data from server", "Please reload the page and try again.");
+            }
         }.bind(this)
     });
 }
 
 
 export function showMessage(name, header, text) {
-    document.getElementById(name+'-text').appendChild(document.createTextNode(text));
-    document.getElementById(name+'-header').appendChild(document.createTextNode(header));
+    var headerNode = document.getElementById(name+"-header");
+    while (headerNode.firstChild) {
+        headerNode.removeChild(headerNode.firstChild);
+    }
+    headerNode.appendChild(document.createTextNode(header));
+    var textNode = document.getElementById(name+"-text");
+    while (textNode.firstChild) {
+        textNode.removeChild(textNode.firstChild);
+    }
+    textNode.appendChild(document.createTextNode(text));
     var alertElement = document.getElementById(name+"-alert");
     alertElement.classList.remove("invisible");
 }
@@ -98,4 +116,14 @@ export function findNameById(fielName, id) {
             break;
         }
     }
+}
+
+export function showSpinner() {
+    var el = document.getElementById("spinner");
+    el.classList.remove("invisible");
+}
+
+export function hideSpinner() {
+    var el = document.getElementById("spinner");
+    el.classList.add("invisible");
 }

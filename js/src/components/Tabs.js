@@ -11,10 +11,7 @@ var Tabs = React.createClass({
                   <li className="active">
                     <a className="header-nav-list__item" href="#"><span>Clínicas</span></a>
                   </li>
-
-                  <li>
-                    <a className="header-nav-list__item" href="#"><span>Médicos</span></a>
-                  </li>
+                    
 
                 </ul>
 

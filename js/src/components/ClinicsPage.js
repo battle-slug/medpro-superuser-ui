@@ -10,6 +10,7 @@ var ClinicsAddEditForm = require('./ClinicsAddEditForm');
 var PageList = require('./PageList');
 
 import {mapStateToProps} from './mapstatetoprops.js';
+import {hideMessage, showMessage, loadDataFromServer} from './utils.js';
 
 var ClinicsPageContainer = React.createClass({
 
@@ -31,12 +32,9 @@ var ClinicsPageContainer = React.createClass({
     },
 
     handleEditClinic: function (id) {
-      for (var i = 0; i < this.props.clinics.resultList.length; i++) {
-        if (id === this.props.clinics.resultList[i].clinic_id) {
-          var tempData = JSON.parse(JSON.stringify(this.props.clinics.resultList[i]));
-          break;
-        }
-      }
+
+
+
       this.setState({
         hideForm: false,
         editFormData: tempData

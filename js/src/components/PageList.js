@@ -2,7 +2,7 @@ var React = require('react');
 var Link = require('react-router').Link;
 
 function formQuery(queryParams, page) {
-    // console.log('formQuery', queryParams, page);
+    console.log('formQuery', queryParams, page);
     var queryParamsCopy = JSON.parse(JSON.stringify(queryParams));
     queryParamsCopy.page = page;
     return queryParamsCopy;
@@ -18,7 +18,7 @@ function Pagination(pathname, currentPage, maxPage, queryParams) {
         this.url = url;
         this.current = current;
     }
-
+    console.log('pagination: ', pathname, currentPage, maxPage, queryParams);
     if (maxPage > 1) {
 
         if (currentPage > 1) {
@@ -40,13 +40,13 @@ function Pagination(pathname, currentPage, maxPage, queryParams) {
             pages.push(new page(1, "page-nav__item page-nav__item--active", 1, true));
         }
 
-        for (var i = currentPage - 2; i < currentPage + 3; i++) {
-            if (i > 1 && i <= maxPage-1 && i != currentPage) {
+        for (var i = currentPage - 2; i < currentPage + 3 && i < maxPage; i++) {
+            if (i > 1 && i < maxPage && i != currentPage) {
                 pages.push(new page(i, "page-nav__item", i, false, {
                     to: pathname, query: formQuery(queryParams, i)
                 }));
             }
-            else if (i == currentPage) {
+            else if (i > 1 && i == currentPage) {
                 pages.push(new page(i, "page-nav__item page-nav__item--active", i, true));
             }
         }
@@ -56,7 +56,7 @@ function Pagination(pathname, currentPage, maxPage, queryParams) {
                 pages.push(new page('...', "page-nav__item page-nav__item--skip", '...next', true));
             }
             pages.push(new page(maxPage, "page-nav__item", maxPage, false, {
-                to: pathname, query: formQuery(queryParams, i)
+                to: pathname, query: formQuery(queryParams, maxPage)
             }));
             pages.push(new page('Página seguiente',
                 "page-nav__switch-page page-nav__switch-page--next", currentPage + 1, false, {
@@ -67,6 +67,7 @@ function Pagination(pathname, currentPage, maxPage, queryParams) {
             pages.push(new page(maxPage, "page-nav__item page-nav__item--active", maxPage, true));
         }
     }
+    console.log('pages', pages);
     return (pages);
 }
 
