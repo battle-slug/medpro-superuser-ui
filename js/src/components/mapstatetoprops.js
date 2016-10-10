@@ -1,9 +1,10 @@
 export function mapStateToProps(state) {
     return {
         tab: state.tab,
-        optionsSpecialities: state.optionsSpecialities,
-        optionsRegions: state.optionsRegions,
-        optionsInsuranceCompanies:state.optionsInsuranceCompanies,
-        clinics: state.clinics
+        specialitiesOptions: state.specialitiesOptions,
+        regionsOptions: state.regionsOptions,
+        insuranceCompaniesOptions:state.insuranceCompaniesOptions,
+        clinics: state.clinics,
+        accountTypesOptions: state.accountTypesOptions
     };
 };

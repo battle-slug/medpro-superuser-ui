@@ -25,11 +25,12 @@ var ClinicsListItem = React.createClass({
                 </div>
 
                 <div className="admin-list-block">
-                    <div className="admin-list__item"></div>
+                    <div className="admin-list__item">{this.props.data.createdBy
+                    === this.props.data.clinicsUser ? 'self' : this.props.data.createdBy}</div>
                 </div>
 
                 <div
-                    className={this.props.data.accountTypeId===1?"admin-list-block status status--paid":"admin-list-block status"}>
+                    className={this.props.data.accountTypeId!=1?"admin-list-block status status--paid":"admin-list-block status"}>
                     <div className="admin-list__item"></div>
                 </div>
 
@@ -43,10 +44,7 @@ var ClinicsListItem = React.createClass({
                     <div className="admin-list__item"></div>
                 </div>
 
-                <div className="admin-list-block">
-                    <div className="admin-list__item">{this.props.data.createdBy
-                    === this.props.data.clinicsUser ? 'self' : this.props.data.createdBy}</div>
-                </div>
+
 
                 <div className="admin-list-block">
                     <a onClick={this.props.handleEditClinic.bind(null, this.props.data.clinic_id)}>

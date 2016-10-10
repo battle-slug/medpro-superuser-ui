@@ -4,7 +4,7 @@ export function setTabReducer(state = initialState, action = {}) {
         case 'OPTIONS_SPECIALITIES':
             return {
                 ...state,
-                optionsSpecialities: action.data
+                specialitiesOptions: action.data
             };
 
         case 'CLINIC_INFO':
@@ -28,19 +28,25 @@ export function setTabReducer(state = initialState, action = {}) {
         case 'OPTIONS_INSURANCE_COMPANIES':
             return {
                 ...state,
-                optionsInsuranceCompanies: action.data
+                insuranceCompaniesOptions: action.data
             };
 
         case 'OPTIONS_REGIONS':
             return {
                 ...state,
-                optionsRegions: action.data
+                regionsOptions: action.data
             };
 
         case 'CLINICS':
             return {
                 ...state,
                 clinics: action.data
+            };
+
+        case 'OPTIONS_ACCOUNT_TYPES':
+            return {
+                ...state,
+                accountTypesOptions: action.data
             };
 
         default:

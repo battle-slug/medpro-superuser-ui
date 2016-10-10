@@ -46,3 +46,10 @@ export function setOptionsRegions(optionsRegions) {
         data: optionsRegions
     }
 };
+
+export function setOptionsAccountTypes(optionsAccountTypes) {
+    return {
+        type: 'OPTIONS_ACCOUNT_TYPES',
+        data: optionsAccountTypes
+    }
+};

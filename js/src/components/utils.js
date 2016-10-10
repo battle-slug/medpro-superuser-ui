@@ -30,7 +30,7 @@ export function renderValue(option) {
     return <span>{option.label}</span>;
 }
 
-export function loadDataFromServer(url, callback1, callback2) {
+export function loadDataFromServerAndPutToStore(url, callback1, callback2) {
     showSpinner();
     $.ajax({
         url: url,
@@ -39,6 +39,30 @@ export function loadDataFromServer(url, callback1, callback2) {
         success: function (data) {
             callback1(callback2(data));
             hideSpinner();
+        }.bind(this),
+        error: function (xhr, status, err) {
+            console.error(url, status, err.toString());
+            hideSpinner();
+            switch (err.toString) {
+                case 'Forbidden':
+                    showMessage('fail', "Please login first");
+                    break;
+                default:
+                    showMessage('fail', "Error getting data from server", "Please reload the page and try again.");
+            }
+        }.bind(this)
+    });
+}
+
+export function loadDataFromServerAndReturn(url) {
+    showSpinner();
+    $.ajax({
+        url: url,
+        dataType: 'json',
+        cache: false,
+        success: function (data) {
+            hideSpinner();
+            return(data);
         }.bind(this),
         error: function (xhr, status, err) {
             console.error(url, status, err.toString());

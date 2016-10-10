@@ -11,6 +11,10 @@ var SearchClinicsLine = React.createClass({
                     <Select/>
                     <Select/>
                     <Select/>
+                    <Select/>
+                    <Select/>
+                    <Select/>
+                    <Select/>
                 </div>
                 <div className="select-period">
                     <span className="select-period__label">Choose period</span>
