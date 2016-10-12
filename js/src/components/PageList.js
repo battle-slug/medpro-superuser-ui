@@ -2,7 +2,6 @@ var React = require('react');
 var Link = require('react-router').Link;
 
 function formQuery(queryParams, page) {
-    console.log('formQuery', queryParams, page);
     var queryParamsCopy = JSON.parse(JSON.stringify(queryParams));
     queryParamsCopy.page = page;
     return queryParamsCopy;
@@ -18,7 +17,6 @@ function Pagination(pathname, currentPage, maxPage, queryParams) {
         this.url = url;
         this.current = current;
     }
-    console.log('pagination: ', pathname, currentPage, maxPage, queryParams);
     if (maxPage > 1) {
 
         if (currentPage > 1) {
@@ -67,7 +65,6 @@ function Pagination(pathname, currentPage, maxPage, queryParams) {
             pages.push(new page(maxPage, "page-nav__item page-nav__item--active", maxPage, true));
         }
     }
-    console.log('pages', pages);
     return (pages);
 }
 

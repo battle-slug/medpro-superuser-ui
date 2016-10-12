@@ -1,6 +1,8 @@
 var React = require('react');
 var Select = require('react-select');
 var Datetime = require('react-datetime');
+var moment = require('moment');
+require('moment/locale/pt');
 
 import {hideMessage, showMessage, loadDataFromServerAndPutToStore, loadDataFromServerAndReturn, showSpinner, hideSpinner} from './utils.js';
 
@@ -10,10 +12,9 @@ var ClinicsAddEditForm = React.createClass({
         return {
             clinic: {
                 clinic: {
-                    accountType: {},
-                    'regions': {}
-                }, user: {}},
-            wrongFields: {}
+                    accountType: {}, 'regions': {}, state: {}
+                }, user: {}
+            }, wrongFields: {}
         }
     },
 
@@ -33,7 +34,7 @@ var ClinicsAddEditForm = React.createClass({
             return;
         }
         var deleteSelectedSpec = this.deleteSelectedOption;
-        var specNodes = options.map(function (option) {
+        var nodes = options.map(function (option) {
             var id = mode === "specialities" ? option.speciality_id : option.id;
             var name = mode === "specialities" ? option.specName : option.name;
             return (<div className="chosen-specs__item" key={id}>
@@ -42,7 +43,163 @@ var ClinicsAddEditForm = React.createClass({
                       onClick={deleteSelectedSpec.bind(null, id, mode)}></span>
             </div>);
         });
-        return <div className="chosen-specs">{specNodes}</div>;
+        return <div className="chosen-specs">{nodes.length===0?'no options chosen':nodes}</div>;
+    },
+
+    onFileChange: function (e) {
+        e.target.files[0].size > 200000 ? this.setState({
+            logoName: "Sorry, file size should not exceed 200 kb"
+        }) : this.setState({
+            logoName: e.target.files[0].name, logoFile: e.target.files[0]
+        })
+    },
+
+    validatePassword: function (value) {
+        var errors = [];
+
+        if (value.length < 8) {
+            errors.push("Your password must be at least 8 characters")
+        }
+        if (value.search(/[a-z]/i) < 0) {
+            errors.push("Your password must contain at least one letter.")
+        }
+        if (value.search(/[0-9]/) < 0) {
+            errors.push("Your password must contain at least one digit.")
+        }
+        if (errors.length > 0) {
+            return false;
+        }
+        return true;
+    },
+
+    dispatchFields: function (fieldName, wrong, value, type) {
+
+        var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
+        var tempClinicFields = (JSON.parse(JSON.stringify(this.state.clinic)));
+        if (fieldName === 'state') {
+            tempClinicFields.clinic.state.type = value;
+        } else {
+        tempWrongFields[fieldName] = wrong;
+        tempClinicFields[type][fieldName] = value;}
+        console.log('dispatchFields', tempClinicFields);
+        this.setState({
+            wrongFields: tempWrongFields, clinic: tempClinicFields
+        })
+    },
+
+    addFieldToInfo(fieldName, type, event) {
+        if (fieldName == 'stateACTIVE' || fieldName == 'stateNotActive') {
+            var value = event.target.checked;
+        }
+        else {
+
+            var value = event.target.value;
+        }
+
+        switch (fieldName) {
+
+            case 'schedule':
+                if (value.length < 5) {
+                    this.dispatchFields(fieldName, true, value, type)
+                }
+                else {
+                    this.dispatchFields(fieldName, false, value, type)
+                }
+                break;
+
+            case 'address':
+                if (value.length < 1) {
+                    this.dispatchFields(fieldName, true, value, type)
+                }
+                else {
+                    this.dispatchFields(fieldName, false, value, type)
+                }
+                break;
+
+            case 'commercial_name':
+
+                if (value.length < 1) {
+                    this.dispatchFields(fieldName, true, value, type)
+                }
+                else {
+                    this.dispatchFields(fieldName, false, value, type)
+                }
+                break;
+
+            case 'nif':
+
+                if (!/^[0-9]{9,9}$/.test(value)) {
+                    this.dispatchFields(fieldName, true, value, type)
+                }
+                else {
+                    this.dispatchFields(fieldName, false, value, type)
+                }
+                break;
+
+            case 'phone':
+
+                if (!/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/.test(value)) {
+                    this.dispatchFields(fieldName, true, value, type)
+                }
+                else {
+                    this.dispatchFields(fieldName, false, value, type)
+                }
+                break;
+
+            case 'stateACTIVE':
+                this.dispatchFields('state', false, 'ACTIVE', type);
+                console.log('stateACTIVE');
+                break;
+
+            case 'stateNotActive':
+                this.dispatchFields('state', false, 'inactive', type);
+                console.log('stateNotActive');
+                break;
+
+            case 'email':
+
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+                    this.dispatchFields(fieldName, true, value, type)
+                }
+                else {
+                    this.dispatchFields(fieldName, false, value, type)
+                }
+                break;
+            case 'emailRepeat':
+
+                if (value != this.props.UserInfo.email) {
+                    this.dispatchFields(fieldName, true, value, type)
+                }
+                else {
+                    this.dispatchFields(fieldName, false, value, type)
+                }
+                break;
+
+            case 'currentPassword':
+                this.dispatchFields(fieldName, false, value, type);
+                break;
+            case 'passwordNew':
+
+                if (value != undefined && value.length > 0 && !this.validatePassword(value)) {
+                    this.dispatchFields(fieldName, true, value, type)
+                }
+                else {
+                    this.dispatchFields(fieldName, false, value, type)
+                }
+                break;
+            case 'passwordNewRepeat':
+
+                if (value != this.props.UserInfo.passwordNew) {
+                    this.dispatchFields(fieldName, true, value, type)
+                }
+                else {
+                    this.dispatchFields(fieldName, false, value, type)
+                }
+                break;
+            default:
+                this.dispatchFields(fieldName, false, value, type)
+                break;
+        }
     },
 
     prepareSelects: function () {
@@ -104,7 +261,7 @@ var ClinicsAddEditForm = React.createClass({
         var allOptions = this.props[mode + 'Options'];
         for (var i = 0; i < allOptions.length; i++) {
             if (id == allOptions[i].value) {
-                tempOptions.push({value: allOptions[i].value, label: allOptions[i].label})
+                tempOptions.push({value: allOptions[i].value, label: allOptions[i].label});
                 break;
             }
         }
@@ -158,7 +315,7 @@ var ClinicsAddEditForm = React.createClass({
             var tempClinic = (JSON.parse(JSON.stringify(this.state.clinic)));
             var tempWrongFields = (JSON.parse(JSON.stringify(this.state.wrongFields)));
 
-            tempWrongFields[fieldName + "Wrong"] = false;
+            tempWrongFields[fieldName] = false;
             tempClinic.clinic[fieldName].push(newOption);
 
             var tempOptions = this.deleteFromArrayById((JSON.parse(JSON.stringify(this.state[fieldName]))),
@@ -168,6 +325,10 @@ var ClinicsAddEditForm = React.createClass({
             });
 
         }
+    },
+
+    sendPassword: function () {
+
     },
 
     updateAccountType: function (newValue) {
@@ -205,11 +366,21 @@ var ClinicsAddEditForm = React.createClass({
         });
     },
 
+    handleValidityDateChange (date) {
+        var tempClinic = (JSON.parse(JSON.stringify(this.state.clinic)));
+        tempClinic.clinic.paidTill = moment.utc(date);
+        this.setState({
+            clinic: tempClinic
+        })
+    },
+
+    isValidityDateValid: function (current) {
+        var yesterday = Datetime.moment().subtract(1, 'day');
+        return current.isAfter(yesterday);
+    },
+
     render: function () {
-        var redText = {
-            color: 'red'
-        };
-console.log('render', this.props);
+console.log("this.state",this.state);
         return (
             <form className="modal-form">
                 <h2 className="form__title">Registar/editar clínica</h2>
@@ -222,74 +393,41 @@ console.log('render', this.props);
                 <fieldset>
                     <legend className="modal-form__title header-form">Informação da clínica</legend>
 
-                    <div className="modal-form__item full-width">
+                    <div className={this.state.wrongFields.commercial_name?"modal-form__item full-width invalid-input":"modal-form__item full-width"}>
                         <label htmlFor="1">Escreve o nome</label>
                         <input type="text" id="1" placeholder="Nome"
-                               value={this.state.clinic.clinic.commercial_name}/>
+                               value={this.state.clinic.clinic.commercial_name}
+                               onChange={this.addFieldToInfo.bind(this, 'commercial_name', 'clinic')}/>
                     </div>
 
-                    <div className="modal-form__item full-width">
+                    <div className={this.state.wrongFields.address?"modal-form__item full-width invalid-input":"modal-form__item full-width"}>
                         <label htmlFor="2">Endereço</label>
                         <input type="text" id="2" placeholder="Escreve a morada"
-                               value={this.state.clinic.clinic.regions.regName}/>
+                               value={this.state.clinic.clinic.address}
+                               onChange={this.addFieldToInfo.bind(this, 'address', 'clinic')}/>
                     </div>
 
-                    <div className="modal-form__item">
+                    <div className={this.state.wrongFields.nif?"modal-form__item invalid-input":"modal-form__item"}>
                         <label htmlFor="4">NIF</label>
                         <input type="text" id="4" placeholder="Escreve o NIF"
-                               value={this.state.clinic.clinic.nif}/>
+                               value={this.state.clinic.clinic.nif}
+                               onChange={this.addFieldToInfo.bind(this, 'nif', 'clinic')}/>
                     </div>
 
-                    <div className="modal-form__item">
+                    <div className={this.state.wrongFields.phone?"modal-form__item invalid-input":"modal-form__item"}>
                         <label htmlFor="3">Telefone</label>
                         <input type="text" id="3" placeholder="Escreve o telefone"
-                               value={this.state.clinic.clinic.phone}/>
+                               value={this.state.clinic.clinic.phone}
+                               onChange={this.addFieldToInfo.bind(this, 'phone', 'clinic')}/>
                         <a className="add-new-line">Adicionar</a>
                     </div>
 
-                    <div className="modal-form-list">
-
-                        <div className="modal-form__item modal-form-list__item">
-                            <label></label>
-                            <span>Telefone number</span>
-                            <a href="" className="add-new-line">
-                                <i className="fa fa-trash" aria-hidden="true"></i>
-                            </a>
-                        </div>
-
-                        <div className="modal-form__item modal-form-list__item">
-                            <label></label>
-                            <span>Telefone number</span>
-                            <a href="" className="add-new-line">
-                                <i className="fa fa-trash" aria-hidden="true"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div className="modal-form__item">
+                    <div className={this.state.wrongFields.email?"modal-form__item invalid-input":"modal-form__item"}>
                         <label htmlFor="5">Contacto email</label>
                         <input type="text" id="5" placeholder="Escreve o email principal"
-                               value={this.state.clinic.clinic.email}/>
+                               value={this.state.clinic.clinic.email}
+                               onChange={this.addFieldToInfo.bind(this, 'email', 'clinic')}/>
                         <a className="add-new-line">Adicionar</a>
-                    </div>
-
-                    <div className="modal-form-list">
-
-                        <div className="modal-form__item modal-form-list__item">
-                            <label></label>
-                            <span>Email</span>
-                            <a href="" className="add-new-line">
-                                <i className="fa fa-trash" aria-hidden="true"></i>
-                            </a>
-                        </div>
-
-                        <div className="modal-form__item modal-form-list__item">
-                            <label></label>
-                            <span>Email</span>
-                            <a href="" className="add-new-line">
-                                <i className="fa fa-trash" aria-hidden="true"></i>
-                            </a>
-                        </div>
                     </div>
 
                     <div className="modal-form__item modal-form__image">
@@ -297,7 +435,8 @@ console.log('render', this.props);
                         <img src="../images/person/photo1.png" alt="Imagem" width="70" height="70"/>
 
                         <div className="upload-image">
-                            <input type="file" id="6"/>
+                            <input type="file" id="6" accept="image/gif, image/jpeg, image/png"
+                                   onChange={this.onFileChange}/>
                             <label htmlFor="6">
                                 <i className="fa fa-pencil" aria-hidden="true"></i>Escolher
                                 imagem</label>
@@ -306,7 +445,9 @@ console.log('render', this.props);
                         </div>
                     </div>
 
-                    <div className="modal-form__item">
+                    <div className= {this.state.clinic.clinic.specialities === undefined
+                        || this.state.clinic.clinic.specialities === null
+                        || this.state.clinic.clinic.specialities.length === 0?"modal-form__item invalid-input":"modal-form__item"}>
                         <label>Especialidades</label>
 
                         <Select ref="stateSelect"
@@ -316,16 +457,13 @@ console.log('render', this.props);
                                 searchable={true}
                                 placeholder="enter speciality"/>
 
-                        {this.state.clinic.clinic.specialities === undefined
-                        || this.state.clinic.clinic.specialities === null
-                        || this.state.clinic.clinic.specialities.length === 0 ?
-                            <div className="chosen-specs" style={redText}>No
-                                specialities
-                                chosen</div> : this.renderSelectedOptions("specialities",
+                        {this.renderSelectedOptions("specialities",
                             this.state.clinic.clinic.specialities)}
                     </div>
 
-                    <div className="modal-form__item">
+                    <div className={this.state.clinic.clinic.insuranceCompanies === undefined
+                        || this.state.clinic.clinic.insuranceCompanies === null
+                        || this.state.clinic.clinic.insuranceCompanies.length === 0?"modal-form__item invalid-input":"modal-form__item"}>
                         <label>Seguro</label>
 
                         <Select ref="stateSelect"
@@ -336,25 +474,22 @@ console.log('render', this.props);
                                 placeholder="enter insurance company"/>
 
 
-                        {this.state.clinic.clinic.insuranceCompanies === undefined
-                        || this.state.clinic.clinic.insuranceCompanies === null
-                        || this.state.clinic.clinic.insuranceCompanies.length === 0 ?
-                            <div className="chosen-specs" style={redText}>No
-                                insurance companies
-                                chosen</div> : this.renderSelectedOptions("insuranceCompanies",
+                        {this.renderSelectedOptions("insuranceCompanies",
                             this.state.clinic.clinic.insuranceCompanies)}
 
                     </div>
 
-                    <div className="modal-form__item">
+                    <div className={this.state.wrongFields.description?"modal-form__item invalid-input":"modal-form__item"}>
                         <label htmlFor="7">Informação</label>
-                      <textarea id="7" defaultValue="Ele é especialista no tratamento, diagnóstico de doenças do aparelho geniturinário no homem, do trato urinário em mulheres. Profissionalmente tratar a infertilidade masculina, adenoma de próstata, impotência, disfunção erétil, litíase
-                          urinária, e outros. Dr. Pereira cirurgia urológica carrega diferentes graus de complexidade."></textarea>
+                        <textarea id="7" value={this.state.clinic.clinic.description}
+                                  onChange={this.addFieldToInfo.bind(this, 'description', 'clinic')}/>
                     </div>
 
-                    <div className="modal-form__item full-width">
+                    <div className={this.state.wrongFields.schedule?"modal-form__item full-width invalid-input":"modal-form__item full-width"}>
                         <label htmlFor="8">Hórario</label>
-                        <input type="text" id="8" placeholder="Escreve o hórario da clinica"/>
+                        <input type="text" id="8" placeholder="Escreve o hórario da clinica"
+                               value={this.state.clinic.clinic.schedule}
+                               onChange={this.addFieldToInfo.bind(this, 'schedule', 'clinic')}/>
                     </div>
                     <div className="modal-form__item">
                         <label>Estado</label>
@@ -362,17 +497,20 @@ console.log('render', this.props);
                         <div className="form-options form-options-radio">
                             <div className="form__item">
                                 <input type="radio" id="radio1" name="superuser-form-radio"
-                                       defaultChecked/>
+                                       checked={this.state.clinic.clinic.state.type !='ACTIVE'}
+                                       onChange={this.addFieldToInfo.bind(this, 'stateNotActive', 'clinic')}/>
                                 <label htmlFor="radio1">Inactiva</label>
                             </div>
                             <div className="form__item">
-                                <input type="radio" id="radio2" name="superuser-form-radio"/>
+                                <input type="radio" id="radio2" name="superuser-form-radio"
+                                       checked={this.state.clinic.clinic.state.type ==='ACTIVE'}
+                                       onChange={this.addFieldToInfo.bind(this, 'stateACTIVE', 'clinic')}/>
                                 <label htmlFor="radio2">Ativa</label>
                             </div>
                         </div>
                     </div>
 
-                    <button className="btn form__btn">
+                    <button type="button" className="btn form__btn">
                         <span>Guardar</span>
                     </button>
 
@@ -391,10 +529,15 @@ console.log('render', this.props);
 
                     <div className="modal-form__item">
                         <label>Validade do pacote</label>
-                        <Datetime/>
+                        <Datetime onChange={this.handleValidityDateChange}
+                                  isValidDate={this.isValidityDateValid}
+                                  timeFormat={false} value={this.state.clinic.clinic.paidTill}
+                                  locale="pt-pt"
+                                  input={true}
+                                  closeOnSelect={true}/>
                     </div>
 
-                    <button className="btn form__btn">
+                    <button type="button" className="btn form__btn">
                         <span>Guardar</span>
                     </button>
                 </fieldset>
@@ -411,8 +554,10 @@ console.log('render', this.props);
                             </a>
                         </label>
                         <input type="text" id="9" placeholder="Do something"
-                               value={this.state.clinic.user.email}/>
-                        <button className="btn btn--right">
+                               value={this.state.clinic.user.email}
+                               onChange={this.addFieldToInfo.bind(this, 'email', 'user')}/>
+                        <button type="button" className="btn btn--right"
+                                onClick={this.sendPassword}>
                             <span>Repor palavra-passe</span>
                         </button>
                     </div>
