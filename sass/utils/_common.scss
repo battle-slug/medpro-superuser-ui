@@ -6,27 +6,56 @@ html {
 }
 body {
 	position: relative;
-	background-color: white;
+	background-color: $white;
 	background-image: url("../images/main_bg.png");
 }
 * {
 	font-family: $font-norm;
 }
 
+.clearfix {
+	&:after {
+		content: "";
+		display: table;
+		clear: both;
+	}
+}
+
 // Temporarу solution
 #header {
-	// width: 850px;
-	// margin: 0 auto;
-	height: 100px;
-	@include flex(0, 0, auto);
+	min-height: 100px;
 	@include display-flex;
-	@include flex-direction(row);
-	@include justify-content(space-between);
 	@include align-items(center);
 	background: $white;
 
-	.logo {
+	.wrapper {
+		@include display-flex;
+		@include justify-content(space-between);
+		width: $content-width;
 		margin: 0 auto;
+	}
+
+	.search {
+		position: relative;
+		@include font-color($font-medium, $font-14, $green);
+		line-height: 28px;
+		text-decoration: none;
+		&:after {
+			@extend .mixin-pseudo;
+			background: url(../images/search-icon.svg) no-repeat right center;
+			width: 28px;
+			height: 28px;
+			top: 0;
+			right: -35px;
+		}
+	}
+	.lang {
+		@include font-color($font-light, $font-14, $cyan);
+
+		a {
+			color: $green;
+			text-decoration: none;
+		}
 	}
 }
 
@@ -36,7 +65,7 @@ body {
 	width: $content-width;
 	@include flex-grow(1);
 
-	&-error {
+	&--error {
 		margin: 0 auto;
 		background: $white;
 	}
@@ -175,7 +204,8 @@ body {
 .cancel {
 	@extend .mixin-inline-block;
 	margin-bottom: 10px;
-	padding: 5px 10px; //Experiment
+	padding: 0 10px; //Experiment
+	line-height: $common-form-input-height;
 	border-radius: 3px; //Experiment
 	background: $red;
 	@include font-color($font-medium, $font-16, $white);
@@ -434,47 +464,6 @@ body {
 	}
 }
 //Not mine!
-#footer-container {
-	width: 100%;
-	@include display-flex;
-	@include flex-direction(column);
-	@include justify-content(flex-start);
-	// color: white;
-	.logo {
-		display: block;
-		width: 95px;
-		height: 21px;
-		margin: 20px auto;
-	}
-	> div {
-		background-color: $cyan;
-		height: 30px;
-		line-height: 30px;
-		@include display-flex;
-		@include flex-direction(row);
-		@include justify-content(center);
-		@include align-items(center);
-		&.links {
-			@include font-color($font-light, $font-12, $green);
-			text-align: center;
-			a {
-				@include font-color($font-light, $font-12, $green);
-				text-decoration: none;
-				margin: 0 10px;
-			}
-		}
-		&.socials {
-			text-align: center;
-			a {
-				margin: 0 10px;
-			}
-		}
-		&.copyright {
-			@include font-color($font-light, $font-12, $white);
-			text-align: center;
-		}
-	}
-}
 #search {
 	width: 100%;
 	height: 230px;
