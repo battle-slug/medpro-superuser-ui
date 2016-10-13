@@ -220,7 +220,10 @@ console.log('render', this.props);
                 </a>
 
                 <fieldset>
-                    <legend className="modal-form__title header-form">Informação da clínica</legend>
+                    <legend className="form__header">
+                      <span>Informação da clínica</span>
+                      <a className="edit"><i className="fa fa-trash" aria-hidden="true"></i>Delete clinic</a>
+                    </legend>
 
                     <div className="modal-form__item full-width">
                         <label htmlFor="1">Escreve o nome</label>
@@ -375,8 +378,10 @@ console.log('render', this.props);
                     <button className="btn form__btn">
                         <span>Guardar</span>
                     </button>
+                </fieldset>
 
-                    <legend className="modal-form__title header-form">Account payment information
+                <fieldset>
+                    <legend className="form__header">Account payment information
                     </legend>
                     <div className="modal-form__item">
                         <label>Pacote</label>
@@ -400,7 +405,7 @@ console.log('render', this.props);
                 </fieldset>
 
                 <fieldset>
-                    <legend className="modal-form__title header-form">Repor palavra passe</legend>
+                    <legend className="form__header">Repor palavra passe</legend>
 
                     <div className="modal-form__item">
                         <label htmlFor="9">
