@@ -50,91 +50,41 @@ var ClinicsPageContainer = React.createClass({
                             <ul className="legend-list">
 
                                 <li className="legend-list__item">
-                                    <div className="form__item">
-                                        <input type="checkbox" id="check-legend1"
-                                               name="legend-check"/>
-                                        <label htmlFor="check-legend1">
-                                            <img src="../images/icon-status-inactive.svg" width="16"
-                                                 height="16"/>
-                                            <span>Inativo por mais de 10 dias</span>
-                                        </label>
-                                    </div>
+                                  <img src="../images/icon-status-inactive.svg" width="16" height="16"/>
+                                  <span>Inativo por mais de 10 dias</span>
                                 </li>
 
                                 <li className="legend-list__item">
-                                    <div className="form__item">
-                                        <input type="checkbox" id="check-legend2"
-                                               name="legend-check"/>
-                                        <label htmlFor="check-legend2">
-                                            <img src="../images/icon-status-registered.svg"
-                                                 width="16" height="16"/>
-                                            <span>Registado mas nunca entrou</span>
-                                        </label>
-                                    </div>
+                                  <img src="../images/icon-status-registered.svg" width="16" height="16"/>
+                                  <span>Registado mas nunca entrou</span>
                                 </li>
 
                                 <li className="legend-list__item">
-                                    <div className="form__item">
-                                        <input type="checkbox" id="check-legend3"
-                                               name="legend-check"/>
-                                        <label htmlFor="check-legend3">
-                                            <img src="../images/icon-status-visited.svg" width="16"
-                                                 height="16"/>
-                                            <span>Entrou e visitou o perfil</span>
-                                        </label>
-                                    </div>
+                                  <img src="../images/icon-status-visited.svg" width="16" height="16"/>
+                                  <span>Entrou e visitou o perfil</span>
                                 </li>
 
                                 <li className="legend-list__item">
-                                    <div className="form__item">
-                                        <input type="checkbox" id="check-legend4"
-                                               name="legend-check"/>
-                                        <label htmlFor="check-legend4">
-                                            <img src="../images/icon-status-completed.svg"
-                                                 width="16" height="16"/>
-                                            <span>Completou todos os campos</span>
-                                        </label>
-                                    </div>
+                                  <img src="../images/icon-status-completed.svg" width="16" height="16"/>
+                                  <span>Completou todos os campos</span>
                                 </li>
 
                                 <li className="legend-list__item">
-                                    <div className="form__item">
-                                        <input type="checkbox" id="check-legend5"
-                                               name="legend-check"/>
-                                        <label htmlFor="check-legend5">
-                                            <i className="fa fa-eur icon-paid"
-                                               aria-hidden="true"></i>
-                                            <span>Cliente com pacote pago</span>
-                                        </label>
-                                    </div>
+                                  <i className="fa fa-eur icon-paid" aria-hidden="true"></i>
+                                  <span>Cliente com pacote pago</span>
                                 </li>
 
                                 <li className="legend-list__item">
-                                    <div className="form__item">
-                                        <input type="checkbox" id="check-legend6"
-                                               name="legend-check"/>
-                                        <label htmlFor="check-legend6">
-                                            <i className="fa fa-check icon-in-search"
-                                               aria-hidden="true"></i>
-                                            <span>Visível na pesquisa</span>
-                                        </label>
-                                    </div>
+                                  <i className="fa fa-check icon-in-search" aria-hidden="true"></i>
+                                  <span>Visível na pesquisa</span>
                                 </li>
 
                                 <li className="legend-list__item">
-                                    <div className="form__item">
-                                        <input type="checkbox" id="check-legend7"
-                                               name="legend-check"/>
-                                        <label htmlFor="check-legend7">
-                                            <i className="fa fa-close icon-not-in-search"
-                                               aria-hidden="true"></i>
-                                            <span>Oculto da pesquisa</span>
-                                        </label>
-                                    </div>
+                                  <i className="fa fa-close icon-not-in-search" aria-hidden="true"></i>
+                                  <span>Oculto da pesquisa</span>
                                 </li>
 
                                 <li className="legend-list__item">
-                                    <div className="form__item"></div>
                                 </li>
                             </ul>
 

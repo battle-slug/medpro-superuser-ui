@@ -582,7 +582,10 @@ var ClinicsAddEditForm = React.createClass({
                     </div>
 
 
-                    <legend className="modal-form__title header-form">Repor palavra passe</legend>
+                </fieldset>
+
+                <fieldset>
+                    <legend className="form__header">Repor palavra passe</legend>
 
                     <div className="modal-form__item">
                         <label htmlFor="9">
@@ -619,9 +622,7 @@ var ClinicsAddEditForm = React.createClass({
                 </fieldset>
 
                 <fieldset>
-
-
-                    <legend className="modal-form__title header-form">Account payment information
+                    <legend className="form__header">Account payment information
                     </legend>
                     <div className="modal-form__item">
                         <label>Pacote</label>

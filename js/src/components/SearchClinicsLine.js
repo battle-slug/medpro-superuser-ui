@@ -6,7 +6,7 @@ var SearchClinicsLine = React.createClass({
 
     render: function () {
         return (
-            <div>
+            <div className="select">
                 <div className="select-search">
                     <Select/>
                     <Select/>
@@ -21,6 +21,10 @@ var SearchClinicsLine = React.createClass({
                     <Datetime/>
                     <Datetime/>
                 </div>
+                <a className="cancel">
+                  <i className="fa fa-close" aria-hidden="true"></i>
+                  <span>Reset filters</span>
+                </a>
             </div>
         )
     }
