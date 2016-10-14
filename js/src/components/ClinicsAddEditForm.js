@@ -452,7 +452,10 @@ var ClinicsAddEditForm = React.createClass({
                 </a>
 
                 <fieldset>
-                    <legend className="modal-form__title header-form">Informação da clínica</legend>
+                    <legend className="form__header">
+                      <span>Informação da clínica</span>
+                      <a className="edit"><i className="fa fa-trash" aria-hidden="true"></i>Delete clinic</a>
+                    </legend>
 
                     <div
                         className={this.state.wrongFields.commercial_name?"modal-form__item full-width invalid-input":"modal-form__item full-width"}>
@@ -578,6 +581,7 @@ var ClinicsAddEditForm = React.createClass({
                         </div>
                     </div>
 
+
                     <legend className="modal-form__title header-form">Repor palavra passe</legend>
 
                     <div className="modal-form__item">
@@ -612,6 +616,10 @@ var ClinicsAddEditForm = React.createClass({
                             onClick={this.handleSaveButtonClick}>
                         <span>Guardar</span>
                     </button>
+                </fieldset>
+
+                <fieldset>
+
 
                     <legend className="modal-form__title header-form">Account payment information
                     </legend>
