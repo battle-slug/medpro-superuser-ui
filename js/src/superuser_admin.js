@@ -16,6 +16,9 @@ import {hideMessage, showMessage, loadDataFromServerAndPutToStore} from './compo
 window.onload = init;
 
 var initialState = {
+    accountTypesOptions: [{"value": '1', "label": "Free"},
+        {"value": '2', "label": "Very Expensive"}],
+
     insuranceCompaniesOptions: [{"value": '1', "label": "Insurance1111"},
         {"value": '2', "label": "Insurance 222"}],
     specialitiesOptions: [{"value": 1, "label": "Anatomia Patológica"},

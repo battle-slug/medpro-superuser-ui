@@ -4,7 +4,11 @@ var Datetime = require('react-datetime');
 var moment = require('moment');
 require('moment/locale/pt');
 
+import {setClinicsList} from './actions.js'
+
 import {hideMessage, showMessage, loadDataFromServerAndPutToStore, loadDataFromServerAndReturn, showSpinner, hideSpinner} from './utils.js';
+
+
 
 var ClinicsAddEditForm = React.createClass({
 
@@ -12,9 +16,11 @@ var ClinicsAddEditForm = React.createClass({
         return {
             clinic: {
                 clinic: {
-                    accountType: {}, 'regions': {}, state: {}
+                    accountType: {}, 'regions': {}, state: {}, insuranceCompanies: [], specialities:[]
                 }, user: {}
-            }, wrongFields: {}
+            }, wrongFields: {},
+            insuranceCompanies: this.props.insuranceCompaniesOptions,
+            specialities: this.props.specialitiesOptions
         }
     },
 
@@ -43,7 +49,8 @@ var ClinicsAddEditForm = React.createClass({
                       onClick={deleteSelectedSpec.bind(null, id, mode)}></span>
             </div>);
         });
-        return <div className="chosen-specs">{nodes.length===0?'no options chosen':nodes}</div>;
+        return <div className="chosen-specs">{nodes.length === 0 ? 'no options chosen' :
+            nodes}</div>;
     },
 
     onFileChange: function (e) {
@@ -78,9 +85,11 @@ var ClinicsAddEditForm = React.createClass({
         var tempClinicFields = (JSON.parse(JSON.stringify(this.state.clinic)));
         if (fieldName === 'state') {
             tempClinicFields.clinic.state.type = value;
-        } else {
-        tempWrongFields[fieldName] = wrong;
-        tempClinicFields[type][fieldName] = value;}
+        }
+        else {
+            tempWrongFields[fieldName] = wrong;
+            tempClinicFields[type][fieldName] = value;
+        }
         console.log('dispatchFields', tempClinicFields);
         this.setState({
             wrongFields: tempWrongFields, clinic: tempClinicFields
@@ -379,8 +388,60 @@ var ClinicsAddEditForm = React.createClass({
         return current.isAfter(yesterday);
     },
 
+    checkBeforeSave: function () {
+        for (var key in this.state.wrongFields) {
+            if (this.state.wrongFields[key]) {
+                return false;
+            }
+        }
+        return true;
+    },
+
+    updateClinicListAfterAddingNew: function(data) {
+        var tempClinics = JSON.parse(JSON.stringify(this.props.clinics));
+        tempClinics.resultSet.unshift(data);
+        this.props.dispatch(setClinicsList(tempClinics));
+    },
+
+    handleSaveButtonClick: function (event) {
+        event.preventDefault();
+        if (!this.checkBeforeSave()) {
+            showMessage('fail', 'Error', 'Please check entered data');
+            this.setState({
+                saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]
+            });
+            return;
+        }
+
+        showSpinner();
+        var tokenValue = $("meta[name='_csrf']").attr("content");
+
+        $.ajax({
+            url: "/api/saveMyInfo", dataType: 'json', headers: {
+                'Accept': 'application/json', 'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': tokenValue
+            }, type: 'POST', data: JSON.stringify(this.state.clinic), cache: false,
+            success: function (data) {
+                this.setState({
+                    clinic: {
+                        clinic: {
+                            accountType: {}, 'regions': {}, state: {}
+                        }, user: {}
+                    }, wrongFields: {}
+                });
+                this.updateClinicListAfterAddingNew(data);
+                hideSpinner();
+                showMessage('success', 'Success', 'Clinic saved successfully');
+            }.bind(this), error: function (xhr, status, err) {
+                console.log("Error", xhr, status, err);
+                hideSpinner();
+                showMessage('fail', 'Error', 'Error saving clinic, please try again');
+            }.bind(this)
+        });
+    },
+
     render: function () {
-console.log("this.state",this.state);
+        console.log('this props in render', this.props);
         return (
             <form className="modal-form">
                 <h2 className="form__title">Registar/editar clínica</h2>
@@ -393,28 +454,32 @@ console.log("this.state",this.state);
                 <fieldset>
                     <legend className="modal-form__title header-form">Informação da clínica</legend>
 
-                    <div className={this.state.wrongFields.commercial_name?"modal-form__item full-width invalid-input":"modal-form__item full-width"}>
+                    <div
+                        className={this.state.wrongFields.commercial_name?"modal-form__item full-width invalid-input":"modal-form__item full-width"}>
                         <label htmlFor="1">Escreve o nome</label>
                         <input type="text" id="1" placeholder="Nome"
                                value={this.state.clinic.clinic.commercial_name}
                                onChange={this.addFieldToInfo.bind(this, 'commercial_name', 'clinic')}/>
                     </div>
 
-                    <div className={this.state.wrongFields.address?"modal-form__item full-width invalid-input":"modal-form__item full-width"}>
+                    <div
+                        className={this.state.wrongFields.address?"modal-form__item full-width invalid-input":"modal-form__item full-width"}>
                         <label htmlFor="2">Endereço</label>
                         <input type="text" id="2" placeholder="Escreve a morada"
                                value={this.state.clinic.clinic.address}
                                onChange={this.addFieldToInfo.bind(this, 'address', 'clinic')}/>
                     </div>
 
-                    <div className={this.state.wrongFields.nif?"modal-form__item invalid-input":"modal-form__item"}>
+                    <div
+                        className={this.state.wrongFields.nif?"modal-form__item invalid-input":"modal-form__item"}>
                         <label htmlFor="4">NIF</label>
                         <input type="text" id="4" placeholder="Escreve o NIF"
                                value={this.state.clinic.clinic.nif}
                                onChange={this.addFieldToInfo.bind(this, 'nif', 'clinic')}/>
                     </div>
 
-                    <div className={this.state.wrongFields.phone?"modal-form__item invalid-input":"modal-form__item"}>
+                    <div
+                        className={this.state.wrongFields.phone?"modal-form__item invalid-input":"modal-form__item"}>
                         <label htmlFor="3">Telefone</label>
                         <input type="text" id="3" placeholder="Escreve o telefone"
                                value={this.state.clinic.clinic.phone}
@@ -422,7 +487,8 @@ console.log("this.state",this.state);
                         <a className="add-new-line">Adicionar</a>
                     </div>
 
-                    <div className={this.state.wrongFields.email?"modal-form__item invalid-input":"modal-form__item"}>
+                    <div
+                        className={this.state.wrongFields.email?"modal-form__item invalid-input":"modal-form__item"}>
                         <label htmlFor="5">Contacto email</label>
                         <input type="text" id="5" placeholder="Escreve o email principal"
                                value={this.state.clinic.clinic.email}
@@ -445,7 +511,7 @@ console.log("this.state",this.state);
                         </div>
                     </div>
 
-                    <div className= {this.state.clinic.clinic.specialities === undefined
+                    <div className={this.state.clinic.clinic.specialities === undefined
                         || this.state.clinic.clinic.specialities === null
                         || this.state.clinic.clinic.specialities.length === 0?"modal-form__item invalid-input":"modal-form__item"}>
                         <label>Especialidades</label>
@@ -479,13 +545,15 @@ console.log("this.state",this.state);
 
                     </div>
 
-                    <div className={this.state.wrongFields.description?"modal-form__item invalid-input":"modal-form__item"}>
+                    <div
+                        className={this.state.wrongFields.description?"modal-form__item invalid-input":"modal-form__item"}>
                         <label htmlFor="7">Informação</label>
                         <textarea id="7" value={this.state.clinic.clinic.description}
                                   onChange={this.addFieldToInfo.bind(this, 'description', 'clinic')}/>
                     </div>
 
-                    <div className={this.state.wrongFields.schedule?"modal-form__item full-width invalid-input":"modal-form__item full-width"}>
+                    <div
+                        className={this.state.wrongFields.schedule?"modal-form__item full-width invalid-input":"modal-form__item full-width"}>
                         <label htmlFor="8">Hórario</label>
                         <input type="text" id="8" placeholder="Escreve o hórario da clinica"
                                value={this.state.clinic.clinic.schedule}
@@ -510,39 +578,6 @@ console.log("this.state",this.state);
                         </div>
                     </div>
 
-                    <button type="button" className="btn form__btn">
-                        <span>Guardar</span>
-                    </button>
-
-                    <legend className="modal-form__title header-form">Account payment information
-                    </legend>
-                    <div className="modal-form__item">
-                        <label>Pacote</label>
-                        <Select ref="stateSelect"
-                                value={this.state.clinic.clinic.accountType.id}
-                                options={this.props.accountTypesOptions}
-                                onChange={this.updateAccountType}
-                                searchable={true}
-                                clearable={false}
-                                placeholder="select account Type"/>
-                    </div>
-
-                    <div className="modal-form__item">
-                        <label>Validade do pacote</label>
-                        <Datetime onChange={this.handleValidityDateChange}
-                                  isValidDate={this.isValidityDateValid}
-                                  timeFormat={false} value={this.state.clinic.clinic.paidTill}
-                                  locale="pt-pt"
-                                  input={true}
-                                  closeOnSelect={true}/>
-                    </div>
-
-                    <button type="button" className="btn form__btn">
-                        <span>Guardar</span>
-                    </button>
-                </fieldset>
-
-                <fieldset>
                     <legend className="modal-form__title header-form">Repor palavra passe</legend>
 
                     <div className="modal-form__item">
@@ -572,6 +607,38 @@ console.log("this.state",this.state);
                             o email indicado em cima.
                         </p>
                     </div>
+
+                    <button type="button" className="btn form__btn"
+                            onClick={this.handleSaveButtonClick}>
+                        <span>Guardar</span>
+                    </button>
+
+                    <legend className="modal-form__title header-form">Account payment information
+                    </legend>
+                    <div className="modal-form__item">
+                        <label>Pacote</label>
+                        <Select ref="stateSelect"
+                                value={this.state.clinic.clinic.accountType.id}
+                                options={this.props.accountTypesOptions}
+                                onChange={this.updateAccountType}
+                                searchable={true}
+                                clearable={false}
+                                placeholder="select account Type"/>
+                    </div>
+
+                    <div className="modal-form__item">
+                        <label>Validade do pacote</label>
+                        <Datetime onChange={this.handleValidityDateChange}
+                                  isValidDate={this.isValidityDateValid}
+                                  timeFormat={false} value={this.state.clinic.clinic.paidTill}
+                                  locale="pt-pt"
+                                  input={true}
+                                  closeOnSelect={true}/>
+                    </div>
+
+                    <button type="button" className="btn form__btn">
+                        <span>Guardar</span>
+                    </button>
                 </fieldset>
             </form>
         )
