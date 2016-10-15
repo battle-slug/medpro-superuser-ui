@@ -6,19 +6,17 @@ var Tabs = React.createClass({
         return (
             <header className="page-header">
               <nav className="header-nav">
-                <ul className="header-nav-list">
+                <ul className="header-nav__list">
 
-                  <li className="active">
-                    <a className="header-nav-list__item" href="#"><span>Clínicas</span></a>
+                  <li className="header-nav__item header-nav__item--active">
+                    <a className="header-nav__link" href="#">
+                      <span className="header-nav__link-text">Clínicas</span>
+                    </a>
                   </li>
-
-
                 </ul>
-
                 <a href="/logout" className="header-nav__sign-out" title="Log out">
                   <i className="fa fa-sign-out" aria-hidden="true"></i>
                 </a>
-
               </nav>
             </header>
         )
