@@ -8,21 +8,23 @@ import {setClinicsList} from './actions.js'
 
 import {hideMessage, showMessage, loadDataFromServerAndPutToStore, loadDataFromServerAndReturn, showSpinner, hideSpinner} from './utils.js';
 
-
-
 var ClinicsAddEditForm = React.createClass({
 
     getInitialState: function () {
         return {
             clinic: {
                 clinic: {
-                    accountType: {}, 'regions': {}, state: {}, insuranceCompanies: [], specialities:[]
+                    accountType: {}, 'regions': {}, state: {}, insuranceCompanies: [],
+                    specialities: []
                 }, user: {}
-            }, wrongFields: {},
-            insuranceCompanies: this.props.insuranceCompaniesOptions,
+            }, wrongFields: {}, insuranceCompanies: this.props.insuranceCompaniesOptions,
             specialities: this.props.specialitiesOptions
         }
     },
+
+    //shouldComponentUpdate: function (nextProps, nextState) {
+    //
+    //},
 
     componentDidMount: function () {
 
@@ -256,7 +258,7 @@ var ClinicsAddEditForm = React.createClass({
         });
         if (selectedOptions.length === 0) {
             var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
-            tempWrongFields[mode + "Wrong"] = true;
+            tempWrongFields[mode] = true;
             this.setState({
                 wrongFields: tempWrongFields
             });
@@ -391,13 +393,14 @@ var ClinicsAddEditForm = React.createClass({
     checkBeforeSave: function () {
         for (var key in this.state.wrongFields) {
             if (this.state.wrongFields[key]) {
+                console.log('Found wrong field', key);
                 return false;
             }
         }
         return true;
     },
 
-    updateClinicListAfterAddingNew: function(data) {
+    updateClinicListAfterAddingNew: function (data) {
         var tempClinics = JSON.parse(JSON.stringify(this.props.clinics));
         tempClinics.resultSet.unshift(data);
         this.props.dispatch(setClinicsList(tempClinics));
@@ -417,18 +420,18 @@ var ClinicsAddEditForm = React.createClass({
         var tokenValue = $("meta[name='_csrf']").attr("content");
 
         $.ajax({
-            url: "/api/saveMyInfo", dataType: 'json', headers: {
+            url: "/api/saveClinic", dataType: 'json', headers: {
                 'Accept': 'application/json', 'Content-Type': 'application/json',
                 'X-CSRF-TOKEN': tokenValue
             }, type: 'POST', data: JSON.stringify(this.state.clinic), cache: false,
             success: function (data) {
-                this.setState({
-                    clinic: {
-                        clinic: {
-                            accountType: {}, 'regions': {}, state: {}
-                        }, user: {}
-                    }, wrongFields: {}
-                });
+                //this.setState({
+                //    clinic: {
+                //        clinic: {
+                //            accountType: {}, 'regions': {}, state: {}
+                //        }, user: {}
+                //    }, wrongFields: {}
+                //});
                 this.updateClinicListAfterAddingNew(data);
                 hideSpinner();
                 showMessage('success', 'Success', 'Clinic saved successfully');
@@ -440,8 +443,20 @@ var ClinicsAddEditForm = React.createClass({
         });
     },
 
+    updateRegion: function (value) {
+        var tempClinic = JSON.parse(JSON.stringify(this.state.clinic));
+        for (var i = 0; i < this.props.regionsOptions.length; i++) {
+            if (this.props.regionsOptions[i].value === value) {
+                var regName =  this.props.regionsOptions[i].label;
+                tempClinic.clinic.regions = {region_id: value, regName: regName};
+                this.setState({clinic: tempClinic});
+                break;
+            }
+        }
+    },
+
     render: function () {
-        console.log('this props in render', this.props);
+        console.log('this props in render', this.props, 'This state in render', this.state);
         return (
             <form className="modal-form">
                 <h2 className="form__title">Registar/editar clínica</h2>
@@ -453,8 +468,9 @@ var ClinicsAddEditForm = React.createClass({
 
                 <fieldset>
                     <legend className="form__header">
-                      <span>Informação da clínica</span>
-                      <a className="edit"><i className="fa fa-trash" aria-hidden="true"></i>Delete clinic</a>
+                        <span>Informação da clínica</span>
+                        <a className="edit"><i className="fa fa-trash" aria-hidden="true"></i>Delete
+                            clinic</a>
                     </legend>
 
                     <div
@@ -512,6 +528,17 @@ var ClinicsAddEditForm = React.createClass({
                             <span className="upload-image__file-name"><i className="fa fa-picture-o"
                                                                          aria-hidden="true"></i>IMG_Tiago_Pereira_photo.jpeg</span>
                         </div>
+                    </div>
+
+                    <div className="modal-form__item">
+                        <label>Region</label>
+                        <Select ref="stateSelect"
+                                value={this.state.clinic.clinic.regions.region_id}
+                                options={this.props.regionsOptions}
+                                onChange={this.updateRegion}
+                                searchable={true}
+                                clearable={false}
+                                placeholder="enter region"/>
                     </div>
 
                     <div className={this.state.clinic.clinic.specialities === undefined
