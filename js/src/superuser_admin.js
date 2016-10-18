@@ -11,7 +11,7 @@ var createStore = require('redux').createStore;
 var ClinicsPage = require('./components/ClinicsPage.js');
 
 import {setClinicsList, setOptionsInsuranceCompanies, setSpecialities, setOptionsRegions, setOptionsAccountTypes} from './components/actions.js'
-import {hideMessage, showMessage, loadDataFromServerAndPutToStore} from './components/utils.js'
+import {hideMessage, showMessage, loadDataFromServerAndPutToStore, fetch} from './components/utils.js'
 
 window.onload = init;
 
@@ -196,9 +196,13 @@ function init() {
 
 }
 
+
+browserHistory.listen(() => fetch(store, location));
+
 ReactDOM.render(<Provider store={store}>
     <Router history={browserHistory}>
         <Route path='/' component={ClinicsPage}/>
         <Route path='/superuser_administration/' component={ClinicsPage}/>
+        <Route path='/superuser/clinics' component={ClinicsPage}/>
     </Router>
 </Provider >, document.getElementById('react_target'));

@@ -402,7 +402,17 @@ var ClinicsAddEditForm = React.createClass({
 
     updateClinicListAfterAddingNew: function (data) {
         var tempClinics = JSON.parse(JSON.stringify(this.props.clinics));
-        tempClinics.resultSet.unshift(data);
+      var clinicExistsInTheArray = false;
+        for (var i = 0; i < tempClinics.resultSet.length; i++) {
+            if (tempClinics.resultSet[i].clinic_id == data.clinic_id) {
+                tempClinics.resultSet[i] = data;
+                clinicExistsInTheArray = true;
+                break;
+            }
+        }
+        if (!clinicExistsInTheArray) {
+            tempClinics.resultSet.unshift(data);
+        }
         this.props.dispatch(setClinicsList(tempClinics));
     },
 

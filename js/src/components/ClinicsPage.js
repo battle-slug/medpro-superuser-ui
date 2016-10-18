@@ -99,7 +99,8 @@ var ClinicsPageContainer = React.createClass({
                         }
                         {this.state.hideForm ? <PageList maxPage={this.props.clinics.maxPage}
                                                          currentPage={this.props.clinics.currentPage}
-                                                         queryParams={this.props.clinics.queryParams}/> :
+                                                         queryParams={this.props.clinics.queryParams}
+                                                         pathname={'/superuser/clinics'}/> :
                             ''}
                     </section>
                 </section>

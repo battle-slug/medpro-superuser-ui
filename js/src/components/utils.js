@@ -1,6 +1,8 @@
 var React = require('react');
 var moment = require('moment');
 
+import {setClinicsList, setOptionsInsuranceCompanies, setSpecialities, setOptionsRegions, setOptionsAccountTypes} from './actions.js'
+
 export function formUrl(pathname, parameters) {
     console.log('FormUrl parameters are ', parameters);
     var url = pathname;
@@ -150,4 +152,12 @@ export function showSpinner() {
 export function hideSpinner() {
     var el = document.getElementById("spinner");
     el.classList.add("invisible");
+}
+
+export function fetch(store, location) {
+    var url = "/api" + location.pathname + location.search;
+    if (location.pathname.indexOf("clinics") > -1) {
+        loadDataFromServerAndPutToStore(url, store.dispatch, setClinicsList);
+    }
+
 }

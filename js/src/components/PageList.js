@@ -70,7 +70,7 @@ function Pagination(pathname, currentPage, maxPage, queryParams) {
 
 var PageList = React.createClass({
     render: function () {
-
+        console.log('PageList', this.props);
         var data = Pagination(this.props.pathname, this.props.currentPage, this.props.maxPage,
             this.props.queryParams);
         var pageNodes = data.map(function (page) {
