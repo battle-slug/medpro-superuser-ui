@@ -31,9 +31,40 @@ var ClinicsAddEditForm = React.createClass({
         // If passed data is existing appointment, get its full details.
         if (this.props.id != undefined) {
             this.getClinicInfo(this.props.id, this.prepareSelects);
-            //document.getElementById('confirm-button').addEventListener("click",
-            //    this.handleDelete.bind(this, this.props.id));
+            document.getElementById('confirm-button').addEventListener("click",
+                this.handleDelete.bind(this, this.props.id));
         }
+
+    },
+
+    handleDelete: function (id) {
+        showSpinner();
+        var tokenValue = $("meta[name='_csrf']").attr("content");
+        $.ajax({
+            url: "/api/superuser/deleteClinic?id=" + id, dataType: 'json', headers: {
+                'Accept': 'application/json', 'X-CSRF-TOKEN': tokenValue
+            }, type: 'DELETE', cache: false, success: function (data) {
+                hideSpinner();
+                hideMessage('confirm');
+                this.removeFromClinicsList(id);
+            }.bind(this), error: function (xhr, status, err) {
+                hideSpinner();
+                hideMessage('confirm');
+                showMessage('fail', 'Failed to delete the clinic', 'Try again later');
+                console.error(this.props.url, status, err.toString());
+            }.bind(this)
+        });
+    },
+
+    removeFromClinicsList: function (id) {
+        var tempClinics = JSON.parse(JSON.stringify(this.props.clinics));
+        for (var i = 0; i < tempClinics.resultSet.length; i++) {
+            if (tempClinics.resultSet[i].clinic_id == id) {
+                tempClinics.resultSet.splice(i, 1);
+                break;
+            }
+        }
+        this.props.dispatch(setClinicsList(tempClinics));
 
     },
 
@@ -350,6 +381,31 @@ var ClinicsAddEditForm = React.createClass({
         });
     },
 
+    saveAccountType: function () {
+        event.preventDefault();
+        if (this.state.clinic.clinic.clinic_id == undefined) {
+            showMessage('fail', 'Save clinic first', 'Really.');
+            return;
+        }
+        showSpinner();
+        var tokenValue = $("meta[name='_csrf']").attr("content");
+        $.ajax({
+            url: "/api/superuser/setPackage?clinicId=" + this.state.clinic.clinic.clinic_id + "&accountTypeId="
+            + this.state.clinic.clinic.accountType.id + "&validity=" + this.state.clinic.clinic.paidTill, dataType: 'json', headers: {
+                'Accept': 'application/json', 'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': tokenValue
+            }, type: 'POST', data: JSON.stringify({}), cache: false, success: function (data) {
+                hideSpinner();
+                showMessage('success', 'Success', 'Package changed successfully');
+            }.bind(this), error: function (xhr, status, err) {
+                console.log("Error", xhr, status, err);
+                hideSpinner();
+                showMessage('fail', 'Error', 'Error changing package, please try again');
+            }.bind(this)
+        });
+
+    },
+
     getClinicInfo: function (id, callback) {
         showSpinner();
 
@@ -379,7 +435,7 @@ var ClinicsAddEditForm = React.createClass({
 
     handleValidityDateChange (date) {
         var tempClinic = (JSON.parse(JSON.stringify(this.state.clinic)));
-        tempClinic.clinic.paidTill = moment.utc(date);
+        tempClinic.clinic.paidTill = moment(date);
         this.setState({
             clinic: tempClinic
         })
@@ -402,7 +458,7 @@ var ClinicsAddEditForm = React.createClass({
 
     updateClinicListAfterAddingNew: function (data) {
         var tempClinics = JSON.parse(JSON.stringify(this.props.clinics));
-      var clinicExistsInTheArray = false;
+        var clinicExistsInTheArray = false;
         for (var i = 0; i < tempClinics.resultSet.length; i++) {
             if (tempClinics.resultSet[i].clinic_id == data.clinic_id) {
                 tempClinics.resultSet[i] = data;
@@ -457,7 +513,7 @@ var ClinicsAddEditForm = React.createClass({
         var tempClinic = JSON.parse(JSON.stringify(this.state.clinic));
         for (var i = 0; i < this.props.regionsOptions.length; i++) {
             if (this.props.regionsOptions[i].value === value) {
-                var regName =  this.props.regionsOptions[i].label;
+                var regName = this.props.regionsOptions[i].label;
                 tempClinic.clinic.regions = {region_id: value, regName: regName};
                 this.setState({clinic: tempClinic});
                 break;
@@ -479,7 +535,9 @@ var ClinicsAddEditForm = React.createClass({
                 <fieldset>
                     <legend className="form__header">
                         <span>Informação da clínica</span>
-                        <a className="edit"><i className="fa fa-trash" aria-hidden="true"></i>Delete
+                        <a className="edit"
+                           onClick={showMessage.bind(null, 'confirm', 'Delete this clinic?', 'Are you sure?')}><i
+                            className="fa fa-trash" aria-hidden="true"></i>Delete
                             clinic</a>
                     </legend>
 
@@ -676,14 +734,16 @@ var ClinicsAddEditForm = React.createClass({
                         <label>Validade do pacote</label>
                         <Datetime onChange={this.handleValidityDateChange}
                                   isValidDate={this.isValidityDateValid}
-                                  timeFormat={false} value={this.state.clinic.clinic.paidTill}
+                                  timeFormat={false}
+                                  value={this.state.clinic.clinic.paidTill}
                                   locale="pt-pt"
                                   input={true}
                                   closeOnSelect={true}/>
                     </div>
 
-                    <button type="button" className="btn form__btn">
-                        <span>Guardar</span>
+                    <button type="button" className="btn form__btn"
+                            onClick={this.saveAccountType}>
+                        <span>Guardar pacote</span>
                     </button>
                 </fieldset>
             </form>
