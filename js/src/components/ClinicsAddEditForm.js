@@ -412,6 +412,7 @@ var ClinicsAddEditForm = React.createClass({
         $.ajax({
             url: "/api/getClinic?id=" + id, dataType: 'json', cache: false,
             success: function (data) {
+                data.clinic.paidTill=moment.utc(data.clinic.paidTill).format("MM/DD/YYYY");
                 this.setState({
                     clinic: data
                 });
@@ -435,7 +436,7 @@ var ClinicsAddEditForm = React.createClass({
 
     handleValidityDateChange (date) {
         var tempClinic = (JSON.parse(JSON.stringify(this.state.clinic)));
-        tempClinic.clinic.paidTill = moment(date);
+        tempClinic.clinic.paidTill = moment.utc(date).format("MM/DD/YYYY");
         this.setState({
             clinic: tempClinic
         })
@@ -735,6 +736,7 @@ var ClinicsAddEditForm = React.createClass({
                         <Datetime onChange={this.handleValidityDateChange}
                                   isValidDate={this.isValidityDateValid}
                                   timeFormat={false}
+                                  dateFormat={"MM/DD/YYYY"}
                                   value={this.state.clinic.clinic.paidTill}
                                   locale="pt-pt"
                                   input={true}
