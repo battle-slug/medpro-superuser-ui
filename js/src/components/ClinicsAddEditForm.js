@@ -45,6 +45,7 @@ var ClinicsAddEditForm = React.createClass({
                 'Accept': 'application/json', 'X-CSRF-TOKEN': tokenValue
             }, type: 'DELETE', cache: false, success: function (data) {
                 hideSpinner();
+                this.props.handleAddEdit();
                 hideMessage('confirm');
                 this.removeFromClinicsList(id);
             }.bind(this), error: function (xhr, status, err) {
@@ -530,7 +531,7 @@ var ClinicsAddEditForm = React.createClass({
 
                 <a className="cancel" onClick={this.props.handleAddEdit}>
                     <i className="fa fa-close" aria-hidden="true"></i>
-                    <span>Fechar forma e acabar mudanças</span>
+                    <span>Fechar forma. All unsaved changes will be lost.</span>
                 </a>
 
                 <fieldset>

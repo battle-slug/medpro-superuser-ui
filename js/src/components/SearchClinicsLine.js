@@ -36,6 +36,20 @@ var SearchClinicsLine = React.createClass({
         });
     },
 
+    resetFilters: function () {
+        this.setState ({
+            specialityId: undefined,
+            regionId: undefined,
+            createdBy: undefined,
+            accountTypeId: undefined,
+            showInSearch: undefined,
+            lastActivities: undefined,
+            orderBy: undefined,
+            beginning: undefined,
+            end: undefined
+        })
+    },
+
     componentDidUpdate: function (prevProps, prevState) {
         if (JSON.stringify(prevState) != JSON.stringify(this.state)) {
             var url = formUrl('/api/superuser/clinics', [{
@@ -155,7 +169,7 @@ var SearchClinicsLine = React.createClass({
                               input={true}
                               closeOnSelect={true}/>
                 </div>
-                <a className="cancel">
+                <a className="cancel" onClick={this.resetFilters}>
                     <i className="fa fa-close" aria-hidden="true"></i>
                     <span>Reset filters</span>
                 </a>
