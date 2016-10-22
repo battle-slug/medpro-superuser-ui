@@ -31,15 +31,13 @@ var SearchClinicsLine = React.createClass({
     updateFilterValue (fieldName, newValue) {
 
         this.setState({
-            [fieldName]: newValue,
-            filterSet: true
+            [fieldName]: newValue, filterSet: true
         });
     },
 
     resetFilters: function () {
         this.setState({
-            filterSet: false,
-            specialityId: undefined, regionId: undefined, createdBy: undefined,
+            filterSet: false, specialityId: undefined, regionId: undefined, createdBy: undefined,
             accountTypeId: undefined, showInSearch: undefined, lastActivities: undefined,
             orderBy: undefined, beginning: undefined, end: undefined, commercial_name: undefined
         })
@@ -57,14 +55,26 @@ var SearchClinicsLine = React.createClass({
                 name: 'accountTypeId', value: this.state.accountTypeId
             }, {
                 name: 'state', value: this.state.showInSearch
-            }, {name: 'commercial_name', value: this.state.commercial_name
             }, {
-                name: 'inactivefor10days', value: this.state.lastActivities=='inactivefor10days'?'true':'all'
+                name: 'commercial_name', value: this.state.commercial_name
             }, {
-                name: 'editedProfile', value: this.state.lastActivities=='editedProfile'?'true':'all'
+                name: 'inactivefor10days',
+                value: this.state.lastActivities == 'inactivefor10days' ? 'true' : 'all'
             }, {
-                name: 'visitedProfile', value: this.state.lastActivities=='visitedProfile'?'true':this.state.lastActivities=='neverVisited'?'false':'all'
-            }]);
+                name: 'editedProfile',
+                value: this.state.lastActivities == 'editedProfile' ? 'true' : 'all'
+            }, {
+                name: 'visitedProfile',
+                value: this.state.lastActivities == 'visitedProfile' ? 'true' :
+                    this.state.lastActivities == 'neverVisited' ? 'false' : 'all'
+            }, {
+                name: 'beginning', value: this.state.beginning == undefined ? undefined :
+                    this.state.beginning.format("YYYY-MM-DD")
+            }, {
+                name: 'end',
+                value: this.state.end == undefined ? undefined : this.state.end.format("YYYY-MM-DD")
+            }
+            ]);
             this.loadClinics(url);
         }
     },
@@ -161,10 +171,10 @@ var SearchClinicsLine = React.createClass({
                               input={true}
                               closeOnSelect={true}/>
                 </div>
-                {this.state.filterSet? <a className="cancel" onClick={this.resetFilters}>
+                {this.state.filterSet ? <a className="cancel" onClick={this.resetFilters}>
                     <i className="fa fa-close" aria-hidden="true"></i>
                     <span>Reset filters</span>
-                </a>:null}
+                </a> : null}
 
             </div>
         )
