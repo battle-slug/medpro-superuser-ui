@@ -1,7 +1,7 @@
 var React = require('react');
 var Select = require('react-select');
 var Datetime = require('react-datetime');
-import{formUrl, setValueToState, hideMessage, showMessage, showSpinner, hideSpinner} from './utils.js'
+import{formUrl, setValueToState, hideMessage, showMessage, showSpinner, hideSpinner, getAsyncSearchResults} from './utils.js'
 import {setClinicsList} from './actions.js'
 
 var SearchClinicsLine = React.createClass({
@@ -17,7 +17,7 @@ var SearchClinicsLine = React.createClass({
                 {value: 'inactive', label: 'not active'}],
             orderOptions: [{value: 'date', label: 'by date'}, {value: 'doctor', label: 'by doctor'},
                 {value: 'regions', label: 'by region'},
-                {value: 'commercial_name', label: 'by name'}]
+                {value: 'commercial_name', label: 'by name'}], clinicNameFound: ''
         }
     },
 
@@ -32,21 +32,17 @@ var SearchClinicsLine = React.createClass({
     updateFilterValue (fieldName, newValue) {
 
         this.setState({
-            [fieldName]: newValue
+            [fieldName]: newValue,
+            filterSet: true
         });
     },
 
     resetFilters: function () {
-        this.setState ({
-            specialityId: undefined,
-            regionId: undefined,
-            createdBy: undefined,
-            accountTypeId: undefined,
-            showInSearch: undefined,
-            lastActivities: undefined,
-            orderBy: undefined,
-            beginning: undefined,
-            end: undefined
+        this.setState({
+            filterSet: false,
+            specialityId: undefined, regionId: undefined, createdBy: undefined,
+            accountTypeId: undefined, showInSearch: undefined, lastActivities: undefined,
+            orderBy: undefined, beginning: undefined, end: undefined, commercial_name: undefined
         })
     },
 
@@ -64,6 +60,7 @@ var SearchClinicsLine = React.createClass({
                 name: 'state', value: this.state.showInSearch
             }, {
                 name: 'lastActivities', value: this.state.lastActivities
+            }, {name: 'commercial_name', value: this.state.commercial_name
             }, {
                 name: 'orderBy', value: this.state.orderBy
             }]);
@@ -110,13 +107,16 @@ var SearchClinicsLine = React.createClass({
 
 
                     <Select ref="stateSelect"
-                            options={this.state.createdByOptions}
-                            optionRenderer={this.renderOption}
-                            value={this.state.createdBy}
-                            onChange={this.updateFilterValue.bind(this, 'createdBy')}
-                            valueRenderer={this.renderValue}
-                            searchable={this.state.searchable}
-                            placeholder="created by"/>
+                            asyncOptions={getAsyncSearchResults.bind(this, '/api/findClinicByName?input='
+            , 'commercial_nameFound')}
+                            value={this.state.commercial_name}
+                            onChange={this.updateFilterValue.bind(this, 'commercial_name')}
+                            noResultsText="No result found"
+                            clearAllText="Clear value"
+                            searchingText="searching text"
+                            searchPromptText="start typing to search"
+                            placeholder="clinic name"
+                            cacheAsyncResults={true}/>
 
                     <Select ref="stateSelect"
                             options={this.props.accountTypesOptions}
@@ -145,34 +145,26 @@ var SearchClinicsLine = React.createClass({
                             searchable={this.state.searchable}
                             placeholder="last activities"/>
 
-                    <Select ref="stateSelect"
-                            options={this.state.orderOptions}
-                            optionRenderer={this.renderOption}
-                            value={this.state.orderBy}
-                            onChange={this.updateFilterValue.bind(this, 'orderBy')}
-                            valueRenderer={this.renderValue}
-                            searchable={this.state.searchable}
-                            placeholder="order by"/>
-
                 </div>
                 <div className="select-period">
-                    <span className="select-period__label">Choose period</span>
-                    <Datetime onChange={setValueToState.bind(this, 'beginning')}
+                    <span className="select-period__label">Choose period of last change</span>
+                    <Datetime onChange={this.updateFilterValue.bind(this, 'beginning')}
                               timeFormat={false} value={this.state.beginning}
                               locale="pt-pt"
                               input={true}
                               closeOnSelect={true}/>
 
-                    <Datetime onChange={setValueToState.bind(this, 'end')}
+                    <Datetime onChange={this.updateFilterValue.bind(this, 'end')}
                               timeFormat={false} value={this.state.end}
                               locale="pt-pt"
                               input={true}
                               closeOnSelect={true}/>
                 </div>
-                <a className="cancel" onClick={this.resetFilters}>
+                {this.state.filterSet? <a className="cancel" onClick={this.resetFilters}>
                     <i className="fa fa-close" aria-hidden="true"></i>
                     <span>Reset filters</span>
-                </a>
+                </a>:null}
+
             </div>
         )
     }

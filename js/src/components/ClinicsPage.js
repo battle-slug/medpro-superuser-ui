@@ -66,7 +66,7 @@ var ClinicsPageContainer = React.createClass({
 
                                 <li className="legend-list__item">
                                   <img src="../images/icon-status-completed.svg" width="16" height="16"/>
-                                  <span>Completou todos os campos</span>
+                                  <span>Editou o perfil</span>
                                 </li>
 
                                 <li className="legend-list__item">

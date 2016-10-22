@@ -110,7 +110,7 @@ export function hideMessage(name) {
 }
 
 export function getAsyncSearchResults (url, fieldName, input, callback) {
-    console.log("getSearchResults", fieldName, url, input);
+    console.log("getSearchResults", url, fieldName, input);
     var result = {
         complete: false
     };
@@ -122,7 +122,7 @@ export function getAsyncSearchResults (url, fieldName, input, callback) {
             cache: false,
             success: function (data) {
                 result.options = data;
-                this.setState({[fieldName]: result});
+                //this.setState({[fieldName]: result});
                 callback(null, result);
             }.bind(this),
             error: function (xhr, status, err) {

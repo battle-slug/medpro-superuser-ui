@@ -391,11 +391,13 @@ var ClinicsAddEditForm = React.createClass({
         showSpinner();
         var tokenValue = $("meta[name='_csrf']").attr("content");
         $.ajax({
-            url: "/api/superuser/setPackage?clinicId=" + this.state.clinic.clinic.clinic_id + "&accountTypeId="
-            + this.state.clinic.clinic.accountType.id + "&validity=" + this.state.clinic.clinic.paidTill, dataType: 'json', headers: {
+            url: "/api/superuser/setPackage?clinicId=" + this.state.clinic.clinic.clinic_id
+            + "&accountTypeId=" + this.state.clinic.clinic.accountType.id + "&validity="
+            + this.state.clinic.clinic.paidTill, dataType: 'json', headers: {
                 'Accept': 'application/json', 'Content-Type': 'application/json',
                 'X-CSRF-TOKEN': tokenValue
             }, type: 'POST', data: JSON.stringify({}), cache: false, success: function (data) {
+                this.updateClinicListAfterAddingNew(data);
                 hideSpinner();
                 showMessage('success', 'Success', 'Package changed successfully');
             }.bind(this), error: function (xhr, status, err) {
@@ -413,7 +415,7 @@ var ClinicsAddEditForm = React.createClass({
         $.ajax({
             url: "/api/getClinic?id=" + id, dataType: 'json', cache: false,
             success: function (data) {
-                data.clinic.paidTill=moment.utc(data.clinic.paidTill).format("MM/DD/YYYY");
+                data.clinic.paidTill = moment.utc(data.clinic.paidTill).format("MM/DD/YYYY");
                 this.setState({
                     clinic: data
                 });
@@ -474,7 +476,13 @@ var ClinicsAddEditForm = React.createClass({
         this.props.dispatch(setClinicsList(tempClinics));
     },
 
-    handleSaveButtonClick: function (event) {
+    prepareForSaving: function (data) {
+        console.log('prepareForSaving', data);
+        data.clinic.paidTill = moment.utc(data.clinic.paidTill, "MM/DD/YYYY").toDate();
+        return data;
+    },
+
+    saveClinic: function (event) {
         event.preventDefault();
         if (!this.checkBeforeSave()) {
             showMessage('fail', 'Error', 'Please check entered data');
@@ -491,7 +499,7 @@ var ClinicsAddEditForm = React.createClass({
             url: "/api/saveClinic", dataType: 'json', headers: {
                 'Accept': 'application/json', 'Content-Type': 'application/json',
                 'X-CSRF-TOKEN': tokenValue
-            }, type: 'POST', data: JSON.stringify(this.state.clinic), cache: false,
+            }, type: 'POST', data: JSON.stringify(this.prepareForSaving(this.state.clinic)), cache: false,
             success: function (data) {
                 //this.setState({
                 //    clinic: {
@@ -713,7 +721,7 @@ var ClinicsAddEditForm = React.createClass({
                     </div>
 
                     <button type="button" className="btn form__btn"
-                            onClick={this.handleSaveButtonClick}>
+                            onClick={this.saveClinic}>
                         <span>Guardar</span>
                     </button>
                 </fieldset>

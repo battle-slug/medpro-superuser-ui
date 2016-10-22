@@ -35,7 +35,12 @@ var ClinicsListItem = React.createClass({
                 </div>
 
                 <div
-                    className={this.props.data.inactivefor10days?"admin-list-block status status-clinic status-clinic--inactive":this.props.data.editedProfile?"admin-list-block status status-clinic status-clinic--completed":this.props.data.lastLogin===this.props.data.created?"admin-list-block status status-clinic status-clinic--visited":"admin-list-block status status-clinic status-clinic--registered"}>
+                    className={this.props.data.editedProfile?"admin-list-block status status-clinic status-clinic--completed":!this.props.data.visitedProfile?"admin-list-block status status-clinic status-clinic--registered":"admin-list-block status status-clinic status-clinic--visited"}>
+                    <div className="admin-list__item"></div>
+                </div>
+
+                <div
+                    className={this.props.data.inactivefor10days?"admin-list-block status status-clinic status-clinic--inactive":''}>
                     <div className="admin-list__item"></div>
                 </div>
 
