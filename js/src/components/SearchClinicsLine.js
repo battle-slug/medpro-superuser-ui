@@ -8,11 +8,10 @@ var SearchClinicsLine = React.createClass({
 
     getInitialState: function () {
         return {
-            activitiesOptions: [{value: 'registered', label: 'Registado mas nunca entrou'},
+            activitiesOptions: [{value: 'neverVisited', label: 'Registado mas nunca entrou'},
                 {value: 'inactivefor10days', label: 'Inativo por mais de 10 dias'},
-                {value: 'loggedIn', label: 'Entrou e visitou o perfil'},
-                {value: 'registered', label: 'Registado mas nunca entrou'},
-                {value: 'editedProfile', label: 'Completou todos os campos'}],
+                {value: 'visitedProfile', label: 'Entrou e visitou o perfil'},
+                {value: 'editedProfile', label: 'Edito o perfil'}],
             stateOptions: [{value: 'ACTIVE', label: 'active'},
                 {value: 'inactive', label: 'not active'}],
             orderOptions: [{value: 'date', label: 'by date'}, {value: 'doctor', label: 'by doctor'},
@@ -58,11 +57,13 @@ var SearchClinicsLine = React.createClass({
                 name: 'accountTypeId', value: this.state.accountTypeId
             }, {
                 name: 'state', value: this.state.showInSearch
-            }, {
-                name: 'lastActivities', value: this.state.lastActivities
             }, {name: 'commercial_name', value: this.state.commercial_name
             }, {
-                name: 'orderBy', value: this.state.orderBy
+                name: 'inactivefor10days', value: this.state.lastActivities=='inactivefor10days'?'true':'all'
+            }, {
+                name: 'editedProfile', value: this.state.lastActivities=='editedProfile'?'true':'all'
+            }, {
+                name: 'visitedProfile', value: this.state.lastActivities=='visitedProfile'?'true':this.state.lastActivities=='neverVisited'?'false':'all'
             }]);
             this.loadClinics(url);
         }

@@ -25,6 +25,11 @@ var ClinicsListItem = React.createClass({
                 </div>
 
                 <div className="admin-list-block">
+                    <div className="admin-list__item">{moment.unix(this.props.data.lastLogin
+                        / 1000).format('DD/MM/YYYY')}</div>
+                </div>
+
+                <div className="admin-list-block">
                     <div className="admin-list__item">{this.props.data.createdBy
                     === this.props.data.clinicsUser ? 'self' : this.props.data.createdBy}</div>
                 </div>

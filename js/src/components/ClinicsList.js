@@ -31,6 +31,10 @@ var ClinicsList = React.createClass({
                 <div className="admin-list__title">Criado</div>
               </div>
 
+                <div className="admin-list-block">
+                    <div className="admin-list__title">Last login</div>
+                </div>
+
               <div className="admin-list-block">
                 <div className="admin-list__title">Criado por</div>
               </div>
