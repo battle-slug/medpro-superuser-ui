@@ -371,7 +371,24 @@ var ClinicsAddEditForm = React.createClass({
     },
 
     sendPassword: function () {
+        event.preventDefault();
+        showSpinner();
+        var tokenValue = $("meta[name='_csrf']").attr("content");
+        $.ajax({
+            url: "/api/sendMailWithPassword?clinicId=" + this.state.clinic.clinic.clinic_id
+            + "&email=" + this.state.clinic.user.email, dataType: 'json', headers: {
+                'Accept': 'application/json', 'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': tokenValue
+            }, type: 'POST', data: JSON.stringify({}), cache: false, success: function (data) {
 
+                hideSpinner();
+                showMessage('success', 'Success', 'Email with new password sent successfully');
+            }.bind(this), error: function (xhr, status, err) {
+                console.log("Error", xhr, status, err);
+                hideSpinner();
+                showMessage('fail', 'Error', 'Error sending email, please try again');
+            }.bind(this)
+        });
     },
 
     updateAccountType: function (newValue) {
