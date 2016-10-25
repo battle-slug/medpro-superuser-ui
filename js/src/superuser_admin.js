@@ -52,7 +52,7 @@ var initialState = {
             }, 'package': null, 'created': '05/11/2011', 'createdUser': null,
             'lastLogin': '05/11/2011', 'lastEdited': '05/11/2011', 'lastEditedUser': 'Tiago'
         }, {
-            'clinic_id': 102, 'commercial_name': 'Another clinic', 'image': 'sony', 'region': {
+            'clinic_id': 102, 'inactivefor10days': true,'commercial_name': 'Another clinic', 'image': 'sony', 'region': {
                 'region_id': 5, 'regName': 'Braga'
             }, 'numberOfDoctors': 3, 'state': {
                 'state_id': 1, 'type': 'ACTIVE'
