@@ -528,7 +528,8 @@ var ClinicsAddEditForm = React.createClass({
                 this.updateClinicListAfterAddingNew(data);
                 hideSpinner();
                 showMessage('success', 'Success', 'Clinic saved successfully');
-            }.bind(this), error: function (xhr, status, err) {
+            }.bind(this),
+            error: function (xhr, status, err) {
                 console.log("Error", xhr, status, err);
                 hideSpinner();
                 showMessage('fail', 'Error', 'Error saving clinic, please try again');
