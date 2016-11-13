@@ -552,7 +552,7 @@ var ClinicsAddEditForm = React.createClass({
     render: function () {
         console.log('this props in render', this.props, 'This state in render', this.state);
         return (
-            <form className="modal-form">
+            <form className="form form--modal">
                 <h2 className="form__title">Registar/editar clínica</h2>
 
                 <a className="cancel" onClick={this.props.handleAddEdit}>
@@ -563,14 +563,14 @@ var ClinicsAddEditForm = React.createClass({
                 <fieldset>
                     <legend className="form__header">
                         <span>Informação da clínica</span>
-                        <a className="edit"
+                        <a className="edit edit--cancel"
                            onClick={showMessage.bind(null, 'confirm', 'Delete this clinic?', 'Are you sure?')}><i
                             className="fa fa-trash" aria-hidden="true"></i>Delete
                             clinic</a>
                     </legend>
 
                     <div
-                        className={this.state.wrongFields.commercial_name?"modal-form__item full-width invalid-input":"modal-form__item full-width"}>
+                        className={this.state.wrongFields.commercial_name?"form__item form__item--full-width invalid-input":"form__item form__item--full-width"}>
                         <label htmlFor="1">Escreve o nome</label>
                         <input type="text" id="1" placeholder="Nome"
                                value={this.state.clinic.clinic.commercial_name}
@@ -578,7 +578,7 @@ var ClinicsAddEditForm = React.createClass({
                     </div>
 
                     <div
-                        className={this.state.wrongFields.address?"modal-form__item full-width invalid-input":"modal-form__item full-width"}>
+                        className={this.state.wrongFields.address?"form__item form__item--full-width invalid-input":"form__item form__item--full-width"}>
                         <label htmlFor="2">Endereço</label>
                         <input type="text" id="2" placeholder="Escreve a morada"
                                value={this.state.clinic.clinic.address}
@@ -586,7 +586,7 @@ var ClinicsAddEditForm = React.createClass({
                     </div>
 
                     <div
-                        className={this.state.wrongFields.nif?"modal-form__item invalid-input":"modal-form__item"}>
+                        className={this.state.wrongFields.nif?"form__item invalid-input":"form__item"}>
                         <label htmlFor="4">NIF</label>
                         <input type="text" id="4" placeholder="Escreve o NIF"
                                value={this.state.clinic.clinic.nif}
@@ -594,7 +594,7 @@ var ClinicsAddEditForm = React.createClass({
                     </div>
 
                     <div
-                        className={this.state.wrongFields.phone?"modal-form__item invalid-input":"modal-form__item"}>
+                        className={this.state.wrongFields.phone?"form__item invalid-input":"form__item"}>
                         <label htmlFor="3">Telefone</label>
                         <input type="text" id="3" placeholder="Escreve o telefone"
                                value={this.state.clinic.clinic.phone}
@@ -603,7 +603,7 @@ var ClinicsAddEditForm = React.createClass({
                     </div>
 
                     <div
-                        className={this.state.wrongFields.email?"modal-form__item invalid-input":"modal-form__item"}>
+                        className={this.state.wrongFields.email?"form__item invalid-input":"form__item"}>
                         <label htmlFor="5">Contacto email</label>
                         <input type="text" id="5" placeholder="Escreve o email principal"
                                value={this.state.clinic.clinic.email}
@@ -611,9 +611,12 @@ var ClinicsAddEditForm = React.createClass({
                         <a className="add-new-line">Adicionar</a>
                     </div>
 
-                    <div className="modal-form__item modal-form__image">
+                    <div className="form__item form__item--image">
                         <label>Logotipo</label>
-                        <img src="../images/person/photo1.png" alt="Imagem" width="70" height="70"/>
+                        <span className="no-image">
+                          <i className="fa fa-camera" aria-hidden="true"></i>
+                        </span>
+                        <img className="invisible" src="../images/person/photo1.png" alt="Imagem" width="70" height="70"/>
 
                         <div className="upload-image">
                             <input type="file" id="6" accept="image/gif, image/jpeg, image/png"
@@ -621,12 +624,12 @@ var ClinicsAddEditForm = React.createClass({
                             <label htmlFor="6">
                                 <i className="fa fa-pencil" aria-hidden="true"></i>Escolher
                                 imagem</label>
-                            <span className="upload-image__file-name"><i className="fa fa-picture-o"
+                            <span className="upload-image__file-name invisible"><i className="fa fa-picture-o"
                                                                          aria-hidden="true"></i>IMG_Tiago_Pereira_photo.jpeg</span>
                         </div>
                     </div>
 
-                    <div className="modal-form__item">
+                    <div className="form__item">
                         <label>Region</label>
                         <Select ref="stateSelect"
                                 value={this.state.clinic.clinic.regions.region_id}
@@ -639,7 +642,7 @@ var ClinicsAddEditForm = React.createClass({
 
                     <div className={this.state.clinic.clinic.specialities === undefined
                         || this.state.clinic.clinic.specialities === null
-                        || this.state.clinic.clinic.specialities.length === 0?"modal-form__item invalid-input":"modal-form__item"}>
+                        || this.state.clinic.clinic.specialities.length === 0?"form__item invalid-input":"form__item"}>
                         <label>Especialidades</label>
 
                         <Select ref="stateSelect"
@@ -655,7 +658,7 @@ var ClinicsAddEditForm = React.createClass({
 
                     <div className={this.state.clinic.clinic.insuranceCompanies === undefined
                         || this.state.clinic.clinic.insuranceCompanies === null
-                        || this.state.clinic.clinic.insuranceCompanies.length === 0?"modal-form__item invalid-input":"modal-form__item"}>
+                        || this.state.clinic.clinic.insuranceCompanies.length === 0?"form__item invalid-input":"form__item"}>
                         <label>Seguro</label>
 
                         <Select ref="stateSelect"
@@ -672,23 +675,23 @@ var ClinicsAddEditForm = React.createClass({
                     </div>
 
                     <div
-                        className={this.state.wrongFields.description?"modal-form__item invalid-input":"modal-form__item"}>
+                        className={this.state.wrongFields.description?"form__item invalid-input":"form__item"}>
                         <label htmlFor="7">Informação</label>
                         <textarea id="7" value={this.state.clinic.clinic.description}
                                   onChange={this.addFieldToInfo.bind(this, 'description', 'clinic')}/>
                     </div>
 
                     <div
-                        className={this.state.wrongFields.schedule?"modal-form__item full-width invalid-input":"modal-form__item full-width"}>
+                        className={this.state.wrongFields.schedule?"form__item full-width invalid-input":"form__item full-width"}>
                         <label htmlFor="8">Hórario</label>
                         <input type="text" id="8" placeholder="Escreve o hórario da clinica"
                                value={this.state.clinic.clinic.schedule}
                                onChange={this.addFieldToInfo.bind(this, 'schedule', 'clinic')}/>
                     </div>
-                    <div className="modal-form__item">
+                    <div className="form__item">
                         <label>Estado</label>
 
-                        <div className="form-options form-options-radio">
+                        <div className="form__options form__options--radio">
                             <div className="form__item">
                                 <input type="radio" id="radio1" name="superuser-form-radio"
                                        checked={this.state.clinic.clinic.state.type !='ACTIVE'}
@@ -710,7 +713,7 @@ var ClinicsAddEditForm = React.createClass({
                 <fieldset>
                     <legend className="form__header">Repor palavra passe</legend>
 
-                    <div className="modal-form__item">
+                    <div className="form__item">
                         <label htmlFor="9">
                             <span>Email</span>
                             <a className="tip" tabIndex="0">
@@ -727,14 +730,14 @@ var ClinicsAddEditForm = React.createClass({
                         </button>
                     </div>
 
-                    <div className="modal-form__item">
+                    <div className="form__item">
                         <label></label>
 
                         <p className="warning-text">
                             <i className="fa fa-exclamation-triangle" aria-hidden="true"></i>
-                            Entered email will be associated with this clinic as user login
+                            <span>Entered email will be associated with this clinic as user login
                             Será enviado uma nova palavra-passe para
-                            o email indicado em cima.
+                            o email indicado em cima.</span>    
                         </p>
                     </div>
 
@@ -747,7 +750,7 @@ var ClinicsAddEditForm = React.createClass({
                 <fieldset>
                     <legend className="form__header">Account payment information
                     </legend>
-                    <div className="modal-form__item">
+                    <div className="form__item">
                         <label>Pacote</label>
                         <Select ref="stateSelect"
                                 value={this.state.clinic.clinic.accountType.id}
@@ -758,7 +761,7 @@ var ClinicsAddEditForm = React.createClass({
                                 placeholder="select account Type"/>
                     </div>
 
-                    <div className="modal-form__item">
+                    <div className="form__item">
                         <label>Validade do pacote</label>
                         <Datetime onChange={this.handleValidityDateChange}
                                   isValidDate={this.isValidityDateValid}
