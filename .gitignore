@@ -9,3 +9,4 @@ prepros.cfg
 .sass-cache/
 .idea/
 index.html
+.gitignore
