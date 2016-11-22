@@ -682,7 +682,7 @@ var ClinicsAddEditForm = React.createClass({
                     </div>
 
                     <div
-                        className={this.state.wrongFields.schedule?"form__item full-width invalid-input":"form__item full-width"}>
+                        className={this.state.wrongFields.schedule?"form__item form__item--full-width invalid-input":"form__item form__item--full-width"}>
                         <label htmlFor="8">Hórario</label>
                         <input type="text" id="8" placeholder="Escreve o hórario da clinica"
                                value={this.state.clinic.clinic.schedule}
@@ -737,7 +737,7 @@ var ClinicsAddEditForm = React.createClass({
                             <i className="fa fa-exclamation-triangle" aria-hidden="true"></i>
                             <span>Entered email will be associated with this clinic as user login
                             Será enviado uma nova palavra-passe para
-                            o email indicado em cima.</span>    
+                            o email indicado em cima.</span>
                         </p>
                     </div>
 
