@@ -8,6 +8,7 @@ var AddEditClinicButton = require('./AddEditClinicButton');
 var ClinicsList = require('./ClinicsList');
 var ClinicsAddEditForm = require('./ClinicsAddEditForm');
 var PageList = require('./PageList');
+var Footer = require('./Footer');
 
 import {mapStateToProps} from './mapstatetoprops.js';
 import {hideMessage, showMessage, loadDataFromServerAndPutToStore, loadDataFromServerAndReturn} from './utils.js';
@@ -104,6 +105,7 @@ var ClinicsPageContainer = React.createClass({
                             ''}
                     </section>
                 </section>
+                <Footer/>
             </div>
         );
     }
