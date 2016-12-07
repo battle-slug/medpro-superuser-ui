@@ -4,6 +4,8 @@ var Datetime = require('react-datetime');
 var moment = require('moment');
 require('moment/locale/pt');
 
+import {PIC_PATH} from './env_variables.js'
+
 import {setClinicsList} from './actions.js'
 
 import {hideMessage, showMessage, loadDataFromServerAndPutToStore, loadDataFromServerAndReturn, showSpinner, hideSpinner} from './utils.js';
@@ -88,11 +90,21 @@ var ClinicsAddEditForm = React.createClass({
     },
 
     onFileChange: function (e) {
-        e.target.files[0].size > 200000 ? this.setState({
-            logoName: "Sorry, file size should not exceed 200 kb"
-        }) : this.setState({
-            logoName: e.target.files[0].name, logoFile: e.target.files[0]
-        })
+        if (e.target.files[0].size > 200000) {
+            this.setState({
+                logoName: "Sorry, file size should not exceed 200 kb"
+            })
+        }
+        else {
+            this.setState({
+                logoName: e.target.files[0].name
+            });
+            this.getBase64Image(e.target.files[0], this.setStateCallback);
+        }
+    },
+
+    setStateCallback: function(object) {
+        this.setState({imageBase64: object});
     },
 
     validatePassword: function (value) {
@@ -493,9 +505,31 @@ var ClinicsAddEditForm = React.createClass({
         this.props.dispatch(setClinicsList(tempClinics));
     },
 
+    //getBase64Image: function (imgElem) {
+    //    var canvas = document.createElement("canvas");
+    //    canvas.width = imgElem.clientWidth;
+    //    canvas.height = imgElem.clientHeight;
+    //    var ctx = canvas.getContext("2d");
+    //    ctx.drawImage(imgElem, 0, 0);
+    //    var dataURL = canvas.toDataURL("image/png");
+    //    //return dataURL.replace(/^data:image\/(png|jpg);base64,/, "");
+    //    return dataURL;
+    //},
+
+    getBase64Image: function (imgElem, callback) {
+        var reader = new FileReader();
+        reader.addEventListener("load", function () {
+            callback(reader.result);
+        }, false);
+        reader.readAsDataURL(imgElem);
+    },
+
     prepareForSaving: function (data) {
         console.log('prepareForSaving', data);
         data.clinic.paidTill = moment.utc(data.clinic.paidTill, "MM/DD/YYYY").toDate();
+
+        data.clinic.imageBase64 = this.state.imageBase64;
+        console.log("Now it's in clinic", data.clinic.imageBase64);
         return data;
     },
 
@@ -516,8 +550,8 @@ var ClinicsAddEditForm = React.createClass({
             url: "/api/saveClinic", dataType: 'json', headers: {
                 'Accept': 'application/json', 'Content-Type': 'application/json',
                 'X-CSRF-TOKEN': tokenValue
-            }, type: 'POST', data: JSON.stringify(this.prepareForSaving(this.state.clinic)), cache: false,
-            success: function (data) {
+            }, type: 'POST', data: JSON.stringify(this.prepareForSaving(this.state.clinic)),
+            cache: false, success: function (data) {
                 //this.setState({
                 //    clinic: {
                 //        clinic: {
@@ -528,8 +562,7 @@ var ClinicsAddEditForm = React.createClass({
                 this.updateClinicListAfterAddingNew(data);
                 hideSpinner();
                 showMessage('success', 'Success', 'Clinic saved successfully');
-            }.bind(this),
-            error: function (xhr, status, err) {
+            }.bind(this), error: function (xhr, status, err) {
                 console.log("Error", xhr, status, err);
                 hideSpinner();
                 showMessage('fail', 'Error', 'Error saving clinic, please try again');
@@ -550,7 +583,7 @@ var ClinicsAddEditForm = React.createClass({
     },
 
     render: function () {
-        console.log('this props in render', this.props, 'This state in render', this.state);
+
         return (
             <form className="form form--modal">
                 <h2 className="form__title">Registar/editar clínica</h2>
@@ -613,19 +646,20 @@ var ClinicsAddEditForm = React.createClass({
 
                     <div className="form__item form__item--image">
                         <label>Logotipo</label>
-                        <span className="no-image">
+                        {this.state.clinic.clinic.image?<img src={PIC_PATH+this.state.clinic.clinic.image} alt="Imagem" width="70" height="70"/>:<span className="no-image">
                           <i className="fa fa-camera" aria-hidden="true"></i>
-                        </span>
-                        <img className="invisible" src="../images/person/photo1.png" alt="Imagem" width="70" height="70"/>
+                        </span>}
 
                         <div className="upload-image">
                             <input type="file" id="6" accept="image/gif, image/jpeg, image/png"
                                    onChange={this.onFileChange}/>
                             <label htmlFor="6">
-                                <i className="fa fa-pencil" aria-hidden="true"></i>Escolher
-                                imagem</label>
-                            <span className="upload-image__file-name invisible"><i className="fa fa-picture-o"
-                                                                         aria-hidden="true"></i>IMG_Tiago_Pereira_photo.jpeg</span>
+                                <i className="fa fa-pencil"
+                                   aria-hidden="true"></i>{this.state.logoName == undefined ?
+                                'Escoger imagem' : this.state.logoName}</label>
+                            <span className="upload-image__file-name invisible"><i
+                                className="fa fa-picture-o"
+                                aria-hidden="true"></i>IMG_Tiago_Pereira_photo.jpeg</span>
                         </div>
                     </div>
 
