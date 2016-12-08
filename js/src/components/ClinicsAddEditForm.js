@@ -547,18 +547,11 @@ var ClinicsAddEditForm = React.createClass({
         var tokenValue = $("meta[name='_csrf']").attr("content");
 
         $.ajax({
-            url: "/api/saveClinic", dataType: 'json', headers: {
+            url: this.state.clinic.clinic.clinic_id?"/api/saveClinic":"/api/createClinic", dataType: 'json', headers: {
                 'Accept': 'application/json', 'Content-Type': 'application/json',
                 'X-CSRF-TOKEN': tokenValue
             }, type: 'POST', data: JSON.stringify(this.prepareForSaving(this.state.clinic)),
             cache: false, success: function (data) {
-                //this.setState({
-                //    clinic: {
-                //        clinic: {
-                //            accountType: {}, 'regions': {}, state: {}
-                //        }, user: {}
-                //    }, wrongFields: {}
-                //});
                 this.updateClinicListAfterAddingNew(data);
                 hideSpinner();
                 showMessage('success', 'Success', 'Clinic saved successfully');
