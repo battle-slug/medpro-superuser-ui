@@ -10357,7 +10357,11 @@
 	    while (textNode.firstChild) {
 	        textNode.removeChild(textNode.firstChild);
 	    }
-	    textNode.appendChild(document.createTextNode(text));
+
+	    for (var i = 0; i < text.length; i++) {
+	        textNode.appendChild(document.createTextNode(text[i]));
+	    }
+
 	    var alertElement = document.getElementById(name + "-alert");
 	    alertElement.classList.remove("invisible");
 	}
@@ -46565,7 +46569,7 @@
 	                React.createElement(
 	                    'div',
 	                    { className: 'admin-list__item' },
-	                    moment.unix(this.props.data.lastLogin / 1000).format('DD/MM/YYYY')
+	                    this.props.data.lastLogin ? moment.unix(this.props.data.lastLogin / 1000).format('DD/MM/YYYY') : 'never'
 	                )
 	            ),
 	            React.createElement(
@@ -46657,10 +46661,6 @@
 	        };
 	    },
 
-	    //shouldComponentUpdate: function (nextProps, nextState) {
-	    //
-	    //},
-
 	    componentDidMount: function componentDidMount() {
 
 	        // If passed data is existing appointment, get its full details.
@@ -46684,7 +46684,7 @@
 	            }.bind(this), error: function (xhr, status, err) {
 	                (0, _utils.hideSpinner)();
 	                (0, _utils.hideMessage)('confirm');
-	                (0, _utils.showMessage)('fail', 'Failed to delete the clinic', 'Try again later');
+	                (0, _utils.showMessage)('fail', 'Failed to delete the clinic', ['Try again later']);
 	                console.error(this.props.url, status, err.toString());
 	            }.bind(this)
 	        });
@@ -47015,11 +47015,11 @@
 	            }, type: 'POST', data: JSON.stringify({}), cache: false, success: function (data) {
 
 	                (0, _utils.hideSpinner)();
-	                (0, _utils.showMessage)('success', 'Success', 'Email with new password sent successfully');
+	                (0, _utils.showMessage)('success', 'Success', ['Email with new password sent successfully']);
 	            }.bind(this), error: function (xhr, status, err) {
 	                console.log("Error", xhr, status, err);
 	                (0, _utils.hideSpinner)();
-	                (0, _utils.showMessage)('fail', 'Error', 'Error sending email, please try again');
+	                (0, _utils.showMessage)('fail', 'Error', ['Error sending email, please try again']);
 	            }.bind(this)
 	        });
 	    },
@@ -47035,7 +47035,7 @@
 	    saveAccountType: function saveAccountType() {
 	        event.preventDefault();
 	        if (this.state.clinic.clinic.clinic_id == undefined) {
-	            (0, _utils.showMessage)('fail', 'Save clinic first', 'Really.');
+	            (0, _utils.showMessage)('fail', 'Save clinic first', ['Really.']);
 	            return;
 	        }
 	        (0, _utils.showSpinner)();
@@ -47047,11 +47047,11 @@
 	            }, type: 'POST', data: JSON.stringify({}), cache: false, success: function (data) {
 	                this.updateClinicListAfterAddingNew(data);
 	                (0, _utils.hideSpinner)();
-	                (0, _utils.showMessage)('success', 'Success', 'Package changed successfully');
+	                (0, _utils.showMessage)('success', 'Success', ['Package changed successfully']);
 	            }.bind(this), error: function (xhr, status, err) {
 	                console.log("Error", xhr, status, err);
 	                (0, _utils.hideSpinner)();
-	                (0, _utils.showMessage)('fail', 'Error', 'Error changing package, please try again');
+	                (0, _utils.showMessage)('fail', 'Error', xhr.response);
 	            }.bind(this)
 	        });
 	    },
@@ -47155,7 +47155,7 @@
 	    saveClinic: function saveClinic(event) {
 	        event.preventDefault();
 	        if (!this.checkBeforeSave()) {
-	            (0, _utils.showMessage)('fail', 'Error', 'Please check entered data');
+	            (0, _utils.showMessage)('fail', 'Error', ['Please check entered data']);
 	            this.setState({
 	                saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]
 	            });
@@ -47173,11 +47173,11 @@
 	            cache: false, success: function (data) {
 	                this.updateClinicListAfterAddingNew(data);
 	                (0, _utils.hideSpinner)();
-	                (0, _utils.showMessage)('success', 'Success', 'Clinic saved successfully');
+	                (0, _utils.showMessage)('success', 'Success', ['Clinic saved successfully']);
 	            }.bind(this), error: function (xhr, status, err) {
 	                console.log("Error", xhr, status, err);
 	                (0, _utils.hideSpinner)();
-	                (0, _utils.showMessage)('fail', 'Error', 'Error saving clinic, please try again');
+	                (0, _utils.showMessage)('fail', 'Error', xhr.responseJSON);
 	            }.bind(this)
 	        });
 	    },
@@ -47228,7 +47228,7 @@
 	                    React.createElement(
 	                        'button',
 	                        { type: 'button', className: 'edit edit--cancel',
-	                            onClick: _utils.showMessage.bind(null, 'confirm', 'Delete this clinic?', 'Are you sure?') },
+	                            onClick: _utils.showMessage.bind(null, 'confirm', 'Delete this clinic?', ['Are you sure?']) },
 	                        React.createElement('i', {
 	                            className: 'fa fa-trash', 'aria-hidden': 'true' }),
 	                        'Delete clinic'

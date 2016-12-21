@@ -25,8 +25,8 @@ var ClinicsListItem = React.createClass({
                 </div>
 
                 <div className="admin-list__block">
-                    <div className="admin-list__item">{moment.unix(this.props.data.lastLogin
-                        / 1000).format('DD/MM/YYYY')}</div>
+                    <div className="admin-list__item">{this.props.data.lastLogin?moment.unix(this.props.data.lastLogin
+                        / 1000).format('DD/MM/YYYY'):'never'}</div>
                 </div>
 
                 <div className="admin-list__block">
