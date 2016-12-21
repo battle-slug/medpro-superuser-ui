@@ -1,24 +1,32 @@
 // Doctor's block
 .doctor {
-  position: relative;
+  &__item {
+    position: relative;
 
-  display: flex;
-  // align-items: center;
-  padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
 
-  line-height: 1;
+    background: $white; //Experiment
 
-  background: $white; //Experiment
-  border-top: 1px solid $green;
+    @include font-color($font-light, $font-14, $dark-grey-text);
+  }
 
-  @include font-color($font-light, $font-14, $dark-grey-text);
-  &:last-of-type {
-    border-bottom: 1px solid $green;
+  &__section {
+    width: 100%;
+    &:first-of-type {
+      margin-top: 10px;
+
+      border-top: 1px solid $cyan;
+    }
+    &:not(:last-of-type) {
+      border-bottom: 1px solid $cyan;
+    }
   }
   &__image {
+    width: 20%;
     img {
       max-width: 115px;
-      margin-right: 20px;
+      // margin-right: 20px;
 
       border: 1px solid $cyan;
       border-radius: 50%;
@@ -33,12 +41,18 @@
     position: relative;
 
     flex-grow: 1;
-    width: 100%; //For IE-11
+    width: 75%; //For IE-11 and for layout
     .edit {
       position: absolute;
       right: 0;
       bottom: 0;
     }
+  }
+  &__header {
+    line-height: 2;
+    text-transform: uppercase;
+
+    @include font-color($font-medium, $font-18, $dark-green);
   }
   &__title {
     display: flex;
@@ -48,10 +62,11 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    & > * {
+      text-decoration: none;
 
-    @include font-color($font-bold, $font-18, $dark-green);
-    // cursor: pointer;
-    // @include hover-active-text($green);
+      @include font-color($font-bold, $font-18, $dark-green);
+    }
   }
   &__contacts {
     font-weight: $font-medium;
@@ -99,7 +114,7 @@
     margin: 10px 0;
 
     font-weight: $font-light;
-    line-height: 1.5;
+    // line-height: 1.5;
     // color: $dark-grey-text;
   }
   &__additional {
@@ -122,13 +137,142 @@
       padding: 0 20px;
     }
   }
+  &__extra-block {
+    flex-grow: 1;
+    width: 100%; //For IE
+    margin: 0 -10px;
+    padding: 10px;
+
+    line-height: 1.2;
+    &-item {
+      display: flex;
+      &:not(:last-of-type) {
+        margin-bottom: 10px;
+      }
+      &-label {
+        min-width: 20%;
+
+        @include font-color($font-medium, $font-16, $dark-green);
+      }
+    }
+    &-list {
+      @include font-color($font-light, $font-16, $dark-grey-text);
+      &-item {
+        &:not(:last-of-type) {
+          margin-bottom: 5px;
+        }
+      }
+    }
+  }
+
+  &__tabs {
+    display: flex;
+    margin-left: 10px;
+    &-item {
+      margin-right: 2px;
+      &--active {
+        .doctor__tabs-link {
+          color: $green;
+
+          background: $white;
+          &:hover,
+          &:active {
+            color: $green;
+
+            background: $white;
+            cursor: default;
+          }
+        }
+      }
+    }
+    &-link {
+      display: block;
+      width: 100%;
+      padding: 0 20px;
+
+      line-height: 30px;
+      text-decoration: none;
+
+      background: $green;
+      transform: skewX(30deg);
+
+      @include smooth-hover(all);
+      @include font-color($font-light, $font-16, $white);
+      &-text {
+        display: block;
+
+        transform: skewX(-30deg);
+      }
+      &:hover {
+        background: $dark-green;
+      }
+      &:active {
+        color: $green;
+
+        background: $cyan;
+      }
+    }
+  }
+
+  .admin-list {
+    // margin-left: -10px;
+    // margin-right: -10px;
+    &__block {
+      padding: 0;
+
+      border-left: 0;
+      &:nth-of-type(2) {
+        align-self: stretch;
+        max-width: 20%;
+
+        text-align: center;
+      }
+      &:last-of-type {
+        .admin-list__item {
+          text-align: right;
+        }
+      }
+    }
+    &__line {
+      border-bottom: 0;
+      &:not(:last-of-type) {
+        border-bottom: 1px dashed lighten($light-grey, 30%);
+      }
+    }
+    &__line--labels,
+    &__title,
+    .review {
+      background: $white;
+    }
+    .review {
+      padding: 0;
+      &__block {
+        border: 0;
+      }
+    }
+  }
+
+  &--user {
+    .doctor__item {
+      padding: 10px 0;
+      border-top: 1px solid $dark-cyan;
+      &:last-of-type {
+        border-bottom: 1px solid $dark-cyan;
+      }
+    }
+  }
+
+  &--admin {
+    .doctor__item {
+      padding: 10px;
+      border-top: 1px solid $green;
+      &:last-of-type {
+        border-bottom: 1px solid $green;
+      }
+    }
+  }
 
   &--user-rating {
-    justify-content: space-between;
-    margin-bottom: 10px;
-
-    border-top: 1px solid  $green;
-    border-bottom: 1px solid  $green;
     .doctor {
       &__block {
         display: flex;
@@ -145,18 +289,67 @@
       }
       &__specs {
         width: 100%; //Rewrite former style
-
-        // font-size: $font-14;
       }
       &__contacts {
         flex-grow: 1;
         flex-basis: 70%;
         &-title {
-          width: 20%;
+          width: 25%;
 
           text-align: right;
         }
       }
+    }
+  }
+  &--doctor-page {
+    margin-top: 10px;
+    .rating {
+      text-align: right;
+    }
+    .doctor__describe {
+      margin: 0; //Reset styles
+      margin-bottom: 10px;
+    }
+
+    .promotion {
+      &__item {
+        border: 0;
+        border-bottom: 1px dashed lighten($light-grey, 30%);
+        &:last-of-type {
+          border: 0;
+        }
+      }
+    }
+  }
+  &--recommend {
+    .doctor__item {
+      border-top: 1px dashed lighten($light-grey, 30%);
+      &:last-of-type {
+        border-bottom: 0;
+      }
+      &:last-of-type {
+        margin-bottom: -10px;
+      }
+    }
+    .doctor__specs {
+      margin-bottom: 10px;
+    }
+    .doctor__image {
+      img {
+        max-width: 90px;
+      }
+    }
+  }
+  &--clinic-page {
+    .doctor__item {
+      border-bottom: 1px dashed lighten($light-grey, 30%);
+      &:last-of-type {
+        border: 0;
+        margin-bottom: -10px;
+      }
+    }
+    .btn {
+      margin-top: 10px;
     }
   }
 }
@@ -165,10 +358,6 @@
   font-weight: $font-medium;
   color: $light-grey;
   font-style: italic;
-
-  cursor: pointer;
-
-  @include hover-active-text($green);
   &__block {
     display: inline-block;
     &:last-child {
@@ -176,6 +365,8 @@
     }
   }
   &__value {
+    margin-right: 2px;
+
     font-size: 26px;
   }
   &__name,
@@ -183,13 +374,25 @@
     position: relative;
   }
   &__name {
-    top: -12px; //Experiment
+    top: -10px; //Experiment
 
-    font-size: 8px;
+    margin-right: 2px;
+
+    font-size: 10px;
   }
   &__overall {
-    top: -8px; //Experiment
+    top: -10px; //Experiment
+    left: 4px; //Experiment
 
-    font-size: 15px;
+    font-size: 12px;
+    &:before {
+      content: "/";
+      top: 0;
+      left: -4px;
+
+      line-height: normal;
+
+      @extend .mixin-pseudo;
+    }
   }
 }

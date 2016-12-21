@@ -171,10 +171,10 @@ var SearchClinicsLine = React.createClass({
                               input={true}
                               closeOnSelect={true}/>
                 </div>
-                {this.state.filterSet ? <a className="cancel" onClick={this.resetFilters}>
+                {this.state.filterSet ? <button type="reset" className="cancel" onClick={this.resetFilters}>
                     <i className="fa fa-close" aria-hidden="true"></i>
                     <span>Reset filters</span>
-                </a> : null}
+                </button> : null}
 
             </div>
         )

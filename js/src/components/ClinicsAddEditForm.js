@@ -577,18 +577,19 @@ var ClinicsAddEditForm = React.createClass({
             <form className="form form--modal">
                 <h2 className="form__title">Registar/editar clínica</h2>
 
-                <a className="cancel" onClick={this.props.handleAddEdit}>
+                <button type="reset" className="cancel" onClick={this.props.handleAddEdit}>
                     <i className="fa fa-close" aria-hidden="true"></i>
                     <span>Fechar forma. All unsaved changes will be lost.</span>
-                </a>
+                </button>
 
                 <fieldset>
                     <legend className="form__header">
                         <span>Informação da clínica</span>
-                        <a className="edit edit--cancel"
+                        <button type="button" className="edit edit--cancel"
                            onClick={showMessage.bind(null, 'confirm', 'Delete this clinic?', ['Are you sure?'])}><i
                             className="fa fa-trash" aria-hidden="true"></i>Delete
-                            clinic</a>
+                            clinic
+                        </button>
                     </legend>
 
                     <div

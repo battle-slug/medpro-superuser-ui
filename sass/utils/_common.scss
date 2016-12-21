@@ -16,13 +16,17 @@ body {
 * {
   font-family: $font-norm;
 }
+p {
+  line-height: normal;
+}
+
 // Hiding default inputs
 input[type="checkbox"],
 input[type="radio"] {
   @extend .invisible;
 }
-
 button {
+  background: none;
   cursor: pointer;
 }
 
@@ -37,8 +41,7 @@ textarea {
   background: $white;
   border: 1px solid $green;
 
-  @include font-color($font-light, $font-13, $dark-grey-text);
-  // @extend .brd;
+  @include font-color($font-light, $font-14, $dark-grey-text);
   @include smooth-hover(box-shadow);
   &:hover {
     box-shadow: inset 0 0 0 1px $green;
@@ -62,27 +65,14 @@ textarea {
 
   resize: vertical;
 }
-// Common container for all admin pages
+
 .container {
-  flex-grow: 1;
   width: $content-width;
-  margin: 30px auto;
-  // Only just for the right bottom styles in the navigation
-  .page-header {
-    border-bottom: 1px solid $green;
-  }
 
   // Trash with the borders
   .main,
   .page-footer {
     padding: 20px 25px;
-
-    border-right: 1px solid $green;
-    border-left: 1px solid $green;
-  }
-  .page-footer {
-    background: darken($cyan, 5%);
-    border-bottom: 1px solid $green;
   }
 
   &--user {
@@ -98,44 +88,40 @@ textarea {
       align-items: center;
       min-height: 100px;
       padding: 20px 25px;
-
-      border: 0; //Reset styles
     }
     .page-header,
     .page-footer {
       background: $cyan;
     }
-    .main,
-    .form {
-      background: $white;
-    }
-    .main,
-    .page-footer {
-      border: 0;
-      // Reset styles
-      box-shadow: none;
-    }
     .main {
+      position: relative;
       flex-grow: 1;
       &__content {
         display: flex;
         &-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
           margin-bottom: 10px;
 
-          text-transform: uppercase;
+          &-item {
+            max-width: 75%;
+            text-transform: uppercase;
+            @include font-color($font-medium, $font-30, $green);
+          }
 
-          @include font-color($font-medium, $font-30, $green);
+          &-additional {
+            & > * {
+              @include font-color($font-light, $font-16, $green);
+            }
+          }
         }
         &-block {
           flex-grow: 1;
-          // For IE-11
           flex-basis: 75%;
         }
       }
       &__side-block {
-        // background: red;
-        // width: 20%;
-        // min-width: 20%;
         flex-basis: 20%;
         margin-left: 10px;
         padding-left: 10px;
@@ -146,34 +132,32 @@ textarea {
         margin-top: 30px;
         margin-bottom: 50px;
       }
-      .promotion__item,
-      .doctor {
-        border-top: 1px solid $dark-cyan;
-        &:last-of-type {
-          border-bottom: 1px solid $dark-cyan;
+    }
+    .promo-btn {
+      position: absolute;
+      top: 0;
+      right: 25px;
+    }
+  }
+  &--admin {
+    margin: 30px auto;
+
+    .main {
+      background: $cyan;
+      &__header {
+        margin-bottom: 10px;
+        .logo {
+          margin-bottom: 10px;
+          margin-left: auto;
         }
       }
     }
-  }
-}
-.main {
-  position: relative;
-
-  background: $cyan;
-
-  &__header {
-    margin-bottom: 10px;
-    .logo {
-      margin-bottom: 10px;
-      margin-left: auto;
+    .page-footer {
+      background: darken($cyan, 5%);
     }
   }
-  .promo-btn {
-    position: absolute;
-    top: 0;
-    right: 25px;
-  }
 }
+
 .promo-btn {
   padding: 0 10px;
 
@@ -192,6 +176,7 @@ textarea {
     background: $cyan;
   }
 }
+
 .index-header {
   margin-top: 20px;
   margin-bottom: 50px;
@@ -206,16 +191,6 @@ textarea {
   }
 }
 
-// Colors
-.text-darkgreen {
-  color: $dark-green;
-}
-.text-green {
-  color: $green;
-}
-.bg-lightgreen {
-  background-color: $lightgreen;
-}
 // Add-edit-close link
 .add-edit {
   display: block;
@@ -272,14 +247,10 @@ textarea {
     background: $dark-red;
   }
 }
-// Hiding elements
-.invisible {
-  display: none;
-}
+
 // For styling disabled elements
 .disabled {
   opacity: 0.5;
-  // background: rgba(255, 255, 255, 0.5);
   * {
     cursor: default;
   }
@@ -407,7 +378,7 @@ textarea {
     background: $white;
     border-radius: 5px;
 
-    @extend .brd;
+    box-shadow: inset 0 0 0 1px $green;
     @include font-color($font-light, $font-13, $dark-grey-text);
   }
   // Click shows tip
@@ -426,7 +397,7 @@ textarea {
   justify-content: center;
   align-items: center;
 
-  @extend .brd;
+  box-shadow: inset 0 0 0 1px $green;
   @extend .mixin-image-forms;
 
   & > * {
@@ -442,13 +413,14 @@ textarea {
   line-height: 75px;
   text-align: center;
 
-  @extend .brd;
+  box-shadow: inset 0 0 0 1px $green;
 }
 
 // Warning text in the forms
 .warning-text {
   display: flex;
   align-items: baseline;
+  margin-bottom: 10px;
   padding: 10px;
 
   line-height: 1.5; //Experiment
@@ -485,7 +457,7 @@ textarea {
   line-height: 260px;
   text-align: center;
 
-  @extend .brd;
+  box-shadow: inset 0 0 0 1px $green;
   & > * {
     width: 100%;
     height: 100%;
@@ -559,130 +531,6 @@ textarea {
     &--visited {
       & > * {
         background: url("../images/icon-status-visited.svg");
-      }
-    }
-  }
-}
-
-//Not mine!
-#search {
-  width: 100%;
-  height: 230px;
-
-  background-image: url("../images/main_bg.png");
-  #search-container {
-    position: relative;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    width: 850px;
-    height: 100%;
-    margin-right: auto;
-    margin-left: auto;
-    padding-top: 1px;
-    .promocoes {
-      position: absolute;
-      top: 0;
-      right: 0;
-
-      display: block;
-      width: 120px;
-      height: 25px;
-
-      font: 700 20px $font-norm;
-      line-height: 25px;
-      text-align: center;
-      color: white;
-      text-transform: uppercase;
-      text-decoration: none;
-
-      background-color: $red;
-    }
-    .buttons {
-      display: flex;
-      flex-direction: row;
-      justify-content: flex-start;
-      a {
-        display: block;
-        height: 30px;
-
-        font: 300 12px $font-norm;
-        line-height: 30px;
-        text-align: center;
-        text-decoration: none;
-
-        cursor: default;
-      }
-      a.first {
-        width: 94px;
-
-        color: $green;
-
-        // background: url("../images/search-button-first.svg");
-        &.current {
-          color: white;
-          // background: url("../images/search-button-first-current.svg");
-
-          cursor: pointer;
-        }
-      }
-      a.other {
-        width: 111px;
-        margin-left: -21px;
-
-        color: $green;
-
-        // background: url("../images/search-button-other.svg");
-        &.current {
-          color: white;
-          // background: url("../images/search-button-other-current.svg");
-
-          cursor: pointer;
-        }
-      }
-      span {
-        margin: 0 20px;
-
-        font: 700 17px $font-norm;
-        line-height: 30px;
-        color: $dark-green;
-      }
-      img {
-        width: 7px;
-        height: 8px;
-        margin-top: 12px;
-        margin-right: 3px;
-      }
-    }
-    #search-bar {
-      height: 50px;
-
-      background-color: white;
-      border: 1px solid $green;
-      .specs {
-        width: 345px;
-        margin-top: 18px;
-        margin-left: 10px;
-      }
-      .location {
-        width: 345px;
-        margin-top: 18px;
-        margin-left: 10px;
-      }
-      .pesquisar {
-        height: 28px;
-        margin-top: 11px;
-        padding-right: 35px;
-
-        line-height: 28px;
-        text-transform: uppercase;
-        /*background: none;*/
-        // background: url("../images/pesquisar-icon.svg") no-repeat right center;
-
-        border: 0;
-
-        @include font-color($font-medium, $font-14, $green);
       }
     }
   }
