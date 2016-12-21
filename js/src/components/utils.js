@@ -91,7 +91,12 @@ export function showMessage(name, header, text) {
     while (textNode.firstChild) {
         textNode.removeChild(textNode.firstChild);
     }
-    textNode.appendChild(document.createTextNode(text));
+
+    for (var i=0; i < text.length; i++) {
+        textNode.appendChild(document.createTextNode(text[i]));
+    }
+
+
     var alertElement = document.getElementById(name+"-alert");
     alertElement.classList.remove("invisible");
 }

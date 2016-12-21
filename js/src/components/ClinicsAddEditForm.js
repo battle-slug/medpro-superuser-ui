@@ -24,10 +24,6 @@ var ClinicsAddEditForm = React.createClass({
         }
     },
 
-    //shouldComponentUpdate: function (nextProps, nextState) {
-    //
-    //},
-
     componentDidMount: function () {
 
         // If passed data is existing appointment, get its full details.
@@ -53,7 +49,7 @@ var ClinicsAddEditForm = React.createClass({
             }.bind(this), error: function (xhr, status, err) {
                 hideSpinner();
                 hideMessage('confirm');
-                showMessage('fail', 'Failed to delete the clinic', 'Try again later');
+                showMessage('fail', 'Failed to delete the clinic', ['Try again later']);
                 console.error(this.props.url, status, err.toString());
             }.bind(this)
         });
@@ -394,11 +390,11 @@ var ClinicsAddEditForm = React.createClass({
             }, type: 'POST', data: JSON.stringify({}), cache: false, success: function (data) {
 
                 hideSpinner();
-                showMessage('success', 'Success', 'Email with new password sent successfully');
+                showMessage('success', 'Success', ['Email with new password sent successfully']);
             }.bind(this), error: function (xhr, status, err) {
                 console.log("Error", xhr, status, err);
                 hideSpinner();
-                showMessage('fail', 'Error', 'Error sending email, please try again');
+                showMessage('fail', 'Error', ['Error sending email, please try again']);
             }.bind(this)
         });
     },
@@ -414,7 +410,7 @@ var ClinicsAddEditForm = React.createClass({
     saveAccountType: function () {
         event.preventDefault();
         if (this.state.clinic.clinic.clinic_id == undefined) {
-            showMessage('fail', 'Save clinic first', 'Really.');
+            showMessage('fail', 'Save clinic first', ['Really.']);
             return;
         }
         showSpinner();
@@ -428,11 +424,11 @@ var ClinicsAddEditForm = React.createClass({
             }, type: 'POST', data: JSON.stringify({}), cache: false, success: function (data) {
                 this.updateClinicListAfterAddingNew(data);
                 hideSpinner();
-                showMessage('success', 'Success', 'Package changed successfully');
+                showMessage('success', 'Success', ['Package changed successfully']);
             }.bind(this), error: function (xhr, status, err) {
                 console.log("Error", xhr, status, err);
                 hideSpinner();
-                showMessage('fail', 'Error', 'Error changing package, please try again');
+                showMessage('fail', 'Error', xhr.response);
             }.bind(this)
         });
 
@@ -536,7 +532,7 @@ var ClinicsAddEditForm = React.createClass({
     saveClinic: function (event) {
         event.preventDefault();
         if (!this.checkBeforeSave()) {
-            showMessage('fail', 'Error', 'Please check entered data');
+            showMessage('fail', 'Error', ['Please check entered data']);
             this.setState({
                 saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]
             });
@@ -554,11 +550,11 @@ var ClinicsAddEditForm = React.createClass({
             cache: false, success: function (data) {
                 this.updateClinicListAfterAddingNew(data);
                 hideSpinner();
-                showMessage('success', 'Success', 'Clinic saved successfully');
+                showMessage('success', 'Success', ['Clinic saved successfully']);
             }.bind(this), error: function (xhr, status, err) {
                 console.log("Error", xhr, status, err);
                 hideSpinner();
-                showMessage('fail', 'Error', 'Error saving clinic, please try again');
+                showMessage('fail', 'Error', xhr.responseJSON);
             }.bind(this)
         });
     },
@@ -590,7 +586,7 @@ var ClinicsAddEditForm = React.createClass({
                     <legend className="form__header">
                         <span>Informação da clínica</span>
                         <a className="edit edit--cancel"
-                           onClick={showMessage.bind(null, 'confirm', 'Delete this clinic?', 'Are you sure?')}><i
+                           onClick={showMessage.bind(null, 'confirm', 'Delete this clinic?', ['Are you sure?'])}><i
                             className="fa fa-trash" aria-hidden="true"></i>Delete
                             clinic</a>
                     </legend>
