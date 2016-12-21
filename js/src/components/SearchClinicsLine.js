@@ -96,7 +96,7 @@ var SearchClinicsLine = React.createClass({
     render: function () {
         return (
             <div className="select">
-                <div className="select-search">
+                <div className="select__search">
                     <Select ref="stateSelect"
                             options={this.props.specialitiesOptions}
                             optionRenderer={this.renderOption}
@@ -157,8 +157,8 @@ var SearchClinicsLine = React.createClass({
                             placeholder="last activities"/>
 
                 </div>
-                <div className="select-period">
-                    <span className="select-period__label">Choose period of last change</span>
+                <div className="select__period">
+                    <span className="select__period-label">Choose period of last change</span>
                     <Datetime onChange={this.updateFilterValue.bind(this, 'beginning')}
                               timeFormat={false} value={this.state.beginning}
                               locale="pt-pt"

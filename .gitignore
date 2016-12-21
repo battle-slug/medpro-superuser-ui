@@ -10,4 +10,5 @@ prepros.cfg
 .idea/
 index.html
 .gitignore
+superuserbundle.js
 webpack.config.js
