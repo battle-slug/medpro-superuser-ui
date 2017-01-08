@@ -47098,7 +47098,7 @@
 	        return current.isAfter(yesterday);
 	    },
 
-	    checkBeforeSave: function checkBeforeSave() {
+	    validateAllBeforeSaving: function checkBeforeSave() {
 	        for (var key in this.state.wrongFields) {
 	            if (this.state.wrongFields[key]) {
 	                console.log('Found wrong field', key);
@@ -47154,7 +47154,7 @@
 
 	    saveClinic: function saveClinic(event) {
 	        event.preventDefault();
-	        if (!this.checkBeforeSave()) {
+	        if (!this.validateAllBeforeSaving()) {
 	            (0, _utils.showMessage)('fail', 'Error', ['Please check entered data']);
 	            this.setState({
 	                saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]

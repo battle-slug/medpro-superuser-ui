@@ -4,11 +4,13 @@ var Datetime = require('react-datetime');
 var moment = require('moment');
 require('moment/locale/pt');
 
-import {PIC_PATH} from './env_variables.js'
+import {USER_PIC_PATH} from './env_variables.js'
 
 import {setClinicsList} from './actions.js'
 
 import {hideMessage, showMessage, loadDataFromServerAndPutToStore, loadDataFromServerAndReturn, showSpinner, hideSpinner} from './utils.js';
+
+import * as Errors from './validation_errors.js';
 
 var ClinicsAddEditForm = React.createClass({
 
@@ -25,7 +27,6 @@ var ClinicsAddEditForm = React.createClass({
     },
 
     componentDidMount: function () {
-
         // If passed data is existing appointment, get its full details.
         if (this.props.id != undefined) {
             this.getClinicInfo(this.props.id, this.prepareSelects);
@@ -475,14 +476,15 @@ var ClinicsAddEditForm = React.createClass({
         return current.isAfter(yesterday);
     },
 
-    checkBeforeSave: function () {
+    validateAllBeforeSaving: function () {
+        var valid = true;
         for (var key in this.state.wrongFields) {
             if (this.state.wrongFields[key]) {
                 console.log('Found wrong field', key);
-                return false;
+                valid = false;
             }
         }
-        return true;
+        return valid;
     },
 
     updateClinicListAfterAddingNew: function (data) {
@@ -531,7 +533,7 @@ var ClinicsAddEditForm = React.createClass({
 
     saveClinic: function (event) {
         event.preventDefault();
-        if (!this.checkBeforeSave()) {
+        if (!this.validateAllBeforeSaving()) {
             showMessage('fail', 'Error', ['Please check entered data']);
             this.setState({
                 saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]
@@ -636,7 +638,7 @@ var ClinicsAddEditForm = React.createClass({
 
                     <div className="form__item form__item--image">
                         <label>Logotipo</label>
-                        {this.state.clinic.clinic.image?<img src={PIC_PATH+this.state.clinic.clinic.image} alt="Imagem" width="70" height="70"/>:<span className="no-image">
+                        {this.state.clinic.clinic.image?<img src={USER_PIC_PATH+this.state.clinic.clinic.image} alt="Imagem" width="70" height="70"/>:<span className="no-image">
                           <i className="fa fa-camera" aria-hidden="true"></i>
                         </span>}
 
@@ -664,9 +666,7 @@ var ClinicsAddEditForm = React.createClass({
                                 placeholder="enter region"/>
                     </div>
 
-                    <div className={this.state.clinic.clinic.specialities === undefined
-                        || this.state.clinic.clinic.specialities === null
-                        || this.state.clinic.clinic.specialities.length === 0?"form__item invalid-input":"form__item"}>
+                    <div className={this.state.wrongFields.specialities?"form__item invalid-input":"form__item"}>
                         <label>Especialidades</label>
 
                         <Select ref="stateSelect"
@@ -680,9 +680,7 @@ var ClinicsAddEditForm = React.createClass({
                             this.state.clinic.clinic.specialities)}
                     </div>
 
-                    <div className={this.state.clinic.clinic.insuranceCompanies === undefined
-                        || this.state.clinic.clinic.insuranceCompanies === null
-                        || this.state.clinic.clinic.insuranceCompanies.length === 0?"form__item invalid-input":"form__item"}>
+                    <div className={this.state.wrongFields.insuranceCompanies?"form__item invalid-input":"form__item"}>
                         <label>Seguro</label>
 
                         <Select ref="stateSelect"
