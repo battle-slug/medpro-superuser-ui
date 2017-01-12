@@ -2,15 +2,15 @@ var React = require('react');
 var Select = require('react-select');
 var Datetime = require('react-datetime');
 var moment = require('moment');
+var DOMPurify = require('dompurify');
 require('moment/locale/pt');
-
 import {USER_PIC_PATH} from './env_variables.js'
 
 import {setClinicsList} from './actions.js'
 
 import {hideMessage, showMessage, loadDataFromServerAndPutToStore, loadDataFromServerAndReturn, showSpinner, hideSpinner} from './utils.js';
 
-import * as Errors from './validation_errors.js';
+import {Constraints} from './validation_constrains.js';
 
 var ClinicsAddEditForm = React.createClass({
 
@@ -21,7 +21,7 @@ var ClinicsAddEditForm = React.createClass({
                     accountType: {}, 'regions': {}, state: {}, insuranceCompanies: [],
                     specialities: []
                 }, user: {}
-            }, wrongFields: {}, insuranceCompanies: this.props.insuranceCompaniesOptions,
+            }, wrongFields: {clinic:{}, user:{}}, insuranceCompanies: this.props.insuranceCompaniesOptions,
             specialities: this.props.specialitiesOptions
         }
     },
@@ -31,12 +31,12 @@ var ClinicsAddEditForm = React.createClass({
         if (this.props.id != undefined) {
             this.getClinicInfo(this.props.id, this.prepareSelects);
             document.getElementById('confirm-button').addEventListener("click",
-                this.handleDelete.bind(this, this.props.id));
+                this.handleDeleteClinic.bind(this, this.props.id));
         }
 
     },
 
-    handleDelete: function (id) {
+    handleDeleteClinic: function (id) {
         showSpinner();
         var tokenValue = $("meta[name='_csrf']").attr("content");
         $.ajax({
@@ -46,7 +46,7 @@ var ClinicsAddEditForm = React.createClass({
                 hideSpinner();
                 this.props.handleAddEdit();
                 hideMessage('confirm');
-                this.removeFromClinicsList(id);
+                this.removeDeletedFromClinicsList(id);
             }.bind(this), error: function (xhr, status, err) {
                 hideSpinner();
                 hideMessage('confirm');
@@ -56,7 +56,7 @@ var ClinicsAddEditForm = React.createClass({
         });
     },
 
-    removeFromClinicsList: function (id) {
+    removeDeletedFromClinicsList: function (id) {
         var tempClinics = JSON.parse(JSON.stringify(this.props.clinics));
         for (var i = 0; i < tempClinics.resultSet.length; i++) {
             if (tempClinics.resultSet[i].clinic_id == id) {
@@ -104,33 +104,14 @@ var ClinicsAddEditForm = React.createClass({
         this.setState({imageBase64: object});
     },
 
-    validatePassword: function (value) {
-        var errors = [];
-
-        if (value.length < 8) {
-            errors.push("Your password must be at least 8 characters")
-        }
-        if (value.search(/[a-z]/i) < 0) {
-            errors.push("Your password must contain at least one letter.")
-        }
-        if (value.search(/[0-9]/) < 0) {
-            errors.push("Your password must contain at least one digit.")
-        }
-        if (errors.length > 0) {
-            return false;
-        }
-        return true;
-    },
-
     dispatchFields: function (fieldName, wrong, value, type) {
-
         var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
         var tempClinicFields = (JSON.parse(JSON.stringify(this.state.clinic)));
         if (fieldName === 'state') {
             tempClinicFields.clinic.state.type = value;
         }
         else {
-            tempWrongFields[fieldName] = wrong;
+            tempWrongFields[type][fieldName] = wrong;
             tempClinicFields[type][fieldName] = value;
         }
         console.log('dispatchFields', tempClinicFields);
@@ -139,126 +120,45 @@ var ClinicsAddEditForm = React.createClass({
         })
     },
 
-    addFieldToInfo(fieldName, type, event) {
-        if (fieldName == 'stateACTIVE' || fieldName == 'stateNotActive') {
-            var value = event.target.checked;
-        }
-        else {
-
-            var value = event.target.value;
-        }
-
+    addBooleanField(fieldName, type, event) {
+        var value = event.target.checked;
         switch (fieldName) {
-
-            case 'schedule':
-                if (value.length < 5) {
-                    this.dispatchFields(fieldName, true, value, type)
-                }
-                else {
-                    this.dispatchFields(fieldName, false, value, type)
-                }
-                break;
-
-            case 'address':
-                if (value.length < 1) {
-                    this.dispatchFields(fieldName, true, value, type)
-                }
-                else {
-                    this.dispatchFields(fieldName, false, value, type)
-                }
-                break;
-
-            case 'commercial_name':
-
-                if (value.length < 1) {
-                    this.dispatchFields(fieldName, true, value, type)
-                }
-                else {
-                    this.dispatchFields(fieldName, false, value, type)
-                }
-                break;
-
-            case 'nif':
-
-                if (!/^[0-9]{9,9}$/.test(value)) {
-                    this.dispatchFields(fieldName, true, value, type)
-                }
-                else {
-                    this.dispatchFields(fieldName, false, value, type)
-                }
-                break;
-
-            case 'phone':
-
-                if (!/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/.test(value)) {
-                    this.dispatchFields(fieldName, true, value, type)
-                }
-                else {
-                    this.dispatchFields(fieldName, false, value, type)
-                }
-                break;
-
             case 'stateACTIVE':
                 this.dispatchFields('state', false, 'ACTIVE', type);
-                console.log('stateACTIVE');
                 break;
 
             case 'stateNotActive':
                 this.dispatchFields('state', false, 'inactive', type);
-                console.log('stateNotActive');
-                break;
-
-            case 'email':
-
-                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-                    this.dispatchFields(fieldName, true, value, type)
-                }
-                else {
-                    this.dispatchFields(fieldName, false, value, type)
-                }
-                break;
-            case 'emailRepeat':
-
-                if (value != this.props.UserInfo.email) {
-                    this.dispatchFields(fieldName, true, value, type)
-                }
-                else {
-                    this.dispatchFields(fieldName, false, value, type)
-                }
-                break;
-
-            case 'currentPassword':
-                this.dispatchFields(fieldName, false, value, type);
-                break;
-            case 'passwordNew':
-
-                if (value != undefined && value.length > 0 && !this.validatePassword(value)) {
-                    this.dispatchFields(fieldName, true, value, type)
-                }
-                else {
-                    this.dispatchFields(fieldName, false, value, type)
-                }
-                break;
-            case 'passwordNewRepeat':
-
-                if (value != this.props.UserInfo.passwordNew) {
-                    this.dispatchFields(fieldName, true, value, type)
-                }
-                else {
-                    this.dispatchFields(fieldName, false, value, type)
-                }
-                break;
-            default:
-                this.dispatchFields(fieldName, false, value, type)
                 break;
         }
     },
 
+    addFieldToInfo(fieldName, type, event) {
+        var value = event.target.value;
+        // Validate value with a function of which name coincides with the field name.
+        // Returns error message or undefined.
+        var validationResult = Constraints[fieldName](value);
+        // Sanitize value. No html tags allowed. If the value contains html tags,
+        // the result will differ. If the value is safe, the same value will be returned.
+        var sanitizedValue = DOMPurify.sanitize(value, {ALLOWED_TAGS: []});
+        var valueWasSanitized = sanitizedValue !== value;
+        console.log('value', value, 'sanitizedValue', sanitizedValue, valueWasSanitized);
+        this.dispatchFields(fieldName, validationResult||valueWasSanitized, value, type);
+    },
+
+    // Function for preparing list for selects. If an item is part of the clinic then
+    // it should not appear in select list and be accessible for selecting, otherwise
+    // the user can try to select already selected item which is very confusing.
     prepareSelects: function () {
+        // Take actual list of all items.
         var tempInsurance = JSON.parse(JSON.stringify(this.props.insuranceCompaniesOptions));
+        // Iterate through the list of items
         for (var i = tempInsurance.length - 1; i > -1; i--) {
+            // and try to find each of them in the corresponding list of the clinic.
             for (var j = 0; j < this.state.clinic.clinic.insuranceCompanies.length; j++) {
+                // If found,
                 if (tempInsurance[i].value == this.state.clinic.clinic.insuranceCompanies[j].id) {
+                    // then delete from the select list.
                     tempInsurance.splice(i, 1);
                     break;
                 }
@@ -287,6 +187,9 @@ var ClinicsAddEditForm = React.createClass({
         }
     },
 
+    // Function for deletion selected items from the clinic object. After deletion
+    // the item returned to the select list to be shown in select and be accessible
+    // for selecting by user again.
     deleteSelectedOption: function (id, mode) {
         var tempClinic = (JSON.parse(JSON.stringify(this.state.clinic)));
         var toDelete = JSON.parse(JSON.stringify(this.state.clinic.clinic[mode]));
@@ -297,17 +200,20 @@ var ClinicsAddEditForm = React.createClass({
         this.setState({
             clinic: tempClinic
         });
+        // All the selects we have here are obligatory. That means that if any of them
+        // contains no elements, the field should be marked as wrong.
         if (selectedOptions.length === 0) {
             var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
-            tempWrongFields[mode] = true;
+            tempWrongFields.clinic[mode] = true;
             this.setState({
                 wrongFields: tempWrongFields
             });
         }
         this.addDeletedOptionToSelect(id, mode);
-
     },
 
+    // Helper function for returning the item that was deleted from the clinic object
+    // back to the corresponding select list.
     addDeletedOptionToSelect: function (id, mode) {
         var tempOptions = JSON.parse(JSON.stringify(this.state[mode]));
         var allOptions = this.props[mode + 'Options'];
@@ -341,8 +247,8 @@ var ClinicsAddEditForm = React.createClass({
         return array;
     },
 
+    // Checks if value already exists in the array.
     valueExists (array, id, mode) {
-
         var fieldName = mode === "specialities" ? "speciality_id" : "id";
         for (var i = 0; i < array.length; i++) {
             if (array[i][fieldName] == id) {
@@ -352,14 +258,18 @@ var ClinicsAddEditForm = React.createClass({
         return false
     },
 
+    // Function for adding selected items to the clinic object. The selected values
+    // will be deleted from the corresponding select list and will not appear and
+    // accessible for selection until they are not deleted from the clinic object.
     updateSelectedValues: function (fieldName, newValue) {
         var tempValue = newValue == "" ? 'all' : newValue;
-        if (tempValue === 'all' || this.valueExists(this.state.clinic.clinic[fieldName], tempValue,
+        // Check if empty value selected or somehow selected a value that was already
+        // selected before, and do not proceed if any.
+        if (tempValue !== 'all' && !this.valueExists(this.state.clinic.clinic[fieldName], tempValue,
                 fieldName)) {
-            this.setState(this.state);
-        }
-        else {
+
             var optionName = this.getOptionName(tempValue, fieldName);
+
             var newOption = fieldName === "specialities" ? {
                 speciality_id: tempValue, specName: optionName
             } : {id: tempValue, name: optionName};
@@ -367,15 +277,18 @@ var ClinicsAddEditForm = React.createClass({
             var tempClinic = (JSON.parse(JSON.stringify(this.state.clinic)));
             var tempWrongFields = (JSON.parse(JSON.stringify(this.state.wrongFields)));
 
-            tempWrongFields[fieldName] = false;
+            // if a value selected then at least one item is selected and field should
+            // not longer be marked as wrong.
+            tempWrongFields.clinic[fieldName] = false;
             tempClinic.clinic[fieldName].push(newOption);
 
+            // Remove from the corresponding list of items accessible for selecting.
             var tempOptions = this.deleteFromArrayById((JSON.parse(JSON.stringify(this.state[fieldName]))),
                 newValue, 'options');
+
             this.setState({
                 clinic: tempClinic, wrongFields: tempWrongFields, [fieldName]: tempOptions
             });
-
         }
     },
 
@@ -450,14 +363,12 @@ var ClinicsAddEditForm = React.createClass({
                 callback()
             }.bind(this), error: function (xhr, status, err) {
                 hideSpinner();
-
-                console.error(this.props.url, status, err.toString());
                 switch (err.toString) {
                     case 'Forbidden':
-                        showMessage('fail', "Please login first");
+                        showMessage('fail', 'Error', ['Please login first']);
                         break;
                     default:
-                        showMessage('fail', "Error getting clinic details");
+                        showMessage('fail', 'Error', ['Error getting clinic details']);
                 }
             }.bind(this)
         });
@@ -477,14 +388,23 @@ var ClinicsAddEditForm = React.createClass({
     },
 
     validateAllBeforeSaving: function () {
-        var valid = true;
-        for (var key in this.state.wrongFields) {
-            if (this.state.wrongFields[key]) {
-                console.log('Found wrong field', key);
-                valid = false;
+        var requiredFieldsInClinic = ['commercial_name','email','nif','phone','address','schedule','regions','specialities','insuranceCompanies'];
+        var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
+        var errors = [];
+        for (var i=0; i<requiredFieldsInClinic.length;i++) {
+            var error = Constraints[requiredFieldsInClinic[i]](this.state.clinic[requiredFieldsInClinic[i]]);
+            if (error) {
+                tempWrongFields.clinic[requiredFieldsInClinic[i]] = true;
+                errors.push(error);
+            }
+            else {
+                tempWrongFields.clinic[requiredFieldsInClinic[i]] = false;
             }
         }
-        return valid;
+        this.setState({
+            wrongFields: tempWrongFields
+        });
+        return errors;
     },
 
     updateClinicListAfterAddingNew: function (data) {
@@ -503,17 +423,6 @@ var ClinicsAddEditForm = React.createClass({
         this.props.dispatch(setClinicsList(tempClinics));
     },
 
-    //getBase64Image: function (imgElem) {
-    //    var canvas = document.createElement("canvas");
-    //    canvas.width = imgElem.clientWidth;
-    //    canvas.height = imgElem.clientHeight;
-    //    var ctx = canvas.getContext("2d");
-    //    ctx.drawImage(imgElem, 0, 0);
-    //    var dataURL = canvas.toDataURL("image/png");
-    //    //return dataURL.replace(/^data:image\/(png|jpg);base64,/, "");
-    //    return dataURL;
-    //},
-
     getBase64Image: function (imgElem, callback) {
         var reader = new FileReader();
         reader.addEventListener("load", function () {
@@ -527,14 +436,14 @@ var ClinicsAddEditForm = React.createClass({
         data.clinic.paidTill = moment.utc(data.clinic.paidTill, "MM/DD/YYYY").toDate();
 
         data.clinic.imageBase64 = this.state.imageBase64;
-        console.log("Now it's in clinic", data.clinic.imageBase64);
         return data;
     },
 
     saveClinic: function (event) {
         event.preventDefault();
-        if (!this.validateAllBeforeSaving()) {
-            showMessage('fail', 'Error', ['Please check entered data']);
+        var errors = this.validateAllBeforeSaving();
+        if (errors.length > 0) {
+            showMessage('fail', 'Error', errors);
             this.setState({
                 saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]
             });
@@ -574,7 +483,6 @@ var ClinicsAddEditForm = React.createClass({
     },
 
     render: function () {
-
         return (
             <form className="form form--modal">
                 <h2 className="form__title">Registar/editar clínica</h2>
@@ -595,7 +503,7 @@ var ClinicsAddEditForm = React.createClass({
                     </legend>
 
                     <div
-                        className={this.state.wrongFields.commercial_name?"form__item form__item--full-width invalid-input":"form__item form__item--full-width"}>
+                        className={this.state.wrongFields.clinic.commercial_name?"form__item form__item--full-width invalid-input":"form__item form__item--full-width"}>
                         <label htmlFor="1">Escreve o nome</label>
                         <input type="text" id="1" placeholder="Nome"
                                value={this.state.clinic.clinic.commercial_name}
@@ -603,7 +511,7 @@ var ClinicsAddEditForm = React.createClass({
                     </div>
 
                     <div
-                        className={this.state.wrongFields.address?"form__item form__item--full-width invalid-input":"form__item form__item--full-width"}>
+                        className={this.state.wrongFields.clinic.address?"form__item form__item--full-width invalid-input":"form__item form__item--full-width"}>
                         <label htmlFor="2">Endereço</label>
                         <input type="text" id="2" placeholder="Escreve a morada"
                                value={this.state.clinic.clinic.address}
@@ -611,7 +519,7 @@ var ClinicsAddEditForm = React.createClass({
                     </div>
 
                     <div
-                        className={this.state.wrongFields.nif?"form__item invalid-input":"form__item"}>
+                        className={this.state.wrongFields.clinic.nif?"form__item invalid-input":"form__item"}>
                         <label htmlFor="4">NIF</label>
                         <input type="text" id="4" placeholder="Escreve o NIF"
                                value={this.state.clinic.clinic.nif}
@@ -619,7 +527,7 @@ var ClinicsAddEditForm = React.createClass({
                     </div>
 
                     <div
-                        className={this.state.wrongFields.phone?"form__item invalid-input":"form__item"}>
+                        className={this.state.wrongFields.clinic.phone?"form__item invalid-input":"form__item"}>
                         <label htmlFor="3">Telefone</label>
                         <input type="text" id="3" placeholder="Escreve o telefone"
                                value={this.state.clinic.clinic.phone}
@@ -628,7 +536,7 @@ var ClinicsAddEditForm = React.createClass({
                     </div>
 
                     <div
-                        className={this.state.wrongFields.email?"form__item invalid-input":"form__item"}>
+                        className={this.state.wrongFields.clinic.email?"form__item invalid-input":"form__item"}>
                         <label htmlFor="5">Contacto email</label>
                         <input type="text" id="5" placeholder="Escreve o email principal"
                                value={this.state.clinic.clinic.email}
@@ -655,7 +563,7 @@ var ClinicsAddEditForm = React.createClass({
                         </div>
                     </div>
 
-                    <div className="form__item">
+                    <div className={this.state.wrongFields.clinic.regions?"form__item form__item--full-width invalid-input":"form__item form__item--full-width"}>
                         <label>Region</label>
                         <Select ref="stateSelect"
                                 value={this.state.clinic.clinic.regions.region_id}
@@ -666,7 +574,7 @@ var ClinicsAddEditForm = React.createClass({
                                 placeholder="enter region"/>
                     </div>
 
-                    <div className={this.state.wrongFields.specialities?"form__item invalid-input":"form__item"}>
+                    <div className={this.state.wrongFields.clinic.specialities?"form__item invalid-input":"form__item"}>
                         <label>Especialidades</label>
 
                         <Select ref="stateSelect"
@@ -680,7 +588,7 @@ var ClinicsAddEditForm = React.createClass({
                             this.state.clinic.clinic.specialities)}
                     </div>
 
-                    <div className={this.state.wrongFields.insuranceCompanies?"form__item invalid-input":"form__item"}>
+                    <div className={this.state.wrongFields.clinic.insuranceCompanies?"form__item invalid-input":"form__item"}>
                         <label>Seguro</label>
 
                         <Select ref="stateSelect"
@@ -697,14 +605,14 @@ var ClinicsAddEditForm = React.createClass({
                     </div>
 
                     <div
-                        className={this.state.wrongFields.description?"form__item invalid-input":"form__item"}>
+                        className={this.state.wrongFields.clinic.description?"form__item invalid-input":"form__item"}>
                         <label htmlFor="7">Informação</label>
                         <textarea id="7" value={this.state.clinic.clinic.description}
                                   onChange={this.addFieldToInfo.bind(this, 'description', 'clinic')}/>
                     </div>
 
                     <div
-                        className={this.state.wrongFields.schedule?"form__item form__item--full-width invalid-input":"form__item form__item--full-width"}>
+                        className={this.state.wrongFields.clinic.schedule?"form__item form__item--full-width invalid-input":"form__item form__item--full-width"}>
                         <label htmlFor="8">Hórario</label>
                         <input type="text" id="8" placeholder="Escreve o hórario da clinica"
                                value={this.state.clinic.clinic.schedule}
@@ -717,13 +625,13 @@ var ClinicsAddEditForm = React.createClass({
                             <div className="form__item">
                                 <input type="radio" id="radio1" name="superuser-form-radio"
                                        checked={this.state.clinic.clinic.state.type !='ACTIVE'}
-                                       onChange={this.addFieldToInfo.bind(this, 'stateNotActive', 'clinic')}/>
+                                       onChange={this.addBooleanField.bind(this, 'stateNotActive', 'clinic')}/>
                                 <label htmlFor="radio1">Inactiva</label>
                             </div>
                             <div className="form__item">
                                 <input type="radio" id="radio2" name="superuser-form-radio"
                                        checked={this.state.clinic.clinic.state.type ==='ACTIVE'}
-                                       onChange={this.addFieldToInfo.bind(this, 'stateACTIVE', 'clinic')}/>
+                                       onChange={this.addBooleanField.bind(this, 'stateACTIVE', 'clinic')}/>
                                 <label htmlFor="radio2">Ativa</label>
                             </div>
                         </div>
@@ -735,7 +643,7 @@ var ClinicsAddEditForm = React.createClass({
                 <fieldset>
                     <legend className="form__header">Repor palavra passe</legend>
 
-                    <div className="form__item">
+                    <div className={this.state.wrongFields.user.email?"form__item invalid-input":"form__item"}>
                         <label htmlFor="9">
                             <span>Email</span>
                             <a className="tip" tabIndex="0">

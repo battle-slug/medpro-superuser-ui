@@ -47,10 +47,10 @@ export function loadDataFromServerAndPutToStore(url, callback1, callback2) {
             hideSpinner();
             switch (err.toString) {
                 case 'Forbidden':
-                    showMessage('fail', "Please login first");
+                    showMessage('fail', "Error getting data from server", ["Please login first"]);
                     break;
                 default:
-                    showMessage('fail', "Error getting data from server", "Please reload the page and try again.");
+                    showMessage('fail', "Error getting data from server", ["Please reload the page and try again."]);
             }
         }.bind(this)
     });
@@ -80,19 +80,23 @@ export function loadDataFromServerAndReturn(url) {
     });
 }
 
-
 export function showMessage(name, header, text) {
-    var headerNode = document.getElementById(name+"-header");
+    var headerNode = document.getElementById(name + "-header");
     while (headerNode.firstChild) {
         headerNode.removeChild(headerNode.firstChild);
     }
     headerNode.appendChild(document.createTextNode(header));
-    var textNode = document.getElementById(name+"-text");
+    var textNode = document.getElementById(name + "-text");
     while (textNode.firstChild) {
         textNode.removeChild(textNode.firstChild);
     }
-
-    for (var i=0; i < text.length; i++) {
+    if (typeof text !== 'string') {
+        for (var i = 0; i < text.length; i++) {
+            textNode.appendChild(document.createTextNode(text[i]));
+            textNode.appendChild(document.createElement('BR'));
+        }
+    }
+    else {
         textNode.appendChild(document.createTextNode(text[i]));
     }
 

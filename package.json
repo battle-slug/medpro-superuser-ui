@@ -30,6 +30,7 @@
     "sass-loader": "^3.1.2"
   },
   "dependencies": {
+    "dompurify": "^0.8.4",
     "extract-text-webpack-plugin": "^1.0.1",
     "history": "^1.17.0",
     "moment": "^2.11.0",
