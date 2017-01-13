@@ -294,6 +294,17 @@ var ClinicsAddEditForm = React.createClass({
 
     sendPassword: function () {
         event.preventDefault();
+
+        var userErrors = this.validateAllUserFieldBeforeSaving();
+
+        if (userErrors.length > 0) {
+            showMessage('fail', 'Error', userErrors);
+            this.setState({
+                saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]
+            });
+            return;
+        }
+
         showSpinner();
         var tokenValue = $("meta[name='_csrf']").attr("content");
         $.ajax({
@@ -323,16 +334,45 @@ var ClinicsAddEditForm = React.createClass({
 
     saveAccountType: function () {
         event.preventDefault();
+
+        var errors = [];
+
         if (this.state.clinic.clinic.clinic_id == undefined) {
-            showMessage('fail', 'Save clinic first', ['Really.']);
+            errors.push('Please save clinic before trying to save package.');
+        }
+
+        // Check if valid date is set in clinic.paidTill field.
+        var tempClinic = (JSON.parse(JSON.stringify(this.state.clinic)));
+        var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
+        var validDate = moment.utc(tempClinic.clinic.paidTill).isValid();
+        // If the date is invalid - mark the field wrong, show error message and
+        // return (do not proceed saving account).
+        if (!validDate) {
+            tempWrongFields.clinic.paidTill = 'Package validity date is invalid.';
+            errors.push('Package validity date is invalid.');
+        }
+        else {
+            tempWrongFields.clinic.paidTill = false;
+        }
+
+        this.setState({
+            wrongFields: tempWrongFields
+        });
+
+        if (errors.length > 0) {
+            showMessage('fail', 'Error', errors);
+            this.setState({
+                saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]
+            });
             return;
         }
+
         showSpinner();
         var tokenValue = $("meta[name='_csrf']").attr("content");
         $.ajax({
-            url: "/api/superuser/setPackage?clinicId=" + this.state.clinic.clinic.clinic_id
-            + "&accountTypeId=" + this.state.clinic.clinic.accountType.id + "&validity="
-            + this.state.clinic.clinic.paidTill, dataType: 'json', headers: {
+            url: "/api/superuser/setPackage?clinicId=" + tempClinic.clinic.clinic_id
+            + "&accountTypeId=" + tempClinic.clinic.accountType.id + "&validity="
+            + tempClinic.clinic.paidTill, dataType: 'json', headers: {
                 'Accept': 'application/json', 'Content-Type': 'application/json',
                 'X-CSRF-TOKEN': tokenValue
             }, type: 'POST', data: JSON.stringify({}), cache: false, success: function (data) {
@@ -376,30 +416,81 @@ var ClinicsAddEditForm = React.createClass({
 
     handleValidityDateChange (date) {
         var tempClinic = (JSON.parse(JSON.stringify(this.state.clinic)));
-        tempClinic.clinic.paidTill = moment.utc(date).format("MM/DD/YYYY");
+        var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
+        //tempClinic.clinic.paidTill = moment.utc(date).format("DD/MM/YYYY");
+        tempClinic.clinic.paidTill = date;
+        var invalidDate = Constraints.validityDateIsInvalid(date);
+        if (invalidDate) {
+            tempWrongFields.clinic.paidTill = invalidDate;
+        }
+        else {
+            tempWrongFields.clinic.paidTill = false;
+        }
         this.setState({
-            clinic: tempClinic
+            clinic: tempClinic, wrongFields: tempWrongFields
         })
     },
 
-    isValidityDateValid: function (current) {
+    isDateValid: function (current) {
         var yesterday = Datetime.moment().subtract(1, 'day');
         return current.isAfter(yesterday);
     },
 
-    validateAllBeforeSaving: function () {
+    validateAllClinicFieldBeforeSaving: function () {
         var requiredFieldsInClinic = ['commercial_name','email','nif','phone','address','schedule','regions','specialities','insuranceCompanies'];
         var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
         var errors = [];
         for (var i=0; i<requiredFieldsInClinic.length;i++) {
-            var error = Constraints[requiredFieldsInClinic[i]](this.state.clinic[requiredFieldsInClinic[i]]);
+            var error = Constraints[requiredFieldsInClinic[i]](this.state.clinic.clinic[requiredFieldsInClinic[i]]);
             if (error) {
-                tempWrongFields.clinic[requiredFieldsInClinic[i]] = true;
+                tempWrongFields.clinic[requiredFieldsInClinic[i]] = error;
                 errors.push(error);
             }
             else {
                 tempWrongFields.clinic[requiredFieldsInClinic[i]] = false;
             }
+        }
+
+        // Validate the only user field before proceeding. If the email is not empty
+        // it should be valid email.
+        if (this.state.clinic.user.email && this.state.clinic.user.email.length > 0) {
+            var userEmailError = [Constraints.email(this.state.clinic.user.email)];
+            if (userEmailError && userEmailError.length>0) {
+                tempWrongFields.user.email = 'User email: ' + userEmailError;
+                errors.push('User email: ' + userEmailError);
+            }
+            else {
+                tempWrongFields.user.email = false;
+            }
+        }
+        else {
+            tempWrongFields.user.email = false;
+        }
+
+        this.setState({
+            wrongFields: tempWrongFields
+        });
+        return errors;
+    },
+
+    validateAllUserFieldBeforeSaving: function () {
+        var requiredFieldsInUser = ['email'];
+        var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
+        var errors = [];
+        for (var i=0; i<requiredFieldsInUser.length;i++) {
+            var error = Constraints[requiredFieldsInUser[i]](this.state.clinic.user[requiredFieldsInUser[i]]);
+            if (error) {
+                tempWrongFields.user[requiredFieldsInUser[i]] = error;
+                errors.push(error);
+            }
+            else {
+                tempWrongFields.user[requiredFieldsInUser[i]] = false;
+            }
+        }
+        // We also need to be sure that clinic is already saved to avoid sending
+        // password before.
+        if (this.state.clinic.clinic.clinic_id == undefined) {
+            errors.push('Save clinic before sending the password.');
         }
         this.setState({
             wrongFields: tempWrongFields
@@ -441,9 +532,11 @@ var ClinicsAddEditForm = React.createClass({
 
     saveClinic: function (event) {
         event.preventDefault();
-        var errors = this.validateAllBeforeSaving();
-        if (errors.length > 0) {
-            showMessage('fail', 'Error', errors);
+
+        var clinicErrors = this.validateAllClinicFieldBeforeSaving();
+
+        if (clinicErrors.length > 0) {
+            showMessage('fail', 'Error', clinicErrors);
             this.setState({
                 saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]
             });
@@ -454,7 +547,8 @@ var ClinicsAddEditForm = React.createClass({
         var tokenValue = $("meta[name='_csrf']").attr("content");
 
         $.ajax({
-            url: this.state.clinic.clinic.clinic_id?"/api/saveClinic":"/api/createClinic", dataType: 'json', headers: {
+            url: this.state.clinic.clinic.clinic_id ? "/api/saveClinic" : "/api/createClinic",
+            dataType: 'json', headers: {
                 'Accept': 'application/json', 'Content-Type': 'application/json',
                 'X-CSRF-TOKEN': tokenValue
             }, type: 'POST', data: JSON.stringify(this.prepareForSaving(this.state.clinic)),
@@ -483,6 +577,7 @@ var ClinicsAddEditForm = React.createClass({
     },
 
     render: function () {
+        console.log('Wrong fields: ', this.state.wrongFields);
         return (
             <form className="form form--modal">
                 <h2 className="form__title">Registar/editar clínica</h2>
@@ -691,15 +786,14 @@ var ClinicsAddEditForm = React.createClass({
                                 placeholder="select account Type"/>
                     </div>
 
-                    <div className="form__item">
+                    <div className={this.state.wrongFields.clinic.paidTill?"form__item invalid-input":"form__item"}>
                         <label>Validade do pacote</label>
                         <Datetime onChange={this.handleValidityDateChange}
-                                  isValidDate={this.isValidityDateValid}
+                                  isValidDate={this.isDateValid}
                                   timeFormat={false}
                                   dateFormat={"MM/DD/YYYY"}
                                   value={this.state.clinic.clinic.paidTill}
                                   locale="pt-pt"
-                                  input={true}
                                   closeOnSelect={true}/>
                     </div>
 
