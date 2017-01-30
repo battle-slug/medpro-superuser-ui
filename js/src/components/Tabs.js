@@ -4,21 +4,21 @@ var Tabs = React.createClass({
 
     render: function () {
         return (
-            <header className="page-header">
-              <nav className="header-nav">
-                <ul className="header-nav__list">
+          <header className="page-header">
+            <nav className="header-nav">
+              <ul className="header-nav__list">
 
-                  <li className="header-nav__item header-nav__item--active">
-                    <a className="header-nav__link" href="#">
-                      <span className="header-nav__link-text">Clinics</span>
-                    </a>
-                  </li>
-                </ul>
-                <a href="/logout" className="header-nav__sign-out" title="Log out">
-                  <i className="fa fa-sign-out" aria-hidden="true"></i>
-                </a>
-              </nav>
-            </header>
+                <li className="header-nav__item header-nav__item--active">
+                  <a className="header-nav__link" href="#">
+                    <span className="header-nav__link-text">Сlínicas</span>
+                  </a>
+                </li>
+              </ul>
+              <a href="/logout" className="header-nav__sign-out" title="Log out">
+                <i className="fa fa-sign-out" aria-hidden="true"></i>
+              </a>
+            </nav>
+          </header>
         )
     }
 });
