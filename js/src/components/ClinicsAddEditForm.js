@@ -454,8 +454,9 @@ var ClinicsAddEditForm = React.createClass({
         // Validate the only user field before proceeding. If the email is not empty
         // it should be valid email.
         if (this.state.clinic.user.email && this.state.clinic.user.email.length > 0) {
-            var userEmailError = [Constraints.email(this.state.clinic.user.email)];
+            var userEmailError = Constraints.email(this.state.clinic.user.email);
             if (userEmailError && userEmailError.length>0) {
+                console.log('email error: ', userEmailError);
                 tempWrongFields.user.email = 'User email: ' + userEmailError;
                 errors.push('User email: ' + userEmailError);
             }
@@ -559,7 +560,14 @@ var ClinicsAddEditForm = React.createClass({
             }.bind(this), error: function (xhr, status, err) {
                 console.log("Error", xhr, status, err);
                 hideSpinner();
-                showMessage('fail', 'Error', xhr.responseJSON);
+                switch (xhr.status) {
+                    case 422:
+                        showMessage('fail', 'Error', xhr.responseJSON);
+                        break;
+                    default:
+                        showMessage('fail', 'Error',
+                            ['Error saving clinic', 'Please try again later,', 'If error persists please contact support.']);
+                }
             }.bind(this)
         });
     },

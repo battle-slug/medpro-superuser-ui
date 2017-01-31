@@ -5,8 +5,7 @@ var webpack = require('webpack');
 var config = {
     entry: path.resolve(__dirname, 'js/src/superuser_admin.js'),
     output: {
-        // path: '/Users/alex/git/medpro/med/src/main/webapp/WEB-INF/resources/js/',
-        path: '',
+        path: '/Users/alex/git/medpro/med/src/main/webapp/WEB-INF/resources/js/',
         filename: 'superuserbundle.js'
     },
     module: {
