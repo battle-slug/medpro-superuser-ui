@@ -41,7 +41,7 @@ var ClinicsPageContainer = React.createClass({
                 <Tabs/>
                 <section className="main">
                     <section className="main__header">
-                        <a className="logo" href="#"></a>
+                        <a className="logo" href="/"></a>
                         {this.state.hideForm ?
                             <SearchClinicsLine handleAddEdit={this.handleAddEditClick} {...this.props}/> : ''}
                     </section>
