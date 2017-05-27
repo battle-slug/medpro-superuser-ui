@@ -12,6 +12,7 @@ var Footer = require('./Footer');
 
 import {mapStateToProps} from './mapstatetoprops.js';
 import {hideMessage, showMessage, loadDataFromServerAndPutToStore, loadDataFromServerAndReturn} from './utils.js';
+import {INTERFACE_PIC_PATH} from './env_variables.js';
 
 var ClinicsPageContainer = React.createClass({
 
@@ -51,22 +52,22 @@ var ClinicsPageContainer = React.createClass({
                             <ul className="legend__list">
 
                                 <li className="legend__item">
-                                  <img src="../images/icon-status-inactive.svg" width="16" height="16"/>
+                                  <img src={INTERFACE_PIC_PATH + "icon-status-inactive.svg"} width="16" height="16"/>
                                   <span>Inativo por mais de 10 dias</span>
                                 </li>
 
                                 <li className="legend__item">
-                                  <img src="../images/icon-status-registered.svg" width="16" height="16"/>
+                                  <img src={INTERFACE_PIC_PATH + "icon-status-registered.svg"} width="16" height="16"/>
                                   <span>Registado mas nunca entrou</span>
                                 </li>
 
                                 <li className="legend__item">
-                                  <img src="../images/icon-status-visited.svg" width="16" height="16"/>
+                                  <img src={INTERFACE_PIC_PATH + "icon-status-visited.svg"} width="16" height="16"/>
                                   <span>Entrou e visitou o perfil</span>
                                 </li>
 
                                 <li className="legend__item">
-                                  <img src="../images/icon-status-completed.svg" width="16" height="16"/>
+                                  <img src={INTERFACE_PIC_PATH + "icon-status-completed.svg"} width="16" height="16"/>
                                   <span>Editou o perfil</span>
                                 </li>
 
