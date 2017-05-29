@@ -372,7 +372,7 @@ var ClinicsAddEditForm = React.createClass({
         $.ajax({
             url: "/api/superuser/setPackage?clinicId=" + tempClinic.clinic.clinic_id
             + "&accountTypeId=" + tempClinic.clinic.accountType.id + "&validity="
-            + tempClinic.clinic.paidTill, dataType: 'json', headers: {
+            + moment.utc(tempClinic.clinic.paidTill).format('MM/DD/YYYY'), dataType: 'json', headers: {
                 'Accept': 'application/json', 'Content-Type': 'application/json',
                 'X-CSRF-TOKEN': tokenValue
             }, type: 'POST', data: JSON.stringify({}), cache: false, success: function (data) {
@@ -437,7 +437,7 @@ var ClinicsAddEditForm = React.createClass({
     },
 
     validateAllClinicFieldBeforeSaving: function () {
-        var requiredFieldsInClinic = ['commercial_name','email','nif','phone','address','schedule','regions','specialities','insuranceCompanies'];
+        var requiredFieldsInClinic = ['commercial_name','email','nif','phone','address','schedule','regions','specialities'];
         var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
         var errors = [];
         for (var i=0; i<requiredFieldsInClinic.length;i++) {
@@ -555,6 +555,7 @@ var ClinicsAddEditForm = React.createClass({
             }, type: 'POST', data: JSON.stringify(this.prepareForSaving(this.state.clinic)),
             cache: false, success: function (data) {
                 this.updateClinicListAfterAddingNew(data);
+                this.dispatchFields('clinic_id', false, data.clinic_id, 'clinic');
                 hideSpinner();
                 showMessage('success', 'Success', ['Clinic saved successfully']);
             }.bind(this), error: function (xhr, status, err) {
