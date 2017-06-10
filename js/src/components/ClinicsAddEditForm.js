@@ -137,11 +137,18 @@ var ClinicsAddEditForm = React.createClass({
         var value = event.target.value;
         // Validate value with a function of which name coincides with the field name.
         // Returns error message or undefined.
-        var validationResult = Constraints[fieldName](value);
+        var validationResult = false;
+        var sanitizedValue = value;
+        if (type != 'user') {
+            validationResult = Constraints[fieldName](value);
+            sanitizedValue = DOMPurify.sanitize(value, {ALLOWED_TAGS: []});
+        } else if (value && value.length > 0) {
+            validationResult = Constraints[fieldName](value);
+            sanitizedValue = DOMPurify.sanitize(value, {ALLOWED_TAGS: []});
+        }
         // Sanitize value. No html tags allowed. If the value contains html tags,
         // the result will differ. If the value is safe, the same value will be returned.
-        var sanitizedValue = DOMPurify.sanitize(value, {ALLOWED_TAGS: []});
-        var valueWasSanitized = sanitizedValue !== value;
+        var valueWasSanitized = sanitizedValue != value;
         console.log('value', value, 'sanitizedValue', sanitizedValue, valueWasSanitized);
         this.dispatchFields(fieldName, validationResult||valueWasSanitized, value, type);
     },
