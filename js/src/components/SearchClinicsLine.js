@@ -87,7 +87,7 @@ var SearchClinicsLine = React.createClass({
                 this.props.dispatch(setClinicsList(data));
             }.bind(this), error: function (xhr, status, err) {
                 hideSpinner();
-                showMessage('fail', 'Error loading clinics', 'Try again later');
+                showMessage('fail', 'Erro ao carregar as clínicas', 'Por favor, tente novamente mais tarde.');
                 console.error(this.props.url, status, err.toString());
             }.bind(this)
         });

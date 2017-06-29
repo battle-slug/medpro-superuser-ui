@@ -50,7 +50,7 @@ var ClinicsAddEditForm = React.createClass({
             }.bind(this), error: function (xhr, status, err) {
                 hideSpinner();
                 hideMessage('confirm');
-                showMessage('fail', 'Failed to delete the clinic', ['Try again later']);
+                showMessage('fail', 'Falha a apagar o clínica', ['Por favor, tente novamente mais tarde']);
                 console.error(this.props.url, status, err.toString());
             }.bind(this)
         });
@@ -305,9 +305,9 @@ var ClinicsAddEditForm = React.createClass({
         var userErrors = this.validateAllUserFieldBeforeSaving();
 
         if (userErrors.length > 0) {
-            showMessage('fail', 'Error', userErrors);
+            showMessage('fail', 'Erro', userErrors);
             this.setState({
-                saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]
+                saveError: true, justSaved: true, saveMessages: ["Verifique os dados inseridos"]
             });
             return;
         }
@@ -322,11 +322,11 @@ var ClinicsAddEditForm = React.createClass({
             }, type: 'POST', data: JSON.stringify({}), cache: false, success: function (data) {
 
                 hideSpinner();
-                showMessage('success', 'Success', ['Email with new password sent successfully']);
+                showMessage('success', 'Sucesso', ['Email com a nova senha foi enviada com sucesso']);
             }.bind(this), error: function (xhr, status, err) {
                 console.log("Error", xhr, status, err);
                 hideSpinner();
-                showMessage('fail', 'Error', ['Error sending email, please try again']);
+                showMessage('fail', 'Erro', ['Erro ao enviar e-mail. Por favor, tente novamente mais tarde']);
             }.bind(this)
         });
     },
@@ -345,7 +345,7 @@ var ClinicsAddEditForm = React.createClass({
         var errors = [];
 
         if (this.state.clinic.clinic.clinic_id == undefined) {
-            errors.push('Please save clinic before trying to save package.');
+            errors.push('Salve a clínica antes de salvar o pacote');
         }
 
         // Check if valid date is set in clinic.paidTill field.
@@ -355,8 +355,8 @@ var ClinicsAddEditForm = React.createClass({
         // If the date is invalid - mark the field wrong, show error message and
         // return (do not proceed saving account).
         if (!validDate) {
-            tempWrongFields.clinic.paidTill = 'Package validity date is invalid.';
-            errors.push('Package validity date is invalid.');
+            tempWrongFields.clinic.paidTill = 'A data de validade do pacote é inválida';
+            errors.push('A data de validade do pacote é inválida');
         }
         else {
             tempWrongFields.clinic.paidTill = false;
@@ -367,9 +367,9 @@ var ClinicsAddEditForm = React.createClass({
         });
 
         if (errors.length > 0) {
-            showMessage('fail', 'Error', errors);
+            showMessage('fail', 'Erro', errors);
             this.setState({
-                saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]
+                saveError: true, justSaved: true, saveMessages: ["Verifique os dados inseridos"]
             });
             return;
         }
@@ -385,11 +385,11 @@ var ClinicsAddEditForm = React.createClass({
             }, type: 'POST', data: JSON.stringify({}), cache: false, success: function (data) {
                 this.updateClinicListAfterAddingNew(data);
                 hideSpinner();
-                showMessage('success', 'Success', ['Package changed successfully']);
+                showMessage('success', 'Sucesso', ['O pacote foi alterado com sucesso']);
             }.bind(this), error: function (xhr, status, err) {
                 console.log("Error", xhr, status, err);
                 hideSpinner();
-                showMessage('fail', 'Error', xhr.response);
+                showMessage('fail', 'Erro', xhr.response);
             }.bind(this)
         });
 
@@ -412,10 +412,10 @@ var ClinicsAddEditForm = React.createClass({
                 hideSpinner();
                 switch (err.toString) {
                     case 'Forbidden':
-                        showMessage('fail', 'Error', ['Please login first']);
+                        showMessage('fail', 'Erro', ['Faça o login primeiro']);
                         break;
                     default:
-                        showMessage('fail', 'Error', ['Error getting clinic details']);
+                        showMessage('fail', 'Erro', ['Erro ao obter detalhes da clínica']);
                 }
             }.bind(this)
         });
@@ -498,7 +498,7 @@ var ClinicsAddEditForm = React.createClass({
         // We also need to be sure that clinic is already saved to avoid sending
         // password before.
         if (this.state.clinic.clinic.clinic_id == undefined) {
-            errors.push('Save clinic before sending the password.');
+            errors.push('Salve a clínica antes de enviar a senha');
         }
         this.setState({
             wrongFields: tempWrongFields
@@ -544,9 +544,9 @@ var ClinicsAddEditForm = React.createClass({
         var clinicErrors = this.validateAllClinicFieldBeforeSaving();
 
         if (clinicErrors.length > 0) {
-            showMessage('fail', 'Error', clinicErrors);
+            showMessage('fail', 'Erro', clinicErrors);
             this.setState({
-                saveError: true, justSaved: true, saveMessages: ["Error, please check entered data"]
+                saveError: true, justSaved: true, saveMessages: ["Verifique os dados inseridos"]
             });
             return;
         }
@@ -564,17 +564,17 @@ var ClinicsAddEditForm = React.createClass({
                 this.updateClinicListAfterAddingNew(data);
                 this.dispatchFields('clinic_id', false, data.clinic_id, 'clinic');
                 hideSpinner();
-                showMessage('success', 'Success', ['Clinic saved successfully']);
+                showMessage('success', 'Sucesso', ['Informações sobre a clínica foram guardadas com sucesso']);
             }.bind(this), error: function (xhr, status, err) {
                 console.log("Error", xhr, status, err);
                 hideSpinner();
                 switch (xhr.status) {
                     case 422:
-                        showMessage('fail', 'Error', xhr.responseJSON);
+                        showMessage('fail', 'Erro', xhr.responseJSON);
                         break;
                     default:
-                        showMessage('fail', 'Error',
-                            ['Error saving clinic', 'Please try again later,', 'If error persists please contact support.']);
+                        showMessage('fail', 'Erro',
+                            ['Falha informações salvar sobre a clínica', 'Por favor, tente novamente mais tarde']);
                 }
             }.bind(this)
         });
@@ -600,16 +600,14 @@ var ClinicsAddEditForm = React.createClass({
 
                 <button type="reset" className="cancel" onClick={this.props.handleAddEdit}>
                     <i className="fa fa-close" aria-hidden="true"></i>
-                    <span>Fechar forma. All unsaved changes will be lost.</span>
+                    <span>Fechar forma. Todas as alterações não salvas serão perdidas.</span>
                 </button>
 
                 <fieldset>
                     <legend className="form__header">
                         <span>Informação da clínica</span>
                         <button type="button" className="edit edit--cancel"
-                           onClick={showMessage.bind(null, 'confirm', 'Delete this clinic?', ['Are you sure?'])}><i
-                            className="fa fa-trash" aria-hidden="true"></i>Delete
-                            clinic
+                           onClick={showMessage.bind(null, 'confirm', 'Eliminar esta clínica?', ['Tem certeza de que deseja excluir esta clínica?'])}><i className="fa fa-trash" aria-hidden="true"></i>Eliminar clínica
                         </button>
                     </legend>
 

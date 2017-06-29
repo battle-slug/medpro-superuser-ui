@@ -47,10 +47,10 @@ export function loadDataFromServerAndPutToStore(url, callback1, callback2) {
             hideSpinner();
             switch (err.toString) {
                 case 'Forbidden':
-                    showMessage('fail', "Error getting data from server", ["Please login first"]);
+                    showMessage('fail', "Erro ao obter dados do servidor", ["Faça o login primeiro"]);
                     break;
                 default:
-                    showMessage('fail', "Error getting data from server", ["Please reload the page and try again."]);
+                    showMessage('fail', "Erro ao obter dados do servidor", ["Por favor, recarregue a página e tente denovo"]);
             }
         }.bind(this)
     });
@@ -71,10 +71,10 @@ export function loadDataFromServerAndReturn(url) {
             hideSpinner();
             switch (err.toString) {
                 case 'Forbidden':
-                    showMessage('fail', "Please login first");
+                    showMessage('fail', "Faça o login primeiro");
                     break;
                 default:
-                    showMessage('fail', "Error getting data from server", "Please reload the page and try again.");
+                    showMessage('fail', "Erro ao obter dados do servidor", "Por favor, recarregue a página e tente denovo.");
             }
         }.bind(this)
     });
