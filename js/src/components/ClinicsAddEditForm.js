@@ -613,8 +613,8 @@ var ClinicsAddEditForm = React.createClass({
 
                     <div
                         className={this.state.wrongFields.clinic.commercial_name?"form__item form__item--full-width invalid-input":"form__item form__item--full-width"}>
-                        <label htmlFor="1">Escreve o nome</label>
-                        <input type="text" id="1" placeholder="Nome"
+                        <label htmlFor="1">Nome</label>
+                        <input type="text" id="1" placeholder="Escreve o nome"
                                value={this.state.clinic.clinic.commercial_name}
                                onChange={this.addFieldToInfo.bind(this, 'commercial_name', 'clinic')}/>
                     </div>
@@ -680,7 +680,7 @@ var ClinicsAddEditForm = React.createClass({
                                 onChange={this.updateRegion}
                                 searchable={true}
                                 clearable={false}
-                                placeholder="enter region"/>
+                                placeholder=""/>
                     </div>
 
                     <div className={this.state.wrongFields.clinic.specialities?"form__item invalid-input":"form__item"}>
@@ -691,7 +691,7 @@ var ClinicsAddEditForm = React.createClass({
                                 options={this.state.specialities}
                                 onChange={this.updateSelectedValues.bind(this, "specialities")}
                                 searchable={true}
-                                placeholder="enter speciality"/>
+                                placeholder=""/>
 
                         {this.renderSelectedOptions("specialities",
                             this.state.clinic.clinic.specialities)}
@@ -705,7 +705,7 @@ var ClinicsAddEditForm = React.createClass({
                                 options={this.state.insuranceCompanies}
                                 onChange={this.updateSelectedValues.bind(this, "insuranceCompanies")}
                                 searchable={true}
-                                placeholder="enter insurance company"/>
+                                placeholder=""/>
 
 
                         {this.renderSelectedOptions("insuranceCompanies",
@@ -760,7 +760,7 @@ var ClinicsAddEditForm = React.createClass({
                                 <span className="tip__text">Write your tip here</span>
                             </a>
                         </label>
-                        <input type="text" id="9" placeholder="Do something"
+                        <input type="text" id="9" placeholder=""
                                value={this.state.clinic.user.email}
                                onChange={this.addFieldToInfo.bind(this, 'email', 'user')}/>
                         <button type="button" className="btn btn--right"
@@ -787,8 +787,7 @@ var ClinicsAddEditForm = React.createClass({
                 </fieldset>
 
                 <fieldset>
-                    <legend className="form__header">Account payment information
-                    </legend>
+                    <legend className="form__header">Informação de pagamento da conta</legend>
                     <div className="form__item">
                         <label>Pacote</label>
                         <Select ref="stateSelect"
@@ -797,7 +796,7 @@ var ClinicsAddEditForm = React.createClass({
                                 onChange={this.updateAccountType}
                                 searchable={true}
                                 clearable={false}
-                                placeholder="select account Type"/>
+                                placeholder=""/>
                     </div>
 
                     <div className={this.state.wrongFields.clinic.paidTill?"form__item invalid-input":"form__item"}>

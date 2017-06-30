@@ -104,7 +104,7 @@ var SearchClinicsLine = React.createClass({
                             onChange={this.updateFilterValue.bind(this, 'specialityId')}
                             valueRenderer={this.renderValue}
                             searchable={this.state.searchable}
-                            placeholder="speciality"/>
+                            placeholder=""/>
 
 
                     <Select ref="stateSelect"
@@ -114,7 +114,7 @@ var SearchClinicsLine = React.createClass({
                             onChange={this.updateFilterValue.bind(this, 'regionId')}
                             valueRenderer={this.renderValue}
                             searchable={this.state.searchable}
-                            placeholder="region"/>
+                            placeholder=""/>
 
 
                     <Select ref="stateSelect"
@@ -126,7 +126,7 @@ var SearchClinicsLine = React.createClass({
                             clearAllText="Clear value"
                             searchingText="searching text"
                             searchPromptText="start typing to search"
-                            placeholder="clinic name"
+                            placeholder=""
                             cacheAsyncResults={true}/>
 
                     <Select ref="stateSelect"
@@ -136,7 +136,7 @@ var SearchClinicsLine = React.createClass({
                             onChange={this.updateFilterValue.bind(this, 'accountTypeId')}
                             valueRenderer={this.renderValue}
                             searchable={this.state.searchable}
-                            placeholder="Package"/>
+                            placeholder=""/>
 
                     <Select ref="stateSelect"
                             options={this.state.stateOptions}
@@ -145,7 +145,7 @@ var SearchClinicsLine = React.createClass({
                             onChange={this.updateFilterValue.bind(this, 'showInSearch')}
                             valueRenderer={this.renderValue}
                             searchable={this.state.searchable}
-                            placeholder="State"/>
+                            placeholder=""/>
 
                     <Select ref="stateSelect"
                             options={this.state.activitiesOptions}
@@ -154,7 +154,7 @@ var SearchClinicsLine = React.createClass({
                             onChange={this.updateFilterValue.bind(this, 'lastActivities')}
                             valueRenderer={this.renderValue}
                             searchable={this.state.searchable}
-                            placeholder="last activities"/>
+                            placeholder=""/>
 
                 </div>
                 <div className="select__period">

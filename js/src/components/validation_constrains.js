@@ -1,12 +1,12 @@
 var moment = require('moment');
 
-export const EMAIL_ERROR = "Email should be in format name@domain.zone.";
-export const PHONE_ERROR = "Phone number should contain 10 digits. No other characters allowed.";
-export const NIF_ERROR = "NIF should contain 10 digits. No other characters allowed.";
-export const NOT_EMPTY_TEMPLATE = " must not be empty. Please enter at least 5 characters.";
-export const ARRAY_NOT_EMPTY_TEMPLATE = " field must not be empty. Please select at lease one item.";
-export const DATE_INVALID_TEMPLATE = " date is invalid.";
-export const SELECT_MUST_BE_SELECTED = " must be selected.";
+export const EMAIL_ERROR = "O email deve ser no formato name@domain.zone";
+export const PHONE_ERROR = "O número de telefone deve conter 10 dígitos. Não há outros caracteres permitidos";
+export const NIF_ERROR = "O NIF deve conter 10 dígitos. Não há outros caracteres permitidos";
+export const NOT_EMPTY_TEMPLATE = " não deve estar vazio. Insira pelo menos 5 caracteres";
+export const ARRAY_NOT_EMPTY_TEMPLATE = " campo não deve estar vazio. Selecione pelo menos um item";
+export const DATE_INVALID_TEMPLATE = " data é inválida";
+export const SELECT_MUST_BE_SELECTED = " deve ser selecionado";
 
 export const Constraints = {
     email: function (value) {
