@@ -1,11 +1,11 @@
 var moment = require('moment');
 
 export const EMAIL_ERROR = "O email deve ser no formato name@domain.zone";
-export const PHONE_ERROR = "O número de telefone deve conter 10 dígitos. Não há outros caracteres permitidos";
+export const PHONE_ERROR = "O número de telefone deve conter 9 dígitos. Não há outros caracteres permitidos";
 export const NIF_ERROR = "O NIF deve conter 10 dígitos. Não há outros caracteres permitidos";
 export const NOT_EMPTY_TEMPLATE = " não deve estar vazio. Insira pelo menos 5 caracteres";
 export const ARRAY_NOT_EMPTY_TEMPLATE = " campo não deve estar vazio. Selecione pelo menos um item";
-export const DATE_INVALID_TEMPLATE = " data é inválida";
+export const DATE_INVALID_TEMPLATE = " é inválida";
 export const SELECT_MUST_BE_SELECTED = " deve ser selecionado";
 
 export const Constraints = {
@@ -35,26 +35,26 @@ export const Constraints = {
         }
         return undefined;
     }, address: function (value) {
-        return this.notEmptyString(value) ? 'Address' + NOT_EMPTY_TEMPLATE : undefined;
+        return this.notEmptyString(value) ? 'Morada' + NOT_EMPTY_TEMPLATE : undefined;
     }, schedule: function (value) {
-        return this.notEmptyString(value) ? 'Schedule' + NOT_EMPTY_TEMPLATE : undefined;
+        return this.notEmptyString(value) ? 'Cronograma' + NOT_EMPTY_TEMPLATE : undefined;
     }, commercial_name: function (value) {
-        return this.notEmptyString(value) ? 'Name of the clinic' + NOT_EMPTY_TEMPLATE : undefined;
+        return this.notEmptyString(value) ? 'Nome de clinica' + NOT_EMPTY_TEMPLATE : undefined;
     }, insuranceCompanies: function (value) {
-        return this.notEmptyArray(value) ? 'Insurance companies' + ARRAY_NOT_EMPTY_TEMPLATE :
+        return this.notEmptyArray(value) ? 'Companhia de seguros' + ARRAY_NOT_EMPTY_TEMPLATE :
             undefined;
     }, specialities: function (value) {
-        return this.notEmptyArray(value) ? 'Specialities field' + ARRAY_NOT_EMPTY_TEMPLATE :
+        return this.notEmptyArray(value) ? 'Especialidade' + ARRAY_NOT_EMPTY_TEMPLATE :
             undefined;
     }, regions: function (value) {
         if (!value || !value.region_id || value.region_id.length < 1) {
-            return 'Region' + SELECT_MUST_BE_SELECTED;
+            return 'Região' + SELECT_MUST_BE_SELECTED;
         }
         return undefined;
     }, validityDateIsInvalid: function (value) {
         console.log('checking date: ', value);
         return moment.utc(value, "DD/MM/YYYY", true).isValid() ? false :
-        'Package validity' + DATE_INVALID_TEMPLATE;
+        'A data de validade do pacote' + DATE_INVALID_TEMPLATE;
     },
 
     returnValid: function () {
