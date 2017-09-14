@@ -121,7 +121,6 @@ var ClinicsAddEditForm = React.createClass({
     },
 
     addBooleanField(fieldName, type, event) {
-        var value = event.target.checked;
         switch (fieldName) {
             case 'stateACTIVE':
                 this.dispatchFields('state', false, 'ACTIVE', type);
@@ -129,6 +128,9 @@ var ClinicsAddEditForm = React.createClass({
 
             case 'stateNotActive':
                 this.dispatchFields('state', false, 'inactive', type);
+                break;
+            case 'invitationEmailSent':
+                this.dispatchFields('invitationEmailSent', false, true, 'user');
                 break;
         }
     },
@@ -326,7 +328,52 @@ var ClinicsAddEditForm = React.createClass({
             }.bind(this), error: function (xhr, status, err) {
                 console.log("Error", xhr, status, err);
                 hideSpinner();
-                showMessage('fail', 'Erro', ['Erro ao enviar e-mail. Por favor, tente novamente mais tarde']);
+                switch (err.toString) {
+                    case 'Forbidden':
+                        showMessage('fail', 'Erro', ['Faça o login primeiro']);
+                        break;
+                    default:
+                        showMessage('fail', 'Erro', ['Erro ao enviar e-mail. Por favor, tente novamente mais tarde']);
+                }
+            }.bind(this)
+        });
+    },
+
+    sendInvitationEmail: function () {
+        event.preventDefault();
+
+        var userErrors = this.validateAllUserFieldBeforeSaving();
+
+        if (userErrors.length > 0) {
+            showMessage('fail', 'Erro', userErrors);
+            this.setState({
+                saveError: true, justSaved: true, saveMessages: ["Verifique os dados inseridos"]
+            });
+            return;
+        }
+
+        showSpinner();
+        var tokenValue = $("meta[name='_csrf']").attr("content");
+        $.ajax({
+            url: "/api/sendInvitationEmail?clinicId=" + this.state.clinic.clinic.clinic_id+ "&email=" + this.state.clinic.user.email, dataType: 'json', headers: {
+                'Accept': 'application/json', 'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': tokenValue
+            }, type: 'POST', data: JSON.stringify({}), cache: false, success: function (data) {
+                this.addBooleanField('invitationEmailSent');
+
+                hideSpinner();
+                showMessage('success', 'Sucesso', ['Invitation email was sent successfully']);
+
+            }.bind(this), error: function (xhr, status, err) {
+                console.log("Error", xhr, status, err);
+                hideSpinner();
+                switch (err.toString) {
+                    case 'Forbidden':
+                        showMessage('fail', 'Erro', ['Faça o login primeiro']);
+                        break;
+                    default:
+                        showMessage('fail', 'Erro', ['Erro ao enviar e-mail. Por favor, tente novamente mais tarde']);
+                }
             }.bind(this)
         });
     },
@@ -750,14 +797,21 @@ var ClinicsAddEditForm = React.createClass({
                 </fieldset>
 
                 <fieldset>
-                    <legend className="form__header">Repor palavra passe</legend>
+
+
+                    <legend className="form__header">User login email y repor palavra passe</legend>
+
+                    <p className="warning-text">
+                        <i className="fa fa-exclamation-triangle" aria-hidden="true"></i>
+                        <span>Entered email will be associated with this clinic as user login. Please save the clinic after each change of this email before pressing the button sending the invitation email or the button sending the password recovery message.<br></br><br></br>After pressing the button to the left from the email field the password recovery message will be sent to the email. You can do this as many times as you need, so please don't abuse.</span>
+                    </p>
 
                     <div className={this.state.wrongFields.user.email?"form__item invalid-input":"form__item"}>
                         <label htmlFor="9">
                             <span>Email</span>
                             <a className="tip" tabIndex="0">
                                 <i className="fa fa-question-circle" aria-hidden="true"></i>
-                                <span className="tip__text">Write your tip here</span>
+                                <span className="tip__text">Entered email will be associated with this clinic as user login. Please save the clinic after each change of this email before pressing the button sending the invitation email or the button sending the password recovery message.</span>
                             </a>
                         </label>
                         <input type="text" id="9" placeholder=""
@@ -769,21 +823,43 @@ var ClinicsAddEditForm = React.createClass({
                         </button>
                     </div>
 
-                    <div className="form__item">
-                        <label></label>
+                </fieldset>
+            <fieldset>
 
-                        <p className="warning-text">
-                            <i className="fa fa-exclamation-triangle" aria-hidden="true"></i>
-                            <span>Entered email will be associated with this clinic as user login
-                            Será enviado uma nova palavra-passe para
-                            o email indicado em cima.</span>
-                        </p>
-                    </div>
+                <legend className="form__header">Guardar la clinica</legend>
 
-                    <button type="button" className="btn form__btn"
-                            onClick={this.saveClinic}>
-                        <span>Guardar</span>
-                    </button>
+                <p className="warning-text">
+                    <i className="fa fa-exclamation-triangle" aria-hidden="true"></i>
+                    <span>After you press this button the clinic will be saved. After getting message of success you are safe to send an invitation email or a recovery password message, or close the form entirely by pressing the scary long red button on the top and start working with another clinic.</span>
+                </p>
+
+                <button type="button" className="btn form__btn"
+                        onClick={this.saveClinic}>
+                    <span>Guardar clinica</span>
+                </button>
+
+            </fieldset>
+
+               <fieldset>
+
+                   <legend className="form__header">Send invitation email</legend>
+
+                   {this.state.clinic.user.invitationEmailSent?
+                       <p className="warning-text">
+                           <i className="fa fa-exclamation-triangle" aria-hidden="true"></i>
+                           <span>Invitation email has already be sent, the button that was here is hidden. Don't try to send such email again no matter what.</span>
+                       </p>
+                   : <div>
+                       <p className="warning-text">
+                           <i className="fa fa-exclamation-triangle" aria-hidden="true"></i>
+                           <span>Pressing the button you are going to send invitation email to the address above (not clinic's address, but alleged user's address).<br></br>Please be sure to save the clinic with all final and good looking data before pressing this button, otherwise the email either will not be sent or a potential user will login and see total crap in their account.<br></br>If there is no email address, you will get an error message.<br></br>If you changed the user's email address and didn't save the clinic, you'll get the error.<br></br>If you already pressed this button and the email was successfully sent then you should not be able to see the button.<br></br>If you still managed to command sending the email again, the system will not do anything and you will get an error message.</span>
+                       </p>
+                       <button type="button" className="btn form__btn"
+                               onClick={this.sendInvitationEmail}>
+                           <span>Send invitation email</span>
+                       </button>
+                   </div>
+                   }
                 </fieldset>
 
                 <fieldset>
