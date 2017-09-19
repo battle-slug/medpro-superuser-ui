@@ -4,7 +4,7 @@ var Datetime = require('react-datetime');
 var moment = require('moment');
 var DOMPurify = require('dompurify');
 require('moment/locale/pt');
-import {USER_PIC_PATH} from './env_variables.js'
+import {USER_PIC_PATH, GOOGLE_MAPS_API_KEY} from './env_variables.js'
 
 import {setClinicsList} from './actions.js'
 
@@ -672,6 +672,12 @@ var ClinicsAddEditForm = React.createClass({
                         <input type="text" id="2" placeholder="Escreve a morada"
                                value={this.state.clinic.clinic.address}
                                onChange={this.addFieldToInfo.bind(this, 'address', 'clinic')}/>
+                    </div>
+
+                    <div className="map">
+                        <iframe
+                            src= {"https://www.google.com/maps/embed/v1/place?q="+encodeURIComponent(this.state.clinic.clinic.address)+"&key="+GOOGLE_MAPS_API_KEY}
+                            width="540" height="450" allowFullScreen></iframe>
                     </div>
 
                     <div
