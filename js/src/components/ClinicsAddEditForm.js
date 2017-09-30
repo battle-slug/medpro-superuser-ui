@@ -211,7 +211,8 @@ var ClinicsAddEditForm = React.createClass({
         });
         // All the selects we have here are obligatory. That means that if any of them
         // contains no elements, the field should be marked as wrong.
-        if (selectedOptions.length === 0) {
+        // Turned off for insurance companies since they don't always show them on the websites and a superuser doesn't have them.
+        if (selectedOptions.length === 0 && mode != 'insuranceCompanies') {
             var tempWrongFields = JSON.parse(JSON.stringify(this.state.wrongFields));
             tempWrongFields.clinic[mode] = true;
             this.setState({
